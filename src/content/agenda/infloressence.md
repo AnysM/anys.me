@@ -1,30 +1,9 @@
 ---
 titre: "Infloressence"
 categorie: atelier
-lieu: "Chanka Studio, 51 quai Saint-Vincent, Lyon"
+lieu: "Lieu à définir"
 prix: "20€ la séance"
-rythme: "Chaque semaine, le vendredi ou le dimanche soir"
-seances:
-  - date: 2026-10-02
-    heure: "18h15 - 19h15"
-    note: "horaire exceptionnel"
-  - date: 2026-10-11
-    heure: "19h - 20h30"
-  - date: 2026-10-16
-    heure: "18h30 - 20h"
-  - date: 2026-10-25
-    heure: "19h - 20h30"
-  - date: 2026-11-01
-    heure: "19h - 20h30"
-  - date: 2026-11-06
-    heure: "19h - 20h30"
-    note: "horaire exceptionnel"
-  - date: 2026-11-15
-    heure: "19h - 20h30"
-  - date: 2026-11-20
-    heure: "18h30 - 20h"
-  - date: 2026-11-27
-    heure: "18h30 - 20h"
+rythme: "Chaque semaine"
 image: /img/infloressence-danse.webp
 image_hero: /img/fleurs-bleues.jpg
 accroche: "Méditation de pleine conscience, danse Butoh|et voyage sonore."
@@ -57,7 +36,7 @@ faq:
   - q: "Faut-il de l'expérience ?"
     r: "Aucune expérience requise. L'atelier est pensé pour que chacun puisse entrer, à son rythme."
   - q: "Où et quand ?"
-    r: "À Chanka Studio, 51 quai Saint-Vincent, Lyon. Chaque semaine, en alternance le vendredi (18h30 - 20h) et le dimanche (19h - 20h30). Toutes les dates sont dans le calendrier ci-dessus."
+    r: "Une séance par semaine. Le lieu est à définir : écris-moi et je te préviens dès qu'il est fixé."
   - q: "Comment s'inscrire ?"
     r: "Envoie-moi un message avec la formule qui te tente : je te réponds avec le créneau et les modalités."
 temoignages:

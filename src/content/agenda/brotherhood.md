@@ -14,7 +14,7 @@ lien: ''
 resume: Retraite d'hommes au Portugal, au printemps 2027. Dates à annoncer.
 image: /img/brotherhood-cercle.webp
 reservable: false
-ordre: 4
+ordre: 8
 publie: true
 ---
 
