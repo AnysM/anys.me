@@ -173,10 +173,13 @@ h2 .ligne { display: inline-block; margin-top: 0.3em; }
 .agenda-liste .wrap { position: relative; }
 .vues-barre { position: absolute; top: 0; right: 0; z-index: 2; }
 .vues-barre .vues { margin-bottom: 0; background: var(--navy); }
-#vue-cartes > .group:first-child .group__title, #vue-liste > .apercu__groupe:first-child .group__title { min-height: 44px; padding-right: 235px; }
+#vue-cartes > .group:first-child .group__title, #vue-liste > .apercu__groupe:first-child .group__title, #vue-passes .group__title { min-height: 44px; padding-right: 430px; }
 @media (max-width: 700px) {
   .vues-barre { position: static; display: flex; justify-content: flex-start; margin-bottom: 1.6rem; }
-  #vue-cartes > .group:first-child .group__title, #vue-liste > .apercu__groupe:first-child .group__title { padding-right: 0; }
+  #vue-cartes > .group:first-child .group__title, #vue-liste > .apercu__groupe:first-child .group__title, #vue-passes .group__title { padding-right: 0; }
+  /* Trois boutons sur un téléphone : le texte seul, sur une ligne. */
+  .vues-barre .vues__ico { display: none; }
+  .vues-barre .vues button { white-space: nowrap; padding-inline: 0.72rem; font-size: 0.78rem; letter-spacing: 0.02em; }
 }
 .foot__role { font-weight: 400; font-style: italic; color: #C2C5D2; }
 
@@ -187,8 +190,5 @@ h2 .ligne { display: inline-block; margin-top: 0.3em; }
 h2 .script { margin-inline: 0.06em 0.14em; }
 /* Une offre peut n'avoir aucun texte libre : le bloc ne laisse alors pas de vide. */
 .prose:empty { display: none; }
-/* Les événements passés ferment l'agenda, en retrait. */
-.passes { margin-top: clamp(4rem, 9vw, 7rem); }
+/* Les événements passés ont leur vue, ouverte par le bouton en haut de l'agenda. */
 .passes .group__title { margin-bottom: 1rem; }
-.passes .apercu__ligne { opacity: 0.62; transition: opacity 0.25s; }
-.passes .apercu__ligne:hover, .passes .apercu__ligne:focus-within { opacity: 1; }

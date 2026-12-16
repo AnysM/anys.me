@@ -2,9 +2,9 @@
 titre: "La Salve"
 categorie: atelier
 lieu: "Lieu à définir"
-rythme: "Environ une fois par mois"
-image: /img/desert-mirage-groupe.webp
-resume: "Un temps de danse en groupe pour donner la parole au corps, apaiser le mental et élargir son territoire. Environ une fois par mois."
+rythme: "Une fois par mois, dates à annoncer"
+image: /img/la-salve-danse.jpg
+resume: "Un temps de danse en groupe pour donner la parole au corps, apaiser le mental et élargir son territoire. Une fois par mois."
 reservable: false
 ordre: 2
 publie: true

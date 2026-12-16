@@ -44,7 +44,7 @@ const sansDate = reguliers;
 
 // Les événements passés, du plus récent au plus ancien. Chaque rendez-vous daté y a
 // déjà sa ligne, cachée : elle apparaît le lendemain de son dernier jour, quand sa
-// carte quitte les prochaines dates. Rien à republier, rien à ranger à la main.
+// carte quitte les prochaines dates. On les ouvre par le bouton en haut de l'agenda. Rien à republier, rien à ranger à la main.
 const passes = all.filter((e) => e.data.date)
   .sort((a, b) => b.data.date!.getTime() - a.data.date!.getTime())
   .map((e) => ({ e, texte: ligneDate(e.data), apres: dernierJour(e.data)!, cache: (e.data.date_fin ?? e.data.date)! >= aujourdhui }));
@@ -69,6 +69,7 @@ const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
       <div class="vues-barre"><div class="vues" role="group" aria-label="Affichage">
         <button type="button" data-vue="cartes" aria-pressed="true"><svg class="vues__ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>Cartes</button>
         <button type="button" data-vue="liste" aria-pressed="false"><svg class="vues__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h9M5.5 8h9M5.5 12.5h9"/><circle cx="2" cy="3.5" r="0.9"/><circle cx="2" cy="8" r="0.9"/><circle cx="2" cy="12.5" r="0.9"/></svg>Vue d'ensemble</button>
+        {passes.length > 0 && <button type="button" data-vue="passes" aria-pressed="false" data-apres={passes.at(-1)!.apres} hidden={passes.every((p) => p.cache)}><svg class="vues__ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" style="fill:none; stroke:currentColor;"/><path d="M8 4.6V8l2.4 1.6"/></svg>Événements passés</button>}
       </div></div>
 
       <div id="vue-liste" hidden>
@@ -112,7 +113,7 @@ const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
       </div>
 
       {passes.length > 0 && (
-        <div class="passes" data-groupe hidden={passes.every((p) => p.cache)}>
+        <div id="vue-passes" class="passes" hidden>
           <h2 class="group__title">Événements passés</h2>
           <ul class="apercu">
             {passes.map(({ e, texte, apres, cache }) => {
@@ -142,12 +143,12 @@ const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
   <script is:inline>
     (function () {
       var boutons = document.querySelectorAll('.vues button');
-      var vues = { cartes: document.getElementById('vue-cartes'), liste: document.getElementById('vue-liste') };
+      var vues = { cartes: document.getElementById('vue-cartes'), liste: document.getElementById('vue-liste'), passes: document.getElementById('vue-passes') };
       function montrer(nom) {
-        vues.cartes.hidden = nom !== 'cartes';
-        vues.liste.hidden = nom !== 'liste';
+        Object.keys(vues).forEach(function (v) { if (vues[v]) vues[v].hidden = v !== nom; });
         boutons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.vue === nom)); });
-        try { localStorage.setItem('vue-agenda', nom); } catch (e) {}
+        // On revient toujours sur ce qui vient : les événements passés ne se retiennent pas.
+        if (nom !== 'passes') try { localStorage.setItem('vue-agenda', nom); } catch (e) {}
       }
       boutons.forEach(function (b) { b.addEventListener('click', function () { montrer(b.dataset.vue); }); });
       try { var m = localStorage.getItem('vue-agenda'); if (m === 'liste') montrer('liste'); } catch (e) {}
