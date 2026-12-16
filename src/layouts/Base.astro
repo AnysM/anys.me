@@ -86,6 +86,13 @@ const links = [
   <!-- Mesure d'audience sans cookie ni identifiant : rien à consentir. -->
   {umami && <script defer src="https://cloud.umami.is/script.js" data-website-id={umami}></script>}
   <script is:inline>document.documentElement.classList.add('js');</script>
+  <script is:inline>
+    // Un jour « 2026-12-21 » est passé dès le lendemain, à l'heure de Paris.
+    (function () {
+      var jour = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      window.jourPasse = function (j) { return !!j && j < jour; };
+    })();
+  </script>
 </head>
 <body>
   <nav class="site-nav">
@@ -370,6 +377,20 @@ const links = [
         var url = a.href + (a.href.indexOf('?') < 0 ? '?' : '&') + 'hide_gdpr_banner=1&background_color=eef0f8&text_color=0a0f20&primary_color=6b6bff';
         charger().then(function () { window.Calendly.initPopupWidget({ url: url }); })
           .catch(function () { window.open(a.href, '_blank', 'noopener'); });
+      });
+    })();
+  </script>
+  <script is:inline>
+    // L'agenda se range tout seul, au jour où on le regarde :
+    // data-jusqu s'en va une fois le jour passé, data-apres apparaît à ce moment-là,
+    // data-relais montre le suivant, data-groupe se cache quand il n'a plus rien.
+    (function () {
+      var tous = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+      tous('[data-jusqu]').forEach(function (e) { if (window.jourPasse(e.dataset.jusqu)) e.remove(); });
+      tous('[data-apres]').forEach(function (e) { if (window.jourPasse(e.dataset.apres)) e.hidden = false; });
+      tous('[data-relais]').forEach(function (r) { if (r.firstElementChild) r.firstElementChild.hidden = false; });
+      tous('[data-groupe]').forEach(function (g) {
+        g.hidden = !tous('.ecard, li', g).some(function (e) { return !e.hidden; });
       });
     })();
   </script>

@@ -1,19 +1,26 @@
 ---
 import Icone from './Icone.astro';
-import { hrefAgenda, estExterne, ligneDate } from '../lib/monde';
-import { earlyBirdOuvert, dateEarlyBird } from '../lib/passe.mjs';
+import { hrefAgenda, estExterne, ligneDate, seancesAVenir } from '../lib/monde';
+import { earlyBirdOuvert, dateEarlyBird, dernierJour, jourIso } from '../lib/passe.mjs';
 const { e } = Astro.props;
 const d = e.data;
 const href = hrefAgenda(e);
 // La date : pas d'icône, et ce qui suit le point médian (l'heure, le nombre de jours) en plus léger.
-const ligne = ligneDate(d);
+// Un rendez-vous régulier écrit toutes ses prochaines séances : seule la première se
+// voit, et quand elle passe, la suivante prend le relais sans republier le site.
+const seances = d.date ? [] : seancesAVenir(d);
+const lignes = [
+  ...seances.map((s) => ({ jusqu: jourIso(s.date), ligne: ligneDate({ seances: [s] }) })),
+  ...(seances.length ? [{ ligne: d.rythme ?? 'Sur inscription' }] : [{ ligne: ligneDate(d) }]),
+].map(({ jusqu, ligne }) => {
 // « 26 oct 2026 · 19h30 », mais aussi « Tous les dimanches, 19h - 20h30 » : l'heure passe en plus léger.
 const coupe = ligne.includes(' · ') ? ligne.split(' · ') : ligne.split(/,\s*(?=\d{1,2}\s*h)/);
 const [quand, ...suite] = coupe;
-const lien_sep = ligne.includes(' · ') ? ' · ' : ', ';
+return { jusqu, quand, suite, sep: ligne.includes(' · ') ? ' · ' : ', ' };
+});
 const categories = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retraite: 'Retraite', immersion: 'Immersion', residence: 'Résidence', cercle: 'Cercle', accompagnement: 'Accompagnement', soin: 'Soin' };
 ---
-<a class="ecard" href={href} target={estExterne(href) ? '_blank' : undefined} rel={estExterne(href) ? 'noopener' : undefined}>
+<a class="ecard" data-jusqu={dernierJour(d)} href={href} target={estExterne(href) ? '_blank' : undefined} rel={estExterne(href) ? 'noopener' : undefined}>
   {/* Mesuré dans la vraie grille : la carte occupe 343 px sur un téléphone de
       375, puis plafonne à 379 px dès que l'écran s'élargit. Sans cette ligne,
       le navigateur suppose toute la largeur de la fenêtre et télécharge une
@@ -21,12 +28,12 @@ const categories = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
   <div class="ecard__img">{d.image ? <img src={d.image} alt="" loading="lazy" sizes="(max-width: 860px) 92vw, 380px" /> : <div class="imgph"></div>}<span class={`ecard__tag type-${d.categorie}`}>{categories[d.categorie] ?? d.categorie}</span></div>
   <div class="ecard__body">
     <div class="ecard__title">{d.titre}</div>
-    <div class="ecard__when">{quand}{suite.length > 0 && <span class="ecard__when-sub">{lien_sep}{suite.join(' · ')}</span>}</div>
+    <div data-relais>{lignes.map((l, i) => <div class="ecard__when" data-jusqu={l.jusqu} hidden={i > 0}>{l.quand}{l.suite.length > 0 && <span class="ecard__when-sub">{l.sep}{l.suite.join(' · ')}</span>}</div>)}</div>
     {d.resume && <div class="ecard__desc">{d.resume}</div>}
     {d.lieu && <div class="ecard__meta"><Icone nom="lieu" />{d.lieu}</div>}
     <div class="ecard__foot">
       {d.prix && <span class="ecard__price">{d.prix}</span>}
-      {earlyBirdOuvert(d) && <span class="ecard__early">Early bird jusqu’au {dateEarlyBird(d)}</span>}
+      {earlyBirdOuvert(d) && <span class="ecard__early" data-jusqu={jourIso(d.earlybird)}>Early bird jusqu’au {dateEarlyBird(d)}</span>}
     </div>
     <span class="ecard__btn">{estExterne(href) ? (d.cta ?? 'En savoir plus') : 'Voir les infos'} <Icone nom={estExterne(href) ? 'externe' : 'fleche'} /></span>
   </div>

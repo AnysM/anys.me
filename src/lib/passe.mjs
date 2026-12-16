@@ -10,10 +10,16 @@ const DIR = join(process.cwd(), 'src/content/agenda');
 const minuit = () => new Date(new Date().toDateString());
 const jour = (v) => (v ? new Date(v) : null);
 
+/** Le dernier jour d'un rendez-vous daté, « 2026-12-21 » : c'est ce que la page compare à aujourd'hui. */
+export const jourIso = (v) => (v ? new Date(v).toISOString().slice(0, 10) : undefined);
+export const dernierJour = (d) => jourIso(d.date_fin || d.date);
+
 /** Un rendez-vous est passé quand sa date de fin, ou sa dernière séance, est derrière nous. */
 export function estPasse(d, le = minuit()) {
   const fin = jour(d.date_fin) ?? jour(d.date);
   if (fin) return fin < le;
+  // Un rendez-vous régulier continue entre deux calendriers : seules ses séances passent.
+  if (d.rythme) return false;
   const seances = (d.seances ?? []).map((s) => jour(s.date)).filter(Boolean);
   if (seances.length) return seances.every((s) => s < le);
   return false; // ni date ni séance : il s'annonce, il n'est pas passé

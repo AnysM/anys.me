@@ -6,6 +6,7 @@ import CarteEvenement from '../components/CarteEvenement.astro';
 import Lettre from '../components/Lettre.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { hrefAgenda, estExterne, ligneDate, seancesAVenir, texteSeance } from '../lib/monde';
+import { dernierJour, jourIso } from '../lib/passe.mjs';
 const ag = (await getEntry('pages', 'agenda'))!.data;
 
 const all = (await getCollection('agenda')).filter((e) => e.data.publie);
@@ -35,11 +36,18 @@ const groupes = [
 // un « prochaine : … ». Les cartes, elles, gardent une fiche par rendez-vous.
 const datees = [
   ...all.filter((e) => e.data.date && (e.data.date_fin ?? e.data.date) >= aujourdhui)
-    .map((e) => ({ e, quand: e.data.date, texte: ligneDate(e.data) })),
+    .map((e) => ({ e, quand: e.data.date, jusqu: dernierJour(e.data), texte: ligneDate(e.data) })),
   ...all.filter((e) => !e.data.date)
-    .flatMap((e) => seancesAVenir(e.data).map((s) => ({ e, quand: s.date, texte: texteSeance(s) }))),
+    .flatMap((e) => seancesAVenir(e.data).map((s) => ({ e, quand: s.date, jusqu: jourIso(s.date), texte: texteSeance(s) }))),
 ].sort((a, b) => a.quand.getTime() - b.quand.getTime());
 const sansDate = reguliers;
+
+// Les événements passés, du plus récent au plus ancien. Chaque rendez-vous daté y a
+// déjà sa ligne, cachée : elle apparaît le lendemain de son dernier jour, quand sa
+// carte quitte les prochaines dates. Rien à republier, rien à ranger à la main.
+const passes = all.filter((e) => e.data.date)
+  .sort((a, b) => b.data.date!.getTime() - a.data.date!.getTime())
+  .map((e) => ({ e, texte: ligneDate(e.data), apres: dernierJour(e.data)!, cache: (e.data.date_fin ?? e.data.date)! >= aujourdhui }));
 
 const groupesListe = [
   { titre: 'Les prochaines dates', items: datees },
@@ -65,16 +73,16 @@ const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
 
       <div id="vue-liste" hidden>
         {groupesListe.map((g) => (
-          <div class="apercu__groupe">
+          <div class="apercu__groupe" data-groupe>
             <h2 class="group__title">{g.titre}</h2>
             <ul class="apercu">
-              {g.items.map(({ e, texte: ligne }) => {
+              {g.items.map(({ e, texte: ligne, jusqu }: any) => {
                 const href = hrefAgenda(e);
                 const externe = estExterne(href);
                 const sep = ligne.includes(' · ') ? ' · ' : ', ';
                 const [quand, ...suite] = ligne.includes(' · ') ? ligne.split(' · ') : ligne.split(/,\s*(?=\d{1,2}\s*h)/);
                 return (
-                  <li class="apercu__ligne">
+                  <li class="apercu__ligne" data-jusqu={jusqu}>
                     <a href={href} target={externe ? '_blank' : undefined} rel={externe ? 'noopener' : undefined}>
                       <span class="apercu__vignette">{e.data.image
                         ? <img src={e.data.image} alt="" loading="lazy" />
@@ -96,12 +104,39 @@ const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
 
       <div id="vue-cartes">
       {groupes.map((g) => (
-        <div class="group">
+        <div class="group" data-groupe>
           <h2 class="group__title">{g.titre}</h2>
           <div class="egrid">{g.items.map((e) => <CarteEvenement e={e} />)}</div>
         </div>
       ))}
       </div>
+
+      {passes.length > 0 && (
+        <div class="passes" data-groupe hidden={passes.every((p) => p.cache)}>
+          <h2 class="group__title">Événements passés</h2>
+          <ul class="apercu">
+            {passes.map(({ e, texte, apres, cache }) => {
+              const href = hrefAgenda(e);
+              const externe = estExterne(href);
+              return (
+                <li class="apercu__ligne" data-apres={apres} hidden={cache}>
+                  <a href={href} target={externe ? '_blank' : undefined} rel={externe ? 'noopener' : undefined}>
+                    <span class="apercu__vignette">{e.data.image
+                      ? <img src={e.data.image} alt="" loading="lazy" />
+                      : <span class="apercu__vignette--vide" aria-hidden="true"></span>}</span>
+                    <span class="apercu__quand">{texte.split(' · ')[0]}</span>
+                    <span class="apercu__titre">{e.data.titre}</span>
+                    <span class="apercu__type"><span class={`ecard__tag type-${e.data.categorie}`}>{CATEGORIES[e.data.categorie] ?? e.data.categorie}</span></span>
+                    <span class="apercu__lieu">{e.data.lieu}</span>
+                    <span class="apercu__prix"></span>
+                    <span class="apercu__cta">Voir les infos <span aria-hidden="true">→</span></span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
   <script is:inline>

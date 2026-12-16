@@ -7,7 +7,7 @@ import Quete from '../components/Quete.astro';
 import Contact from '../components/Contact.astro';
 import Rangee from '../components/Rangee.astro';
 import { CODEX_OUVERT } from '../lib/etat.mjs';
-import { estPasse } from '../lib/passe.mjs';
+import { estPasse, dernierJour, jourIso } from '../lib/passe.mjs';
 import Appel from '../components/Appel.astro';
 import Lettre from '../components/Lettre.astro';
 import CarteEvenement from '../components/CarteEvenement.astro';
@@ -78,7 +78,11 @@ const reguliers = agendaPublie
   .slice(0, 2);
 const dates = [...prochaines, ...reguliers];
 // Le prochain rendez-vous daté : de quoi voir tout de suite ce qui vient, même en revenant.
-const prochain = prochaines[0];
+// Les suivants attendent, cachés : chacun prend la place quand celui d'avant est passé.
+const relais = prochaines.flatMap((e) => e.data.date
+  ? [{ e, quand: e.data.date, jusqu: dernierJour(e.data), texte: ligneDate(e.data) }]
+  : seancesAVenir(e.data).map((s: any) => ({ e, quand: s.date, jusqu: jourIso(s.date), texte: ligneDate({ seances: [s] }) })))
+  .sort((a, b) => a.quand.getTime() - b.quand.getTime());
 
 const temoins = acc.temoins ?? [];
 const appelLien = (await getEntry('pages', 'contact'))!.data.appel_lien;
@@ -138,20 +142,20 @@ const reglage = (c: string) => {
     </div>
   </section>
 
-  {prochain && (
-    <section class="prochain">
+  {relais.length > 0 && (
+    <div data-relais>{relais.map(({ e: prochain, jusqu, texte }, i) => <section class="prochain" data-jusqu={jusqu} hidden={i > 0}>
       <div class="wrap prochain__dedans">
         <a class="prochain__lien" href={hrefAgenda(prochain)}>
           {prochain.data.image && <span class="prochain__img"><img src={prochain.data.image} alt="" loading="lazy" /></span>}
           <span class="prochain__txt">
             <span class="prochain__label">Prochain rendez-vous</span>
             <span class="prochain__titre">{prochain.data.titre}</span>
-            <span class="prochain__quand">{ligneDate(prochain.data).replace('Prochaine : ', '')}{prochain.data.lieu ? ` · ${prochain.data.lieu.split(',')[0]}` : ''}</span>
+            <span class="prochain__quand">{texte.replace('Prochaine : ', '')}{prochain.data.lieu ? ` · ${prochain.data.lieu.split(',')[0]}` : ''}</span>
           </span>
         </a>
         <a class="btn btn--bleu prochain__tout" href="/agenda">Voir tous les événements</a>
       </div>
-    </section>
+    </section>)}</div>
   )}
 
   <!-- 2. CŒUR À CŒUR : ce qu'on traverse, dit d'une seule voix -->

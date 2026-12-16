@@ -23,9 +23,14 @@ const { n = 0, label = 'Éléments', classe = '' } = Astro.props;
       if (c.dataset.pret) return; c.dataset.pret = '1';
       var piste = c.querySelector('.carrousel__piste');
       if (!piste) return;
+      // Les cartes dont la date est passée sortent avant que le carrousel se compte.
+      Array.prototype.slice.call(piste.children).forEach(function (k) {
+        if (k.dataset.jusqu && window.jourPasse(k.dataset.jusqu)) k.remove();
+      });
       var cartes = Array.prototype.slice.call(piste.children);
       if (!cartes.length) return;
       var puces = Array.prototype.slice.call(c.querySelectorAll('.carrousel__puce'));
+      puces.splice(cartes.length).forEach(function (p) { p.remove(); });
       var fleches = Array.prototype.slice.call(c.querySelectorAll('.carrousel__btn'));
       function pos(i) { return cartes[i].offsetLeft - piste.offsetLeft; }
       function aller(i) {

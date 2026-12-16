@@ -14,7 +14,7 @@ import BarreAction from '../../components/BarreAction.astro';
 import { seuil, seuilDe, typeLabel } from '../../lib/univers.mjs';
 import { fil, description, PERSONNE_ID, SITE, abs } from '../../lib/seo';
 import { CODEX_OUVERT } from '../../lib/etat.mjs';
-import { estPasse, earlyBirdOuvert, dateEarlyBird } from '../../lib/passe.mjs';
+import { estPasse, earlyBirdOuvert, dateEarlyBird, dernierJour, jourIso } from '../../lib/passe.mjs';
 const ICONES = { 'Quand': 'date', 'Lieu': 'lieu', 'Tarif': 'prix', 'Early bird': 'duree' };
 export async function getStaticPaths() {
   const all = (await getCollection('agenda')).filter((e) => e.data.publie && !e.data.site);
@@ -38,6 +38,8 @@ const { Content } = await render(e);
 const d = e.data;
 const passe = estPasse(d);
 const avantOuvert = earlyBirdOuvert(d);
+// Le dernier jour : passé, la page retire ses boutons et le dit, sans être republiée.
+const fin = dernierJour(d);
 const quand = d.date ? new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(d.date) : (d.rythme ?? 'Sur inscription');
 const infos = [{ k: 'Quand', v: quand + (d.heure ? ` · ${d.heure}` : '') }];
 if (d.lieu) infos.push({ k: 'Lieu', v: d.lieu });
@@ -109,7 +111,8 @@ const jsonld = [
   <section class="page-hero page-hero--grand" style={`padding-bottom:${airSousBord('page-bas')}`}>{(d.image_hero ?? d.image) ? <img src={d.image_hero ?? d.image} alt="" /> : <div class="ph-band"></div>}
     {(d.image_hero ?? d.image) && <Separateur id="page-bas" cote="bas" couleur="var(--navy)" />}
     <div class="wrap">
-      <p class="eyebrow">{passe ? 'C’est passé' : quand}</p>
+      {!passe && <p class="eyebrow" data-jusqu={fin}>{quand}</p>}
+      {(passe || fin) && <p class="eyebrow" data-apres={fin} hidden={!passe}>C’est passé</p>}
       <h1>{d.titre}</h1>
       <p class="seuil-tag"><i>{s?.num}</i> {s?.nom}<Sigils ids={sigils} /></p>
       {souffles[0] && lignes.length > 0 && (
@@ -123,8 +126,8 @@ const jsonld = [
     <div class="ph-scroll"><span></span>Découvrir</div>
   </section>
 
-  {passe && (
-    <section>
+  {(passe || fin) && (
+    <section data-apres={fin} hidden={!passe}>
       <div class="narrow">
         <p class="muted" style="text-align:center;">
           Ce rendez-vous a eu lieu. <a href="/agenda">Les prochains sont par ici</a>, et la lettre
@@ -181,11 +184,11 @@ const jsonld = [
                 ))}
               </ul>
             ) : d.prix && <span class="billet__prix">{d.prix}</span>}
-            {avantOuvert && <span class="ecard__early">Early bird jusqu’au {dateEarlyBird(d)}</span>}
+            {avantOuvert && <span class="ecard__early" data-jusqu={jourIso(d.earlybird)}>Early bird jusqu’au {dateEarlyBird(d)}</span>}
           </div>
-          {lienAction && <a class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>}
-          {!passe && !lienAction && d.lien && <a class="cta" href={d.lien} target={d.lien.startsWith('http') ? '_blank' : undefined} rel="noopener">Plus d'infos <span class="line"></span></a>}
-          {!passe && (d.date || seancesParMois.length > 0) && <a class="btn-agenda" href={`/agenda/${e.id}.ics`} download data-evt="Ajout agenda"><Icone nom="date" taille={16} />{d.date ? 'Ajouter à mon agenda' : 'Ajouter les séances à mon agenda'}</a>}
+          {lienAction && <a data-jusqu={fin} class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>}
+          {!passe && !lienAction && d.lien && <a data-jusqu={fin} class="cta" href={d.lien} target={d.lien.startsWith('http') ? '_blank' : undefined} rel="noopener">Plus d'infos <span class="line"></span></a>}
+          {!passe && (d.date || seancesParMois.length > 0) && <a data-jusqu={fin} class="btn-agenda" href={`/agenda/${e.id}.ics`} download data-evt="Ajout agenda"><Icone nom="date" taille={16} />{d.date ? 'Ajouter à mon agenda' : 'Ajouter les séances à mon agenda'}</a>}
         </div>
       </div>
     </div>
@@ -197,9 +200,9 @@ const jsonld = [
         <div class="tete"><p class="eyebrow">Calendrier</p><h2><span class="script">Les prochaines</span> séances</h2></div>
         <div class="seances__mois">
           {seancesParMois.map(([mois, liste]) => (
-            <div class="seances__bloc">
+            <div class="seances__bloc" data-groupe>
               <h3>{mois}</h3>
-              <ul>{(liste as any[]).map((x) => <li><span class="seances__jour">{jourSeance(x.date)}</span><span class="seances__heure">{x.heure}</span>{x.note && <span class="seances__note">{x.note}</span>}</li>)}</ul>
+              <ul>{(liste as any[]).map((x) => <li data-jusqu={jourIso(x.date)}><span class="seances__jour">{jourSeance(x.date)}</span><span class="seances__heure">{x.heure}</span>{x.note && <span class="seances__note">{x.note}</span>}</li>)}</ul>
             </div>
           ))}
         </div>
@@ -229,7 +232,7 @@ const jsonld = [
             })}
           </div>
         </div>
-        {lienAction && <div class="offre-relance"><a class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a></div>}
+        {lienAction && <div data-jusqu={fin} class="offre-relance"><a class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a></div>}
       </div>
     </section>
   )}
@@ -265,7 +268,7 @@ const jsonld = [
   </section>
   <BarreAction titre={d.titre} sous={[billet ? `${billet.jour} ${billet.mois}` : d.rythme, d.prix].filter(Boolean).join(' · ')}>
     {lienAction
-      ? <a class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>
+      ? <a data-jusqu={fin} class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>
       : <a class="btn btn--solid" href={contact} data-evt="Contact">{d.date || d.reservable ? 'Écris-moi' : 'Me prévenir'}</a>}
   </BarreAction>
 </Base>

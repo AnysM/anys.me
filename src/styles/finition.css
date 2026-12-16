@@ -187,3 +187,8 @@ h2 .ligne { display: inline-block; margin-top: 0.3em; }
 h2 .script { margin-inline: 0.06em 0.14em; }
 /* Une offre peut n'avoir aucun texte libre : le bloc ne laisse alors pas de vide. */
 .prose:empty { display: none; }
+/* Les événements passés ferment l'agenda, en retrait. */
+.passes { margin-top: clamp(4rem, 9vw, 7rem); }
+.passes .group__title { margin-bottom: 1rem; }
+.passes .apercu__ligne { opacity: 0.62; transition: opacity 0.25s; }
+.passes .apercu__ligne:hover, .passes .apercu__ligne:focus-within { opacity: 1; }
