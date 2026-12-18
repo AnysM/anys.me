@@ -1281,3 +1281,9 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 /* La phrase qui ouvre la liste de l'espace perso. */
 .livrable__intro { color: #C2C5D2; line-height: 1.8; margin-top: clamp(1.4rem, 2.6vw, 2rem); }
 .livrable__intro + .livrable__liste { margin-top: 0.9rem; }
+
+/* Le haut d'une page d'agenda dit l'essentiel : quand, où, combien, et le bouton. */
+.page-hero__pratique { margin: 2rem auto 0; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; text-shadow: 0 2px 20px rgba(5,7,16,0.85); }
+.page-hero__pratique ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; font-family: 'Jost', sans-serif; font-size: 0.98rem; letter-spacing: 0.02em; color: var(--cream); }
+.page-hero__pratique li { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; }
+.page-hero__pratique li svg { color: var(--gold); flex: none; }

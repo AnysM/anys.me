@@ -7,7 +7,7 @@ heure: "17h - 20h"
 cta: "Je m'inscris"
 lien: "/contact?pour=La%20Salve%2C%20samedi%2023%20janvier&interet=decouvrir"
 image: /img/la-salve-danse.jpg
-resume: "Un temps de libération du corps par la danse. Musique et guidage à la voix."
+resume: "Danser toute la vie qui nous habite. Un temps de libération du corps par la danse. Musique et guidage à la voix."
 prix: "15€ à 40€"
 tarifs:
   - label: "Solidaire"

@@ -70,7 +70,7 @@ const souffles = d.citations ?? [];
 // Le résumé du hero : la première phrase dit ce que c'est, la suite invite.
 const phrases = (d.resume ?? '').split(/(?<=\.)\s+/).filter(Boolean);
 // Ce que c'est (en capitales, « | » pour aller à la ligne), l'invitation, puis la note pratique.
-const lignes = (d.accroche ?? phrases[0] ?? '').split('|').map((x) => x.trim()).filter(Boolean);
+const lignes = (d.accroche ?? phrases[0] ?? '').split('|').map((x) => x.trim().replace(/\.$/, '')).filter(Boolean);
 const note = phrases.length > 2 ? phrases[phrases.length - 1] : null;
 const invite = phrases.slice(1, note ? -1 : undefined).join(' ');
 const fmt = (t = '') => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
@@ -114,16 +114,24 @@ const jsonld = [
       {!passe && <p class="eyebrow" data-jusqu={fin}>{quand}</p>}
       {(passe || fin) && <p class="eyebrow" data-apres={fin} hidden={!passe}>{d.annule ? 'Annulé' : 'C’est passé'}</p>}
       <h1>{d.titre}</h1>
-      <p class="seuil-tag"><i>{s?.num}</i> {s?.nom}<Sigils ids={sigils} /></p>
-      {souffles[0] && lignes.length > 0 && (
+      {lignes.length > 0 && (
         <p class="page-hero__phrase">
           <span class="page-hero__quoi">{lignes.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}</span>
           {invite && <span class="page-hero__invite">{invite}</span>}
           {note && <span class="page-hero__note">{note}</span>}
         </p>
       )}
+      {!passe && (
+        <div class="page-hero__pratique" data-jusqu={fin}>
+          <ul>
+            <li><Icone nom="date" taille={15} />{billet && !d.date_fin ? `${billet.detail.split(' · ')[0].replace(/^./, (c) => c.toUpperCase())} ${quand.replace(/ \d{4}$/, '')}` : quand}{d.heure && !d.date_fin ? ` · ${d.heure.replace(' - ', ' à ')}` : ''}</li>
+            {d.lieu && <li><Icone nom="lieu" taille={15} />{(() => { const p = d.lieu.split(', '); return p.length > 2 ? `${p[0]}, ${p.at(-1)}` : d.lieu; })()}</li>}
+            {(d.tarifs?.length || d.prix) && <li><Icone nom="prix" taille={15} />{d.tarifs?.length ? d.tarifs.map((t) => `${t.prix} ${t.label.toLowerCase()}`).join(' · ') : d.prix}</li>}
+          </ul>
+          {lienAction && <a class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>}
+        </div>
+      )}
     </div>
-    <div class="ph-scroll"><span></span>Découvrir</div>
   </section>
 
   {(passe || fin) && (
