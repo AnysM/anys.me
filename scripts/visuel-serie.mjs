@@ -72,7 +72,7 @@ function corps(p) {
     <ul>${p.lignes.map((l) => `<li><b>${esc(l[0])}</b>${esc(l.slice(1))}</li>`).join('')}</ul>`;
   if (p.type === 'citation' && p.citations) return `
     <h2>${esc(p.surtitre)}</h2>
-    ${p.citations.map((c) => `<p class="phrase">« ${esc(c.texte)} »</p><p class="auteur">${esc(c.auteur)}</p>`).join('')}`;
+    ${p.citations.map((c) => `<p class="phrase">«&nbsp;${esc(c.texte)}&nbsp;»</p><p class="auteur">${esc(c.auteur)}</p>`).join('')}`;
   if (p.type === 'citation') return `
     <p class="guillemet">“</p>
     <p class="phrase">${esc(p.texte)}</p>
@@ -112,7 +112,7 @@ function html(p, W, H, { large = false } = {}) {
   .heure{font:500 52px ${S.sans};margin-top:6px}
   .lieu{font:500 22px ${S.sans};letter-spacing:.28em;color:${S.pale};margin-top:44px}
   h2{font:${S.intertitre};letter-spacing:.14em;line-height:1.2;color:${S.creme};margin-bottom:44px}
-  .phrase{font:italic 56px '${S.serif}';line-height:1.18;margin-top:30px}
+  .phrase{font:italic 56px '${S.serif}';line-height:1.18;margin-top:30px;text-wrap:balance}
   .phrase.fin{color:${S.accent};margin-top:50px;font-size:50px}
   ul{list-style:none;padding:0}
   li{font:italic 54px '${S.serif}';line-height:1.55}
