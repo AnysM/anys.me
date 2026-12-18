@@ -56,6 +56,8 @@ const groupesListe = [
 ].filter((g) => g.items.length > 0);
 
 // Vue d'ensemble : tout sur une ligne, dans le même ordre que les groupes.
+// Dans la liste, le lieu tient sur une ligne : le nom et la ville, sans la rue.
+const lieuCourt = (l?: string) => { const p = (l ?? '').split(', '); return p.length > 2 ? `${p[0]}, ${p.at(-1)}` : l; };
 const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retraite: 'Retraite', immersion: 'Immersion', residence: 'Résidence', cercle: 'Cercle', accompagnement: 'Accompagnement', soin: 'Soin' };
 ---
 <Base title="Agenda · ateliers, voyages sonores, retraites à Lyon | Anys Mechkar" description="Les prochaines dates d'Anys Mechkar : ateliers de méditation et de danse Butô, voyages sonores, cercles de parole et retraites, à Lyon et ailleurs.">
@@ -91,7 +93,7 @@ const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
                       <span class="apercu__quand">{quand}{suite.length > 0 && <span class="apercu__heure">{sep}{suite.join(' · ')}</span>}</span>
                       <span class="apercu__titre">{e.data.titre}</span>
                       <span class="apercu__type"><span class={`ecard__tag type-${e.data.categorie}`}>{CATEGORIES[e.data.categorie] ?? e.data.categorie}</span></span>
-                      <span class="apercu__lieu">{e.data.lieu}</span>
+                      <span class="apercu__lieu">{lieuCourt(e.data.lieu)}</span>
                       <span class="apercu__prix">{e.data.prix}</span>
                       <span class="apercu__cta">{externe ? (e.data.cta ?? 'En savoir plus') : 'Voir les infos'} <span aria-hidden="true">→</span></span>
                     </a>
@@ -128,7 +130,7 @@ const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
                     <span class="apercu__quand">{texte.split(' · ')[0]}</span>
                     <span class="apercu__titre">{e.data.titre}</span>
                     <span class="apercu__type"><span class={`ecard__tag type-${e.data.categorie}`}>{CATEGORIES[e.data.categorie] ?? e.data.categorie}</span></span>
-                    <span class="apercu__lieu">{e.data.lieu}</span>
+                    <span class="apercu__lieu">{lieuCourt(e.data.lieu)}</span>
                     <span class="apercu__prix">{e.data.annule && 'Annulé'}</span>
                     <span class="apercu__cta">Voir les infos <span aria-hidden="true">→</span></span>
                   </a>
@@ -151,7 +153,11 @@ const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
         if (nom !== 'passes') try { localStorage.setItem('vue-agenda', nom); } catch (e) {}
       }
       boutons.forEach(function (b) { b.addEventListener('click', function () { montrer(b.dataset.vue); }); });
-      try { var m = localStorage.getItem('vue-agenda'); if (m === 'liste') montrer('liste'); } catch (e) {}
+      // Sur téléphone, la vue d'ensemble s'ouvre d'abord : on y lit plus de dates d'un coup d'œil.
+      // Un choix déjà fait avec les boutons l'emporte.
+      var m = null;
+      try { m = localStorage.getItem('vue-agenda'); } catch (e) {}
+      if (m === 'liste' || (!m && window.matchMedia('(max-width: 760px)').matches)) montrer('liste');
     })();
   </script>
   <Lettre source="agenda" texte="Les nouvelles dates arrivent d'abord dans la lettre, avant d'être annoncées ailleurs. Une fois par mois, rien d'autre." />

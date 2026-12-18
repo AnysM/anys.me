@@ -765,18 +765,24 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
   background: linear-gradient(135deg, rgba(163,168,255,0.14), rgba(216,162,76,0.1)); }
 .apercu__ligne a:hover { background: rgba(236,231,222,0.04); padding-left: 0.9rem; }
 .apercu__quand { font-family: 'Jost', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.82rem; font-weight: 500; }
-.apercu__heure { font-weight: 300; color: rgba(236,231,222,0.7); }
+.apercu__heure { white-space: nowrap; font-weight: 300; color: rgba(236,231,222,0.7); }
 .apercu__titre { font-family: 'EB Garamond', serif; font-size: 1.28rem; }
 .apercu__type { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--indigo-soft); }
 .apercu__lieu, .apercu__prix { font-size: 0.88rem; color: var(--muted); }
 .apercu__prix { text-align: right; font-family: 'EB Garamond', serif; font-size: 1.05rem; color: var(--cream); }
+/* Sur téléphone, une colonne de lecture : la date, le titre, le lieu, puis le
+   type et le lien sur une même ligne. Rien ne se chevauche. */
 @media (max-width: 900px) {
-  .apercu__ligne a { grid-template-columns: 3rem 1fr auto; gap: 0.35rem 0.9rem; padding: 1rem 0.2rem; align-items: start; }
-  .apercu__vignette { width: 3rem; height: 3rem; grid-row: 1 / span 2; }
-  .apercu__quand { grid-column: 2; }
-  .apercu__prix { grid-column: 3; grid-row: 1; }
-  .apercu__titre { grid-column: 2 / -1; }
-  .apercu__type, .apercu__lieu { grid-column: auto; }
+  .apercu__ligne a { grid-template-columns: 3.4rem 1fr auto; grid-template-areas: "v q p" "v t t" "v l l" "v y c"; gap: 0.3rem 0.95rem; padding: 1.15rem 0.2rem; align-items: start; }
+  .apercu__vignette { grid-area: v; width: 3.4rem; height: 3.4rem; }
+  .apercu__quand { grid-area: q; font-size: 0.74rem; color: var(--gold); align-self: center; }
+  .apercu__prix { grid-area: p; font-size: 0.98rem; align-self: center; text-align: right; }
+  .apercu__titre { grid-area: t; font-size: 1.32rem; line-height: 1.2; }
+  .apercu__lieu { grid-area: l; font-size: 0.84rem; line-height: 1.45; }
+  .apercu__lieu:empty { display: none; }
+  .apercu__type { grid-area: y; align-self: center; margin-top: 0.45rem; }
+  .apercu__type .ecard__tag { font-size: 0.58rem; padding: 4px 10px; }
+  .apercu__ligne a .apercu__cta { grid-area: c; grid-column: auto; justify-self: end; align-self: center; margin-top: 0.45rem; font-size: 0.66rem; }
 }
 
 .apercu__groupe + .apercu__groupe { margin-top: clamp(2.6rem, 5vw, 3.6rem); }
