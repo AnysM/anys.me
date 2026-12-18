@@ -6,7 +6,7 @@ alias: [TAMAKEAPA, John Peiremans]
 resume: "L'univers de John Peiremans, créateur du jeu des 7 interlocuteurs."
 lien_externe: https://tamakeapa.com/le-jeu-des-7-interlocuteurs-tamakeapa/
 agenda:
-  - evenement: src/content/agenda/sept-interlocuteurs.md
+  - evenement: src/content/agenda/sept-interlocuteurs-21-octobre-2026.md
 logo: /img/logo-partner-white.png
 ordre: 44
 date: 2026-09-18

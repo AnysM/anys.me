@@ -6,7 +6,7 @@ alias: [voyages sonores, voyage sonore]
 question: "Qu'est-ce qu'un voyage sonore ?"
 resume: "Laisser le son délier les tensions, ouvrir la place aux émotions et à la créativité."
 agenda:
-  - evenement: src/content/agenda/voyage-sonore.md
+  - evenement: src/content/agenda/voyage-sonore-22-janvier-2027.md
   - evenement: src/content/agenda/infloressence.md
 liens:
   - fiche: src/content/codex/meditation.md

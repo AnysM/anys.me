@@ -15,6 +15,15 @@ var config_default = defineConfig({
         label: "Agenda \u2014 \xE9v\xE9nements",
         path: "src/content/agenda",
         format: "md",
+        // L'adresse d'un rendez-vous daté porte sa date : la-salve-23-janvier-2027.
+        // Chaque édition garde ainsi la sienne, et les archives ne se mélangent pas.
+        ui: { filename: { slugify: (v) => {
+          const nom = (v?.titre || "rendez-vous").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          if (!v?.date) return nom;
+          const d = new Date(v.date);
+          const mois = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"][d.getUTCMonth()];
+          return `${nom}-${d.getUTCDate()}-${mois}-${d.getUTCFullYear()}`;
+        } } },
         fields: [
           { type: "string", name: "titre", label: "Titre", isTitle: true, required: true },
           {

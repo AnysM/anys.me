@@ -10,7 +10,7 @@ offres:
   - offre: src/content/offres/soin-energetique.md
   - offre: src/content/offres/massage-a-l-huile.md
 agenda:
-  - evenement: src/content/agenda/sept-interlocuteurs.md
+  - evenement: src/content/agenda/sept-interlocuteurs-21-octobre-2026.md
 ordre: 41
 date: 2026-09-18
 image: /img/meiso-salle.jpg

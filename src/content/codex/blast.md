@@ -7,7 +7,7 @@ lien_externe: https://blastartlyon.sumupstore.com
 resume: "Collectif artistique, lieu du voyage sonore « Dans le Triangle »."
 logo: /img/logo-blast.png
 agenda:
-  - evenement: src/content/agenda/voyage-sonore.md
+  - evenement: src/content/agenda/voyage-sonore-22-janvier-2027.md
 ordre: 42
 date: 2026-09-18
 ---
