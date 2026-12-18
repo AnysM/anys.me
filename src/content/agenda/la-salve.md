@@ -2,14 +2,12 @@
 titre: "La Salve"
 categorie: atelier
 lieu: "Iona Yoga, 4 rue Edgar Varèse, Le Villars (Tournus)"
-rythme: "Une fois par mois"
-seances:
-  - date: 2027-01-23
-    heure: "17h - 20h"
+date: 2027-01-23
+heure: "17h - 20h"
 cta: "Je m'inscris"
 lien: "/contact?pour=La%20Salve%2C%20samedi%2023%20janvier&interet=decouvrir"
 image: /img/la-salve-danse.jpg
-resume: "Un temps de libération du corps par la danse. Musique et guidage à la voix. Une fois par mois."
+resume: "Un temps de libération du corps par la danse. Musique et guidage à la voix."
 prix: "15€ à 40€"
 tarifs:
   - label: "Solidaire"
@@ -35,7 +33,9 @@ temoignages:
     'n': "Catherine D."
     c: "La Salve"
 ---
-La Salve, c'est un temps de **libération du corps par la danse**. Musique et guidage à la voix.
+Un moment pour te déposer, **donner la parole au corps**, apaiser le mental et goûter l'instant présent, sans aucune projection, sans liste de « il faut », « je dois ».
+
+La Salve, c'est un temps de libération du corps par la danse. Musique et guidage à la voix.
 
 ## Rencontrer sa tribu du dedans
 
@@ -49,6 +49,7 @@ Aucune prédisposition, si ce n'est venir avec l'envie de tout donner.
 
 ## Élargir nos territoires
 
+- Sortir des sentiers battus et de ta zone de confort, respirer, te relier à des forces oubliées
 - Déposer et transformer ce qui pèse au quotidien : boucles mentales, émotions, lourdeur physique et fatigue
 - Retrouver un élan de vie authentique
 
