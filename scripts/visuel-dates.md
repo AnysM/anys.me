@@ -23,6 +23,8 @@ node scripts/visuel-dates.mjs --sortie ~/Desktop
 node scripts/visuel-dates.mjs --format story --titre serif --photo arbre-en-fleurs.jpg --sortie ~/Desktop
 ```
 
+Un autre atelier sans toucher au script : `--contenu fichier.json`, qui remplace les champs de l'objet `contenu` (exemple dans `communication/la-salve-23-janvier/contenu.json`).
+
 Options : `--format post|story|calque` (sans rien, les trois), `--titre manuscrit|serif`,
 `--photo <nom dans public/img>`, `--sortie <dossier>`.
 

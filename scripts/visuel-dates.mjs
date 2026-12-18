@@ -7,10 +7,12 @@
 //   node scripts/visuel-dates.mjs --format solo
 //   node scripts/visuel-dates.mjs --titre serif --photo fleurs-melees.jpg
 //   node scripts/visuel-dates.mjs --sortie ~/Desktop
+//   node scripts/visuel-dates.mjs --contenu communication/la-salve/contenu.json --format solo
 
 import sharp from 'sharp';
 import path from 'node:path';
 import os from 'node:os';
+import { readFileSync } from 'node:fs';
 
 // ---------------------------------------------------------------- le contenu
 
@@ -180,6 +182,10 @@ const lire = (nom, defaut) => {
   const i = args.indexOf(`--${nom}`);
   return i >= 0 && args[i + 1] ? args[i + 1] : defaut;
 };
+
+// Un autre atelier sans toucher au script : un fichier JSON qui remplace les champs de `contenu`.
+const fichierContenu = lire('contenu', null);
+if (fichierContenu) Object.assign(contenu, JSON.parse(readFileSync(fichierContenu.replace(/^~/, os.homedir()), 'utf8')));
 
 const variante = lire('titre', 'manuscrit');
 const photo = lire('photo', 'fleur-eclosion.jpg');

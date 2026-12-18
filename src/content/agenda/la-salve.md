@@ -1,11 +1,16 @@
 ---
 titre: "La Salve"
 categorie: atelier
-lieu: "Lieu à définir"
-rythme: "Une fois par mois, dates à annoncer"
+lieu: "Iona Yoga, 4 rue Edgar Varèse, Le Villars (Tournus)"
+rythme: "Une fois par mois"
+seances:
+  - date: 2027-01-23
+    heure: "17h - 20h"
+cta: "Je m'inscris"
+lien: "/contact?pour=La%20Salve%2C%20samedi%2023%20janvier&interet=decouvrir"
 image: /img/la-salve-danse.jpg
 resume: "Un temps de danse en groupe pour donner la parole au corps, apaiser le mental et élargir son territoire. Une fois par mois."
-reservable: false
+reservable: true
 ordre: 2
 publie: true
 temoignages:
