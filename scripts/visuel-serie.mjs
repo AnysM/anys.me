@@ -31,7 +31,7 @@ const tmp = mkdtempSync(path.join(os.tmpdir(), 'serie-'));
 
 const S = {
   fond: '#0B0705', creme: '#ECE7DE', accent: '#F0A35E', pale: '#B9B3C9',
-  titre: 'Fashion Norsa', tailleTitre: 160, intertitre: "500 54px Futura", serif: 'Cormorant Garamond', sans: 'Futura',
+  titre: 'Fashion Norsa', tailleTitre: 160, intertitre: "500 54px Futura", espaceIntertitre: '.14em', serif: 'Cormorant Garamond', sans: 'Futura',
   petit: "italic 96px 'Cormorant Garamond'", sous: "italic 58px 'Cormorant Garamond'",
   ...serie.style,
 };
@@ -112,7 +112,7 @@ function html(p, W, H, { large = false } = {}) {
   .date{font:500 76px ${S.sans};letter-spacing:.08em;margin-top:8px}
   .heure{font:500 52px ${S.sans};margin-top:6px}
   .lieu{font:500 22px ${S.sans};letter-spacing:.28em;color:${S.pale};margin-top:44px}
-  h2{font:${S.intertitre};letter-spacing:.14em;line-height:1.2;color:${S.creme};margin-bottom:44px}
+  h2{font:${S.intertitre};letter-spacing:${S.espaceIntertitre};line-height:1.2;color:${S.creme};margin-bottom:44px}
   .phrase{font:italic 56px '${S.serif}';line-height:1.18;margin-top:30px;text-wrap:balance}
   .phrase.fin{color:${S.accent};margin-top:50px;font-size:50px}
   ul{list-style:none;padding:0}
