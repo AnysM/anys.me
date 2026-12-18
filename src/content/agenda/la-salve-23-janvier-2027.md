@@ -38,9 +38,7 @@ temoignages:
     'n': "Catherine D."
     c: "La Salve"
 ---
-Un moment pour **te déposer**, **donner la parole au corps**, apaiser le mental et *goûter l'instant présent*, sans aucune projection, sans liste de « *il faut* », « *je dois* ».
-
-La Salve, c'est un temps de **libération du corps par la danse**. *Musique et guidage à la voix.*
+Un moment pour **te déposer**, **donner la parole au corps**, apaiser le mental et *goûter l'instant présent*, sans aucune projection, sans liste de « *il faut* », « *je dois* ».
 
 ## Rencontrer sa tribu du dedans
 
