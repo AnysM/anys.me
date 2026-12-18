@@ -66,6 +66,7 @@ export default defineConfig({
           { type: "boolean", name: "reservable", label: "Réservable" },
           { type: "number", name: "ordre", label: "Ordre d'affichage" },
           { type: "boolean", name: "publie", label: "Publié" },
+          { type: "boolean", name: "annule", label: "Annulé", description: "Le rendez-vous quitte les prochaines dates et passe dans les événements passés, marqué Annulé." },
           { type: "object", name: "temoignages", label: "Témoignages (affichés avant les tarifs)", list: true,
             ui: { itemProps: (i) => ({ label: i?.n ?? "Témoignage" }) },
             fields: [

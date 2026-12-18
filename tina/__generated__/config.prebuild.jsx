@@ -79,6 +79,7 @@ var config_default = defineConfig({
           { type: "boolean", name: "reservable", label: "R\xE9servable" },
           { type: "number", name: "ordre", label: "Ordre d'affichage" },
           { type: "boolean", name: "publie", label: "Publi\xE9" },
+          { type: "boolean", name: "annule", label: "Annul\xE9", description: "Le rendez-vous quitte les prochaines dates et passe dans les \xE9v\xE9nements pass\xE9s, marqu\xE9 Annul\xE9." },
           {
             type: "object",
             name: "temoignages",
