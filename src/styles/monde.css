@@ -1290,3 +1290,6 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 /* Sur une page d'agenda, la photo du haut se voit davantage : le texte garde son ombre. */
 .page-hero--evenement > img { opacity: 1; filter: saturate(1.1) brightness(0.9); }
 .page-hero--evenement::before { background: linear-gradient(to bottom, rgba(5,7,16,0.55), rgba(5,7,16,0.35) 35%, rgba(5,7,16,0.6) 70%, rgba(10,15,32,0.97)); }
+/* La Salve garde sur sa page l'écriture de ses visuels. */
+.page-hero--grand h1.titre-salve { font-family: 'Zeyada', cursive; font-weight: 400; text-transform: none; letter-spacing: 0.02em; font-size: clamp(4.4rem, 14vw, 8rem); line-height: 0.9; }
+.titre-salve span { font-size: 0.62em; margin-right: 0.12em; }

@@ -113,7 +113,9 @@ const jsonld = [
     <div class="wrap">
       {!passe && <p class="eyebrow" data-jusqu={fin}>{quand}</p>}
       {(passe || fin) && <p class="eyebrow" data-apres={fin} hidden={!passe}>{d.annule ? 'Annulé' : 'C’est passé'}</p>}
-      <h1>{d.titre}</h1>
+      {e.id.startsWith('la-salve')
+        ? <h1 class="titre-salve" aria-label={d.titre}><span>la</span>SALVE</h1>
+        : <h1>{d.titre}</h1>}
       {lignes.length > 0 && (
         <p class="page-hero__phrase">
           <span class="page-hero__quoi">{lignes.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}</span>
