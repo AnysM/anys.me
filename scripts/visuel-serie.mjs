@@ -66,7 +66,8 @@ function corps(p) {
     <p class="lieu">${esc(serie.lieu)}</p>`;
   if (p.type === 'texte') return `
     <h2>${esc(p.surtitre)}</h2>
-    ${p.paragraphes.map((x) => `<p class="phrase">${esc(x)}</p>`).join('')}`;
+    ${p.paragraphes.map((x) => `<p class="phrase">${esc(x)}</p>`).join('')}
+    ${p.conclusion ? `<p class="phrase fin">${esc(p.conclusion)}</p>` : ''}`;
   if (p.type === 'liste') return `
     <h2>${esc(p.surtitre)}</h2>
     <ul>${p.lignes.map((l) => `<li><b>${esc(l[0])}</b>${esc(l.slice(1))}</li>`).join('')}</ul>`;
