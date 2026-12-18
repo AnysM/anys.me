@@ -20,6 +20,7 @@ const agenda = defineCollection({
     lieu: z.string().optional(),
     prix: z.string().optional(),
     rythme: z.string().optional(),
+    annule: z.boolean().optional(),
     heure: z.string().optional(),
     earlybird: z.preprocess(videVersUndefined, z.coerce.date().optional()),
     tarifs: z.array(z.object({ label: z.string(), prix: z.string(), detail: z.string().optional(), avant: z.boolean().optional() })).optional(),

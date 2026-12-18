@@ -9,7 +9,8 @@ cta: "En savoir plus"
 site: "https://desertmiragejourney.com/index-fr.html"
 image: /img/desert-mirage-danse.webp
 resume: "Douze jours de résidence artistique dans le Sahara marocain, autour du 間 Ma, l'espace entre les choses. Marche nomade, bivouac, création."
-reservable: true
+reservable: false
+annule: true
 ordre: 5
 publie: true
 ---

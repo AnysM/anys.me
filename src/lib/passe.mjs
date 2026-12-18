@@ -16,6 +16,8 @@ export const dernierJour = (d) => jourIso(d.date_fin || d.date);
 
 /** Un rendez-vous est passé quand sa date de fin, ou sa dernière séance, est derrière nous. */
 export function estPasse(d, le = minuit()) {
+  // Un rendez-vous annulé quitte les prochaines dates tout de suite.
+  if (d.annule) return true;
   const fin = jour(d.date_fin) ?? jour(d.date);
   if (fin) return fin < le;
   // Un rendez-vous régulier continue entre deux calendriers : seules ses séances passent.

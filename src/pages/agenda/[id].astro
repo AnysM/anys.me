@@ -112,7 +112,7 @@ const jsonld = [
     {(d.image_hero ?? d.image) && <Separateur id="page-bas" cote="bas" couleur="var(--navy)" />}
     <div class="wrap">
       {!passe && <p class="eyebrow" data-jusqu={fin}>{quand}</p>}
-      {(passe || fin) && <p class="eyebrow" data-apres={fin} hidden={!passe}>C’est passé</p>}
+      {(passe || fin) && <p class="eyebrow" data-apres={fin} hidden={!passe}>{d.annule ? 'Annulé' : 'C’est passé'}</p>}
       <h1>{d.titre}</h1>
       <p class="seuil-tag"><i>{s?.num}</i> {s?.nom}<Sigils ids={sigils} /></p>
       {souffles[0] && lignes.length > 0 && (
@@ -130,7 +130,7 @@ const jsonld = [
     <section data-apres={fin} hidden={!passe}>
       <div class="narrow">
         <p class="muted" style="text-align:center;">
-          Ce rendez-vous a eu lieu. <a href="/agenda">Les prochains sont par ici</a>, et la lettre
+          {d.annule ? 'Ce rendez-vous a été annulé.' : 'Ce rendez-vous a eu lieu.'} <a href="/agenda">Les prochains sont par ici</a>, et la lettre
           annonce les dates avant tout le monde.
         </p>
       </div>

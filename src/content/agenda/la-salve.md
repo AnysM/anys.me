@@ -9,7 +9,15 @@ seances:
 cta: "Je m'inscris"
 lien: "/contact?pour=La%20Salve%2C%20samedi%2023%20janvier&interet=decouvrir"
 image: /img/la-salve-danse.jpg
-resume: "Un temps de danse en groupe pour donner la parole au corps, apaiser le mental et élargir son territoire. Une fois par mois."
+resume: "Un temps de libération du corps par la danse. Musique et guidage à la voix. Une fois par mois."
+prix: "15€ à 40€"
+tarifs:
+  - label: "Solidaire"
+    prix: "15€"
+  - label: "Plein"
+    prix: "30€"
+  - label: "Soutien"
+    prix: "40€"
 reservable: true
 ordre: 2
 publie: true
@@ -27,13 +35,24 @@ temoignages:
     'n': "Catherine D."
     c: "La Salve"
 ---
-Un moment pour te déposer, **donner la parole au corps**, apaiser le mental et goûter l'instant présent, sans aucune projection, sans liste de « il faut », « je dois ».
+La Salve, c'est un temps de **libération du corps par la danse**. Musique et guidage à la voix.
 
-On danse en groupe. Tu te donnes la permission d'être juste là, présent à toi-même, pour apprendre à t'aimer un peu plus à chaque rencontre, retrouver la joie et l'insouciance de l'enfant, le bonheur de rire sans raison apparente.
+## Rencontrer sa tribu du dedans
 
-La Salve crée un espace en dehors du temps pour réapprendre à vivre pleinement. Tu sors des sentiers battus et de ta zone de confort, tu respires, tu te relies à des forces oubliées, et tu **élargis ton territoire par la danse**.
+On traverse les territoires des 7 présences indigènes : la Vierge, le Sorcier, le Sage, l'Enfant, le Guerrier, la Lumière, l'Humain. Jusqu'à ce que ce soit elles qui dansent en nous.
 
-La Salve est un processus dansé transmis par John Peiremans (TAMAKEAPA), fondateur de l'école de chamanisme concret et créateur du jeu des 7 interlocuteurs.
+## Pour qui
+
+Pour celles et ceux qui ont envie de **se lâcher complètement**, d'explorer des façons de bouger encore inconnues, et de voyager dans leur monde intérieur.
+
+Aucune prédisposition, si ce n'est venir avec l'envie de tout donner.
+
+## Élargir nos territoires
+
+- Déposer et transformer ce qui pèse au quotidien : boucles mentales, émotions, lourdeur physique et fatigue
+- Retrouver un élan de vie authentique
+
+La tour de contrôle accompagne doucement sa chute.
 
 ## Ce que veut dire S.A.L.V.E.
 
@@ -43,6 +62,4 @@ La Salve est un processus dansé transmis par John Peiremans (TAMAKEAPA), fondat
 - **V**ivre intensément l'expérience
 - **É**largir notre territoire
 
-## Pour qui
-
-Pour toute personne qui sent l'appel d'aller voir un peu plus loin qui elle est. Aucune expérience requise.
+La Salve est un processus dansé transmis par John Peiremans (TAMAKEAPA), fondateur de l'école de chamanisme concret et créateur du jeu des 7 interlocuteurs.
