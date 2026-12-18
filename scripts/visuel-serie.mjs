@@ -4,148 +4,133 @@
 //
 //   node scripts/visuel-serie.mjs communication/la-salve-23-janvier/serie.json
 //
-// Même grammaire que visuel-dates.mjs : Futura pour l'information, Cormorant
-// Garamond italique pour les phrases, Biloxi Script pour le titre.
+// Chaque page est une petite page HTML photographiée par Chrome sans fenêtre :
+// le navigateur coupe les lignes tout seul et lit toutes les polices installées
+// sur le Mac (~/Library/Fonts), y compris celles qu'on vient d'ajouter.
+//
+// Les photos se cherchent à côté du JSON (dossier `photos/`), puis dans public/img.
+// Les polices et les couleurs se règlent dans `style` du JSON ; sinon, celles-ci.
 
 import sharp from 'sharp';
 import path from 'node:path';
-import { readFileSync, mkdirSync } from 'node:fs';
+import os from 'node:os';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, mkdtempSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
-const NAVY = '#0A0F20', CREAM = '#ECE7DE', GOLD = '#E0AE5E', PALE = '#A6ADC4';
-const SANS = 'Futura', SERIF = 'Cormorant Garamond', MAIN = 'Biloxi Script';
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const fichier = process.argv[2];
 if (!fichier) { console.error('Donne le fichier JSON de la série.'); process.exit(1); }
 const serie = JSON.parse(readFileSync(fichier, 'utf8'));
 const sortie = path.dirname(fichier);
 mkdirSync(sortie, { recursive: true });
+const tmp = mkdtempSync(path.join(os.tmpdir(), 'serie-'));
+
+const S = {
+  fond: '#0B0705', creme: '#ECE7DE', accent: '#F0A35E', pale: '#B9B3C9',
+  titre: 'Fashion Norsa', tailleTitre: 160, intertitre: "500 54px Futura", serif: 'Cormorant Garamond', sans: 'Futura',
+  petit: "italic 96px 'Cormorant Garamond'", sous: "italic 58px 'Cormorant Garamond'",
+  ...serie.style,
+};
 
 const esc = (t = '') => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-// Coupe une phrase en lignes d'au plus `max` caractères, sans couper les mots.
-function couper(texte, max) {
-  const lignes = [];
-  let l = '';
-  for (const mot of texte.split(' ')) {
-    if ((l + ' ' + mot).trim().length > max && l) { lignes.push(l); l = mot; }
-    else l = (l + ' ' + mot).trim();
+function photo(nom) {
+  for (const p of [path.join(sortie, 'photos', nom), path.join('public/img', nom)]) {
+    if (existsSync(p)) return `data:image/jpeg;base64,${readFileSync(p).toString('base64')}`;
   }
-  if (l) lignes.push(l);
-  return lignes;
+  throw new Error(`Photo introuvable : ${nom}`);
 }
 
-const texte = (x, y, t, { taille, famille = SANS, couleur = CREAM, espace = 0, style = 'normal', ancre = 'middle' }) =>
-  `<text x="${x}" y="${y}" text-anchor="${ancre}" font-family="${famille}" font-style="${style}" font-size="${taille}" letter-spacing="${espace}" fill="${couleur}">${esc(t)}</text>`;
-
-// Le voile : la photo reste lisible en haut, le texte se pose sur un navy presque plein.
-function voile(W, H, depart, plein = 0.93) {
-  const h = (y) => Math.max(0, Math.min(1, y / H)).toFixed(3);
-  return `<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${NAVY}" stop-opacity="0.10"/>
-      <stop offset="${h(depart - 260)}" stop-color="${NAVY}" stop-opacity="0.22"/>
-      <stop offset="${h(depart)}" stop-color="${NAVY}" stop-opacity="0.62"/>
-      <stop offset="${h(depart + 200)}" stop-color="${NAVY}" stop-opacity="${plein}"/>
-      <stop offset="1" stop-color="${NAVY}" stop-opacity="${plein}"/>
-    </linearGradient></defs><rect width="${W}" height="${H}" fill="url(#f)"/>`;
+// Le titre de l'événement : un petit mot en italique, puis le nom en capitales.
+// "la SALVE" → « la » en italique, « SALVE » dans la police du titre.
+function titre(t) {
+  const [petit, ...reste] = t.split(' ');
+  return reste.length && petit === petit.toLowerCase()
+    ? `<span class="petit">${esc(petit)}</span>${esc(reste.join(' '))}`
+    : esc(t);
 }
 
-// Une pile de lignes centrées, posée à partir de y. Rend le SVG et le y suivant.
-function pile(mid, y, lignes, opts, pas) {
-  let o = '';
-  for (const l of lignes) { o += texte(mid, y, l, opts); y += pas; }
-  return [o, y];
+function corps(p) {
+  if (p.type === 'annonce') return `
+    <h1 class="titre">${titre(serie.titre)}</h1>
+    <p class="sous">${esc(p.sousTitre)}</p>
+    <p class="jour">${esc(p.jour)}</p>
+    <p class="date">${esc(p.date)}</p>
+    <p class="heure">${esc(p.heure)}</p>
+    <p class="lieu">${esc(serie.lieu)}</p>`;
+  if (p.type === 'texte') return `
+    <h2>${esc(p.surtitre)}</h2>
+    ${p.paragraphes.map((x) => `<p class="phrase">${esc(x)}</p>`).join('')}`;
+  if (p.type === 'liste') return `
+    <h2>${esc(p.surtitre)}</h2>
+    <ul>${p.lignes.map((l) => `<li><b>${esc(l[0])}</b>${esc(l.slice(1))}</li>`).join('')}</ul>`;
+  if (p.type === 'citation') return `
+    <p class="guillemet">“</p>
+    <p class="phrase">${esc(p.texte)}</p>
+    <p class="auteur">${esc(p.auteur)}</p>`;
+  if (p.type === 'infos') return `
+    <h2>${esc(p.surtitre)}</h2>
+    <dl>${p.lignes.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    ${p.conclusion ? `<p class="phrase fin">${esc(p.conclusion)}</p>` : ''}`;
+  throw new Error(`Type de page inconnu : ${p.type}`);
 }
 
-// ---------------------------------------------------------------- les pages
+// Le voile monte plus haut quand la page porte beaucoup de texte.
+const charge = (p) => (p.type === 'annonce' ? 0 : ['liste', 'infos'].includes(p.type) ? 2 : 1);
 
-function page(p, W, H) {
-  const mid = W / 2;
+function html(p, W, H, { large = false } = {}) {
   const story = H > 1500;
-  // Le texte commence plus bas en story : le haut de l'écran reste à la photo.
-  // Les infos pratiques prennent plus de place : elles montent un peu.
-  const haut = (story ? 860 : 560) - (p.type === 'infos' ? 90 : 0);
-  let o = voile(W, H, haut - 60, p.type === 'annonce' ? 0.93 : 0.9);
-  let y = haut;
-
-  if (p.type === 'annonce') {
-    o += texte(mid, y, serie.titre, { taille: 146, famille: MAIN });
-    y += 80;
-    o += texte(mid, y, p.sousTitre, { taille: 28, couleur: GOLD, espace: 4 });
-    y += 90;
-    let s; [s, y] = pile(mid, y, couper(p.phrase, 44), { taille: 44, famille: SERIF, style: 'italic' }, 54); o += s;
-    y += story ? 110 : 70;
-    o += texte(mid, y, p.jour, { taille: 34, couleur: PALE, espace: 11 });
-    o += texte(mid, y + 82, p.date, { taille: 72, espace: 6 });
-    o += texte(mid, y + 170, p.heure, { taille: 56, couleur: GOLD, espace: 2 });
-  } else if (p.type === 'texte') {
-    o += texte(mid, y, p.surtitre, { taille: 28, couleur: GOLD, espace: 6 });
-    y += 110;
-    for (const par of p.paragraphes) {
-      let s; [s, y] = pile(mid, y, couper(par, 34), { taille: 58, famille: SERIF, style: 'italic' }, 70); o += s;
-      y += 44;
-    }
-  } else if (p.type === 'liste') {
-    o += texte(mid, y, p.surtitre, { taille: 28, couleur: GOLD, espace: 6 });
-    y += 120;
-    for (const l of p.lignes) {
-      // L'initiale en or, le reste du mot en crème.
-      o += `<text x="${mid}" y="${y}" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="54"><tspan fill="${GOLD}" font-family="${SANS}" font-style="normal" font-size="56">${esc(l[0])}</tspan><tspan fill="${CREAM}">${esc(l.slice(1))}</tspan></text>`;
-      y += 86;
-    }
-  } else if (p.type === 'citation') {
-    o += texte(mid, y - 20, '“', { taille: 140, famille: SERIF, couleur: GOLD });
-    y += 70;
-    let s; [s, y] = pile(mid, y, couper(p.texte, 32), { taille: 56, famille: SERIF, style: 'italic' }, 68); o += s;
-    o += texte(mid, y + 40, p.auteur, { taille: 26, couleur: PALE, espace: 6 });
-  } else if (p.type === 'infos') {
-    o += texte(mid, y, p.surtitre, { taille: 28, couleur: GOLD, espace: 6 });
-    y += 110;
-    for (const [k, v] of p.lignes) {
-      o += texte(mid, y, k, { taille: 24, couleur: PALE, espace: 6 });
-      let s; [s, y] = pile(mid, y + 54, couper(v, 34), { taille: 42 }, 52); o += s;
-      y += 44;
-    }
-  }
-
-  o += texte(mid, H - (story ? 300 : 90), serie.pied, { taille: 24, couleur: GOLD, espace: 6 });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${o}</svg>`;
+  const c = charge(p);
+  const voile = large
+    ? `linear-gradient(90deg, rgba(11,7,5,.05) 28%, rgba(11,7,5,.85) 50%, rgba(11,7,5,.96) 70%)`
+    : `linear-gradient(180deg, rgba(11,7,5,${c ? .15 : 0}) ${[26, 14, 6][c]}%, rgba(11,7,5,.55) ${[44, 34, 26][c]}%, rgba(11,7,5,.93) ${[62, 52, 44][c]}%)`;
+  return `<!doctype html><meta charset="utf-8"><style>
+  html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:${S.fond}}
+  .f{position:absolute;inset:0;background:url("${photo(p.photo ?? serie.photo)}") ${p.cadrage ?? 'center'}/cover no-repeat}
+  .v{position:absolute;inset:0;background:${voile}}
+  .t{position:absolute;text-align:center;color:${S.creme};
+     ${large ? `left:${W / 2}px;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;transform:scale(.86)` : `left:70px;right:70px;bottom:${story ? 300 : 120}px`}}
+  p,h1,h2,ul,dl{margin:0}
+  .titre{font:normal ${S.tailleTitre}px '${S.titre}';letter-spacing:.03em;line-height:.8}
+  .petit{font:${S.petit};margin-right:.12em}
+  .sous{font:${S.sous};color:${S.accent};margin-top:24px;line-height:1.1}
+  .jour{font:500 30px ${S.sans};letter-spacing:.3em;color:${S.pale};margin-top:56px}
+  .date{font:500 76px ${S.sans};letter-spacing:.08em;margin-top:8px}
+  .heure{font:500 52px ${S.sans};margin-top:6px}
+  .lieu{font:500 22px ${S.sans};letter-spacing:.28em;color:${S.pale};margin-top:44px}
+  h2{font:${S.intertitre};letter-spacing:.14em;line-height:1.2;color:${S.creme};margin-bottom:44px}
+  .phrase{font:italic 56px '${S.serif}';line-height:1.18;margin-top:30px}
+  .phrase.fin{color:${S.accent};margin-top:50px;font-size:50px}
+  ul{list-style:none;padding:0}
+  li{font:italic 54px '${S.serif}';line-height:1.55}
+  li b{font:500 54px ${S.sans};color:${S.accent};margin-right:.08em}
+  dl{display:grid;gap:30px}
+  dt{font:500 24px ${S.sans};letter-spacing:.28em;color:${S.accent}}
+  dd{margin:6px 0 0;font:500 44px ${S.sans};line-height:1.2}
+  .guillemet{font:normal 180px '${S.serif}';color:${S.accent};line-height:.6;margin-bottom:10px}
+  .auteur{font:500 26px ${S.sans};letter-spacing:.3em;color:${S.pale};margin-top:40px}
+  .pied{position:absolute;left:0;right:0;bottom:${story ? 220 : 48}px;text-align:center;font:500 22px ${S.sans};letter-spacing:.3em;color:${S.accent}}
+  </style><div class="f"></div><div class="v"></div><div class="t">${corps(p)}</div>${large ? '' : `<div class="pied">${esc(serie.pied)}</div>`}`;
 }
 
-// La couverture Facebook : la photo à gauche, l'annonce sur un navy à droite.
-function couverture(W, H) {
-  const p = serie.pages.find((x) => x.type === 'annonce');
-  const cx = 1440;
-  let o = `<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0.30" stop-color="${NAVY}" stop-opacity="0.05"/>
-      <stop offset="0.52" stop-color="${NAVY}" stop-opacity="0.85"/>
-      <stop offset="1" stop-color="${NAVY}" stop-opacity="0.95"/>
-    </linearGradient></defs><rect width="${W}" height="${H}" fill="url(#h)"/>`;
-  let y = 250;
-  o += texte(cx, y, serie.titre, { taille: 150, famille: MAIN });
-  o += texte(cx, y + 80, p.sousTitre, { taille: 28, couleur: GOLD, espace: 4 });
-  y += 170;
-  let s; [s, y] = pile(cx, y, couper(p.phrase, 40), { taille: 42, famille: SERIF, style: 'italic' }, 52); o += s;
-  y += 70;
-  o += texte(cx, y, `${p.jour} ${p.date}`, { taille: 56, espace: 5 });
-  o += texte(cx, y + 76, p.heure, { taille: 48, couleur: GOLD, espace: 2 });
-  o += texte(cx, y + 170, serie.lieu, { taille: 24, couleur: PALE, espace: 4 });
-  o += texte(cx, y + 220, serie.pied, { taille: 22, couleur: GOLD, espace: 6 });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${o}</svg>`;
-}
-
-async function rendre(svg, W, H, photo, cadrage, nom) {
-  const image = await sharp(path.join('public/img', photo)).resize(W, H, { fit: 'cover', position: cadrage ?? 'centre' }).toBuffer();
+async function rendre(code, W, H, nom) {
+  const h = path.join(tmp, nom + '.html'), png = path.join(tmp, nom + '.png');
+  writeFileSync(h, code);
+  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=3000',
+    `--window-size=${W},${H}`, `--screenshot=${png}`, 'file://' + h], { stdio: 'ignore' });
   const f = path.join(sortie, nom);
-  await sharp(image).composite([{ input: Buffer.from(svg), top: 0, left: 0 }]).jpeg({ quality: 92 }).toFile(f);
+  await sharp(png).jpeg({ quality: 92 }).toFile(f);
   console.log(f);
 }
 
-const n = String(serie.pages.length);
 for (const [i, p] of serie.pages.entries()) {
   const num = String(i + 1).padStart(2, '0');
-  const photo = p.photo ?? serie.photo;
-  await rendre(page(p, 1080, 1350), 1080, 1350, photo, p.cadrage, `${serie.nom}-${num}-post.jpg`);
-  await rendre(page(p, 1080, 1920), 1080, 1920, photo, p.cadrage, `${serie.nom}-${num}-story.jpg`);
+  await rendre(html(p, 1080, 1350), 1080, 1350, `${serie.nom}-${num}-post.jpg`);
+  await rendre(html(p, 1080, 1920), 1080, 1920, `${serie.nom}-${num}-story.jpg`);
 }
-await rendre(couverture(1920, 1005), 1920, 1005, serie.photo, 'left', `${serie.nom}-facebook.jpg`);
-console.log(`${n} pages, en post et en story, et la couverture Facebook.`);
+const annonce = serie.pages.find((x) => x.type === 'annonce');
+await rendre(html({ ...annonce, photo: serie.facebook?.photo ?? annonce.photo ?? serie.photo, cadrage: serie.facebook?.cadrage ?? 'left center' }, 1920, 1005, { large: true }),
+  1920, 1005, `${serie.nom}-facebook.jpg`);
+rmSync(tmp, { recursive: true, force: true });
+console.log(`${serie.pages.length} pages, en post et en story, et la couverture Facebook.`);
