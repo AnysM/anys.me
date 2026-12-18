@@ -760,10 +760,10 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .apercu__vignette { display: block; width: 3.6rem; height: 3.6rem; border-radius: 10px; overflow: hidden; background: var(--surface); }
 .apercu__vignette img { width: 100%; height: 100%; object-fit: cover; display: block;
   transition: transform 0.4s var(--ease, ease); }
-.apercu__ligne a:hover .apercu__vignette img { transform: scale(1.06); }
+@media (hover: hover) { .apercu__ligne a:hover .apercu__vignette img { transform: scale(1.06); } }
 .apercu__vignette--vide { display: block; width: 100%; height: 100%;
   background: linear-gradient(135deg, rgba(163,168,255,0.14), rgba(216,162,76,0.1)); }
-.apercu__ligne a:hover { background: rgba(236,231,222,0.04); padding-left: 0.9rem; }
+@media (hover: hover) { .apercu__ligne a:hover { background: rgba(236,231,222,0.04); padding-left: 0.9rem; } }
 .apercu__quand { font-family: 'Jost', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.82rem; font-weight: 500; }
 .apercu__heure { white-space: nowrap; font-weight: 300; color: rgba(236,231,222,0.7); }
 .apercu__titre { font-family: 'EB Garamond', serif; font-size: 1.28rem; }
@@ -788,7 +788,7 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .apercu__groupe + .apercu__groupe { margin-top: clamp(2.6rem, 5vw, 3.6rem); }
 .apercu__groupe .group__title { margin-bottom: 1rem; }
 .apercu__cta { justify-self: end; white-space: nowrap; font-family: 'Jost', sans-serif; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; color: var(--gold); transition: transform 0.25s; }
-.apercu__ligne a:hover .apercu__cta { transform: translateX(4px); }
+@media (hover: hover) { .apercu__ligne a:hover .apercu__cta { transform: translateX(4px); } }
 @media (max-width: 900px) { .apercu__cta { grid-column: 1 / -1; justify-self: start; margin-top: 0.3rem; } }
 .vues button { display: inline-flex; align-items: center; gap: 0.5rem; }
 .vues__ico { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
