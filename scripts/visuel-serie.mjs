@@ -11,6 +11,7 @@
 // Les photos se cherchent à côté du JSON (dossier `photos/`), puis dans public/img.
 // Une page peut superposer deux photos : `fond` (un paysage) en dessous, `photo`
 // (une danse) par-dessus, fondue en `fusion` (screen par défaut) à `opacite`.
+// Avec `couleur`, le paysage devient une transparence (`opaciteFond`) sur cette couleur.
 // Les polices et les couleurs se règlent dans `style` du JSON ; sinon, celles-ci.
 
 import sharp from 'sharp';
@@ -35,7 +36,9 @@ const S = {
   ...serie.style,
 };
 
-const esc = (t = '') => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Échappe le texte, et colle les guillemets à leur mot pour qu'aucun ne reste seul en bout de ligne.
+const esc = (t = '') => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([?!:;])/g, '\u00a0$1');
 
 function photo(nom) {
   for (const p of [path.join(sortie, 'photos', nom), path.join('public/img', nom)]) {
@@ -67,6 +70,9 @@ function corps(p) {
   if (p.type === 'liste') return `
     <h2>${esc(p.surtitre)}</h2>
     <ul>${p.lignes.map((l) => `<li><b>${esc(l[0])}</b>${esc(l.slice(1))}</li>`).join('')}</ul>`;
+  if (p.type === 'citation' && p.citations) return `
+    <h2>${esc(p.surtitre)}</h2>
+    ${p.citations.map((c) => `<p class="phrase">« ${esc(c.texte)} »</p><p class="auteur">${esc(c.auteur)}</p>`).join('')}`;
   if (p.type === 'citation') return `
     <p class="guillemet">“</p>
     <p class="phrase">${esc(p.texte)}</p>
@@ -84,14 +90,16 @@ const charge = (p) => (p.type === 'annonce' ? 0 : ['liste', 'infos'].includes(p.
 function html(p, W, H, { large = false } = {}) {
   const story = H > 1500;
   const c = charge(p);
+  // Le voile prend la couleur de la page, assombrie : le texte reste lisible, la teinte reste.
+  const [r, g, b] = p.couleur ? p.couleur.match(/\w\w/g).map((x) => Math.round(parseInt(x, 16) * .45)) : [11, 7, 5];
   const voile = large
-    ? `linear-gradient(90deg, rgba(11,7,5,.05) 28%, rgba(11,7,5,.85) 50%, rgba(11,7,5,.96) 70%)`
-    : `linear-gradient(180deg, rgba(11,7,5,${c ? .15 : 0}) ${[26, 14, 6][c]}%, rgba(11,7,5,.55) ${[44, 34, 26][c]}%, rgba(11,7,5,.93) ${[62, 52, 44][c]}%)`;
+    ? `linear-gradient(90deg, rgba(${r},${g},${b},.05) 28%, rgba(${r},${g},${b},.85) 50%, rgba(${r},${g},${b},.96) 70%)`
+    : `linear-gradient(180deg, rgba(${r},${g},${b},${c ? .15 : 0}) ${[26, 14, 6][c]}%, rgba(${r},${g},${b},.55) ${[44, 34, 26][c]}%, rgba(${r},${g},${b},.93) ${[62, 52, 44][c]}%)`;
   return `<!doctype html><meta charset="utf-8"><style>
-  html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:${S.fond}}
-  .fond{position:absolute;inset:0;background:url("${p.fond ? photo(p.fond) : ''}") ${p.cadrageFond ?? 'center'}/cover no-repeat}
+  html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:${p.couleur ?? S.fond}}
+  .fond{position:absolute;inset:0;background:url("${p.fond ? photo(p.fond) : ''}") ${p.cadrageFond ?? 'center'}/cover no-repeat;filter:${p.filtreFond ?? 'none'};opacity:${p.opaciteFond ?? 1}}
   .f{position:absolute;inset:0;background:url("${photo(p.photo ?? serie.photo)}") ${p.cadrage ?? 'center'}/cover no-repeat;
-     ${p.fond ? `mix-blend-mode:${p.fusion ?? 'screen'};opacity:${p.opacite ?? 1}` : ''}}
+     ${p.fond ? `mix-blend-mode:${p.fusion ?? 'screen'};opacity:${p.opacite ?? 1};filter:${p.filtre ?? 'brightness(1.35) contrast(1.2)'}` : ''}}
   .v{position:absolute;inset:0;background:${voile}}
   .t{position:absolute;text-align:center;color:${S.creme};
      ${large ? `left:${W / 2}px;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;transform:scale(.86)` : `left:70px;right:70px;bottom:${story ? 300 : 120}px`}}
