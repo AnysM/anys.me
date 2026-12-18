@@ -45,7 +45,7 @@ On traverse les territoires des 7 présences indigènes : la Vierge, le Sorcier,
 
 Pour celles et ceux qui ont envie de **se lâcher complètement**, d'explorer des façons de bouger encore inconnues, et de voyager dans leur monde intérieur.
 
-Aucune prédisposition, si ce n'est venir avec l'envie de tout donner.
+Aucune prédisposition, si ce n'est venir avec l'envie de vivre intensément l'expérience.
 
 ## Élargir nos territoires
 

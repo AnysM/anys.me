@@ -100,7 +100,7 @@ function html(p, W, H, { large = false } = {}) {
   html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:${p.couleur ?? S.fond}}
   .fond{position:absolute;inset:0;background:url("${p.fond ? photo(p.fond) : ''}") ${p.cadrageFond ?? 'center'}/cover no-repeat;filter:${p.filtreFond ?? 'none'};opacity:${p.opaciteFond ?? 1}}
   .f{position:absolute;inset:0;background:url("${photo(p.photo ?? serie.photo)}") ${p.cadrage ?? 'center'}/cover no-repeat;
-     ${p.fond ? `mix-blend-mode:${p.fusion ?? 'screen'};opacity:${p.opacite ?? 1};filter:${p.filtre ?? 'brightness(1.35) contrast(1.2)'}` : ''}}
+     ${p.fond ? `mix-blend-mode:${p.fusion ?? 'screen'};opacity:${p.opacite ?? 1};filter:${p.filtre ?? 'brightness(1.35) contrast(1.2)'}` : ''};${p.miroir ? 'transform:scaleX(-1)' : ''}}
   .v{position:absolute;inset:0;background:${voile}}
   .t{position:absolute;text-align:center;color:${S.creme};
      ${large ? `left:${W / 2}px;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;transform:scale(.86)` : `left:70px;right:70px;bottom:${story ? 340 : 170}px`}}
