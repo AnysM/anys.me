@@ -103,7 +103,7 @@ function html(p, W, H, { large = false } = {}) {
      ${p.fond ? `mix-blend-mode:${p.fusion ?? 'screen'};opacity:${p.opacite ?? 1};filter:${p.filtre ?? 'brightness(1.35) contrast(1.2)'}` : ''}}
   .v{position:absolute;inset:0;background:${voile}}
   .t{position:absolute;text-align:center;color:${S.creme};
-     ${large ? `left:${W / 2}px;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;transform:scale(.86)` : `left:70px;right:70px;bottom:${story ? 300 : 120}px`}}
+     ${large ? `left:${W / 2}px;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;transform:scale(.86)` : `left:70px;right:70px;bottom:${story ? 340 : 170}px`}}
   p,h1,h2,ul,dl{margin:0}
   .titre{font:normal ${S.tailleTitre}px '${S.titre}';letter-spacing:.03em;line-height:.8}
   .petit{font:${S.petit};margin-right:.12em}
@@ -123,7 +123,7 @@ function html(p, W, H, { large = false } = {}) {
   dd{margin:6px 0 0;font:500 44px ${S.sans};line-height:1.2}
   .guillemet{font:normal 180px '${S.serif}';color:${S.accent};line-height:.6;margin-bottom:10px}
   .auteur{font:500 26px ${S.sans};letter-spacing:.3em;color:${S.pale};margin-top:40px}
-  .pied{position:absolute;left:0;right:0;bottom:${story ? 220 : 48}px;text-align:center;font:500 22px ${S.sans};letter-spacing:.3em;color:${S.accent}}
+  .pied{position:absolute;left:0;right:0;bottom:${story ? 220 : 48}px;text-align:center;font:500 22px ${S.sans};letter-spacing:.3em;color:#fff;opacity:.55}
   </style>${p.fond ? '<div class="fond"></div>' : ''}<div class="f"></div><div class="v"></div><div class="t">${corps(p)}</div>${large ? '' : `<div class="pied">${esc(serie.pied)}</div>`}`;
 }
 
