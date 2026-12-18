@@ -32,7 +32,7 @@ const tmp = mkdtempSync(path.join(os.tmpdir(), 'serie-'));
 const S = {
   fond: '#0B0705', creme: '#ECE7DE', accent: '#F0A35E', pale: '#B9B3C9',
   titre: 'Fashion Norsa', tailleTitre: 160, intertitre: "500 54px Futura", espaceIntertitre: '.14em', serif: 'Cormorant Garamond', sans: 'Futura',
-  petit: "italic 96px 'Cormorant Garamond'", sous: "italic 58px 'Cormorant Garamond'",
+  petit: "italic 96px 'Cormorant Garamond'", phrase: "400 40px Futura", sous: "italic 58px 'Cormorant Garamond'",
   ...serie.style,
 };
 
@@ -113,10 +113,10 @@ function html(p, W, H, { large = false } = {}) {
   .heure{font:500 52px ${S.sans};margin-top:6px}
   .lieu{font:500 22px ${S.sans};letter-spacing:.28em;color:${S.pale};margin-top:44px}
   h2{font:${S.intertitre};letter-spacing:${S.espaceIntertitre};line-height:1.2;color:${S.creme};margin-bottom:44px}
-  .phrase{font:italic 56px '${S.serif}';line-height:1.18;margin-top:30px;text-wrap:balance}
-  .phrase.fin{color:${S.accent};margin-top:50px;font-size:50px}
+  .phrase{font:${S.phrase};line-height:1.35;margin-top:26px;text-wrap:balance}
+  .phrase.fin{color:${S.accent};margin-top:40px}
   ul{list-style:none;padding:0}
-  li{font:italic 54px '${S.serif}';line-height:1.55}
+  li{font:${S.phrase};line-height:1.6}
   li b{font:500 54px ${S.sans};color:${S.accent};margin-right:.08em}
   dl{display:grid;gap:30px}
   dt{font:500 24px ${S.sans};letter-spacing:.28em;color:${S.accent}}
