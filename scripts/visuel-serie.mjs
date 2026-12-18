@@ -9,6 +9,8 @@
 // sur le Mac (~/Library/Fonts), y compris celles qu'on vient d'ajouter.
 //
 // Les photos se cherchent à côté du JSON (dossier `photos/`), puis dans public/img.
+// Une page peut superposer deux photos : `fond` (un paysage) en dessous, `photo`
+// (une danse) par-dessus, fondue en `fusion` (screen par défaut) à `opacite`.
 // Les polices et les couleurs se règlent dans `style` du JSON ; sinon, celles-ci.
 
 import sharp from 'sharp';
@@ -87,7 +89,9 @@ function html(p, W, H, { large = false } = {}) {
     : `linear-gradient(180deg, rgba(11,7,5,${c ? .15 : 0}) ${[26, 14, 6][c]}%, rgba(11,7,5,.55) ${[44, 34, 26][c]}%, rgba(11,7,5,.93) ${[62, 52, 44][c]}%)`;
   return `<!doctype html><meta charset="utf-8"><style>
   html,body{margin:0;width:${W}px;height:${H}px;overflow:hidden;background:${S.fond}}
-  .f{position:absolute;inset:0;background:url("${photo(p.photo ?? serie.photo)}") ${p.cadrage ?? 'center'}/cover no-repeat}
+  .fond{position:absolute;inset:0;background:url("${p.fond ? photo(p.fond) : ''}") ${p.cadrageFond ?? 'center'}/cover no-repeat}
+  .f{position:absolute;inset:0;background:url("${photo(p.photo ?? serie.photo)}") ${p.cadrage ?? 'center'}/cover no-repeat;
+     ${p.fond ? `mix-blend-mode:${p.fusion ?? 'screen'};opacity:${p.opacite ?? 1}` : ''}}
   .v{position:absolute;inset:0;background:${voile}}
   .t{position:absolute;text-align:center;color:${S.creme};
      ${large ? `left:${W / 2}px;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;transform:scale(.86)` : `left:70px;right:70px;bottom:${story ? 300 : 120}px`}}
@@ -111,7 +115,7 @@ function html(p, W, H, { large = false } = {}) {
   .guillemet{font:normal 180px '${S.serif}';color:${S.accent};line-height:.6;margin-bottom:10px}
   .auteur{font:500 26px ${S.sans};letter-spacing:.3em;color:${S.pale};margin-top:40px}
   .pied{position:absolute;left:0;right:0;bottom:${story ? 220 : 48}px;text-align:center;font:500 22px ${S.sans};letter-spacing:.3em;color:${S.accent}}
-  </style><div class="f"></div><div class="v"></div><div class="t">${corps(p)}</div>${large ? '' : `<div class="pied">${esc(serie.pied)}</div>`}`;
+  </style>${p.fond ? '<div class="fond"></div>' : ''}<div class="f"></div><div class="v"></div><div class="t">${corps(p)}</div>${large ? '' : `<div class="pied">${esc(serie.pied)}</div>`}`;
 }
 
 async function rendre(code, W, H, nom) {
@@ -130,7 +134,7 @@ for (const [i, p] of serie.pages.entries()) {
   await rendre(html(p, 1080, 1920), 1080, 1920, `${serie.nom}-${num}-story.jpg`);
 }
 const annonce = serie.pages.find((x) => x.type === 'annonce');
-await rendre(html({ ...annonce, photo: serie.facebook?.photo ?? annonce.photo ?? serie.photo, cadrage: serie.facebook?.cadrage ?? 'left center' }, 1920, 1005, { large: true }),
+await rendre(html({ ...annonce, ...serie.facebook }, 1920, 1005, { large: true }),
   1920, 1005, `${serie.nom}-facebook.jpg`);
 rmSync(tmp, { recursive: true, force: true });
 console.log(`${serie.pages.length} pages, en post et en story, et la couverture Facebook.`);
