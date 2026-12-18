@@ -38,27 +38,27 @@ temoignages:
     'n': "Catherine D."
     c: "La Salve"
 ---
-Un moment pour te déposer, **donner la parole au corps**, apaiser le mental et goûter l'instant présent, sans aucune projection, sans liste de « il faut », « je dois ».
+Un moment pour **te déposer**, **donner la parole au corps**, apaiser le mental et *goûter l'instant présent*, sans aucune projection, sans liste de « *il faut* », « *je dois* ».
 
-La Salve, c'est un temps de libération du corps par la danse. Musique et guidage à la voix.
+La Salve, c'est un temps de **libération du corps par la danse**. *Musique et guidage à la voix.*
 
 ## Rencontrer sa tribu du dedans
 
-On traverse les territoires des 7 présences indigènes : la Vierge, le Sorcier, le Sage, l'Enfant, le Guerrier, la Lumière, l'Humain. Jusqu'à ce que ce soit elles qui dansent en nous.
+On traverse les territoires des **7 présences indigènes** : la Vierge, le Sorcier, le Sage, l'Enfant, le Guerrier, la Lumière, l'Humain.
+
+*Jusqu'à ce que ce soit elles qui dansent en nous.*
 
 ## Pour qui
 
-Pour celles et ceux qui ont envie de **se lâcher complètement**, d'explorer des façons de bouger encore inconnues, et de voyager dans leur monde intérieur.
+Pour celles et ceux qui ont envie de **se lâcher complètement**, d'**explorer des façons de bouger encore inconnues**, et de **voyager dans leur monde intérieur**.
 
-Aucune prédisposition, si ce n'est venir avec l'envie de vivre intensément l'expérience.
+*Aucune prédisposition, si ce n'est venir avec l'envie de vivre intensément l'expérience.*
 
 ## Élargir nos territoires
 
-- Sortir des sentiers battus et de ta zone de confort, respirer, te relier à des forces oubliées
-- Déposer et transformer ce qui pèse au quotidien : boucles mentales, émotions, lourdeur physique et fatigue
-- Retrouver un élan de vie authentique
-
-La tour de contrôle accompagne doucement sa chute.
+- **Sortir des sentiers battus** et de ta zone de confort, respirer, te relier à des *forces oubliées*
+- **Déposer et transformer ce qui pèse** au quotidien : boucles mentales, émotions, lourdeur physique et fatigue
+- **Retrouver un élan de vie authentique**
 
 ## Ce que veut dire S.A.L.V.E.
 
@@ -70,8 +70,8 @@ La tour de contrôle accompagne doucement sa chute.
 
 ## Tamakeapa et la roue des 7 directions indigènes
 
-La Salve est un processus dansé transmis par John Peiremans, Tamakeapa : initiateur de la Roue des 7 Directions indigènes, fondateur de l'école de chamanisme concret et créateur du jeu des 7 interlocuteurs.
+La Salve est un processus dansé transmis par **John Peiremans, Tamakeapa** : initiateur de la Roue des 7 Directions indigènes, fondateur de l'école de chamanisme concret et créateur du jeu des 7 interlocuteurs.
 
-J'y ai été initié. Je fais partie des 7 gardiens actuels de la roue et je représente la **direction de l'Ouest, le Guerrier**. Ma Salve est empreinte de cette direction.
+J'y ai été initié. Je fais partie des **7 gardiens actuels de la roue** et je représente la **direction de l'Ouest, le Guerrier**. *Ma Salve est empreinte de cette direction.*
 
 [Le site de Tamakeapa](https://tamakeapa.com) · [Tamakeapa sur Facebook](https://www.facebook.com/tamakeapa/)
