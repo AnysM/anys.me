@@ -1287,3 +1287,6 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .page-hero__pratique ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; font-family: 'Jost', sans-serif; font-size: 0.98rem; letter-spacing: 0.02em; color: var(--cream); }
 .page-hero__pratique li { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; }
 .page-hero__pratique li svg { color: var(--gold); flex: none; }
+/* Sur une page d'agenda, la photo du haut se voit davantage : le texte garde son ombre. */
+.page-hero--evenement > img { opacity: 1; filter: saturate(1.1) brightness(0.9); }
+.page-hero--evenement::before { background: linear-gradient(to bottom, rgba(5,7,16,0.55), rgba(5,7,16,0.35) 35%, rgba(5,7,16,0.6) 70%, rgba(10,15,32,0.97)); }
