@@ -119,6 +119,7 @@ const reglage = (c: string) => {
     <Separateur id="hero-bas" cote="bas" couleur="var(--navy)" />
     <div class="hero-bg">
       <img src={acc.hero_photo ?? '/img/hero-fusion.jpg'} alt="" />
+      <img class="hero-bg__flou" src={acc.hero_photo ?? '/img/hero-fusion.jpg'} alt="" aria-hidden="true" />
     </div>
     <div class="hero-left">
       <p class="eyebrow">{acc.hero_eyebrow}</p>
