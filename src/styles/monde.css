@@ -1301,3 +1301,29 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .titre-salve span { font-size: 0.62em; margin-right: 0.12em; }
 /* Le texte d'un rendez-vous suit son haut de page : le bord peint fait déjà la respiration. */
 .evenement-texte { padding-top: clamp(0.5rem, 2vw, 1.5rem); }
+
+/* ── Témoignages : des cartes claires ────────────────────────────────────────
+   Les cartes bleu nuit posées sur une page bleu nuit se fondaient dans le
+   décor. Elles passent au gris clair, comme des feuilles posées sur la nuit.
+   La page, elle, reste sombre : elle s'éclaircit juste assez pour que le bloc
+   respire, en fondu des deux côtés pour n'avoir aucun bord net. */
+.temoins-offre--clair { position: relative; isolation: isolate; }
+.temoins-offre--clair::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(22,32,74,0.6) 14%,
+    rgba(22,32,74,0.6) 86%, transparent 100%);
+}
+.temoins-offre--clair .temoin-carte {
+  background: var(--clair); border-color: rgba(34,38,58,0.10);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+}
+.temoins-offre--clair .temoin-carte__guillemet { color: var(--trait); }
+.temoins-offre--clair .temoin-carte blockquote p { color: var(--encre2); }
+.temoins-offre--clair .temoin-carte figcaption { border-top-color: rgba(34,38,58,0.14); }
+.temoins-offre--clair .temoin-carte figcaption b { color: var(--encre); }
+.temoins-offre--clair .temoin-carte figcaption span { color: var(--trait); }
+/* Un seul témoignage : la grande citation reste nue sur la page, sans carte. */
+.temoins-offre--clair .temoins-offre__grille--seul .temoin-carte { background: none; border: 0; box-shadow: none; }
+.temoins-offre--clair .temoins-offre__grille--seul .temoin-carte blockquote p { color: var(--cream); }
+.temoins-offre--clair .temoins-offre__grille--seul .temoin-carte figcaption b { color: var(--cream); }
+.temoins-offre--clair .temoins-offre__grille--seul .temoin-carte figcaption span { color: var(--muted); }

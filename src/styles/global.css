@@ -12,6 +12,11 @@
   --muted:   #8A90A8;
   --faint:   rgba(255,255,255,0.09);
   --gold:    #D8A24C;
+  /* Les cartes de témoignage, posées claires sur la nuit. Jamais du blanc. */
+  --clair:  #E8E9ED;
+  --encre:  #1B2038;
+  --encre2: #3A3F55;
+  --trait:  #7E8496;
   --ochre:   #D8A24C;
   /* Or : le chemin (repères, navigation). Indigo : le savoir, le Codex. Corail : le feu, l'engagement. */
   --indigo:      #6B6BFF;

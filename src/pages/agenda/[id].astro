@@ -246,7 +246,7 @@ const jsonld = [
     </section>
   )}
 
-  <Temoignages temoignages={d.temoignages} />
+  <Temoignages clair temoignages={d.temoignages} />
   <Faq faq={d.faq} titre="Avant de venir" />
   {!d.date && !d.reservable && <Lettre eyebrow="Prochaine édition" titre="Être *prévenu*" texte={`Les dates de ${d.titre} ne sont pas encore annoncées. Laisse ton email : tu seras informé avant l'ouverture publique.`} bouton="Préviens-moi" source={`attente-${e.id}`} />}
 
