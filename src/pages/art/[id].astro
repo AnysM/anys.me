@@ -38,10 +38,13 @@ const jsonld = [
 // seconde à répondre, et d'ici là le bouton n'aurait qu'un point.
 const comptes = await comptesDesVotes();
 ---
-<Base title={`${d.titre} · artefact d'Indigo Enoqii | Anys Mechkar`} description={`${d.sous_titre ?? ''} Une œuvre originale d'Indigo Enoqii.`.trim()} image={d.images[0]} jsonld={jsonld}>
+{/* La page Art est partie sur enoqii.art, et cette fiche est gardée pour plus
+    tard : son adresse reste vivante, elle sort des moteurs de recherche, et
+    rien ne mène ici tant qu'Anys n'a pas décidé où elle va. */}
+<Base title={`${d.titre} · artefact d'Indigo Enoqii | Anys Mechkar`} description={`${d.sous_titre ?? ''} Une œuvre originale d'Indigo Enoqii.`.trim()} image={d.images[0]} jsonld={jsonld} noindex>
   <section class="artefact">
     <div class="wrap artefact__entete">
-      <p class="eyebrow"><a href="/art">Art</a></p>
+      <p class="eyebrow">Art</p>
       <h1>{d.titre}</h1>
       {d.sous_titre && <p class="fiche-resume">{d.sous_titre}</p>}
     </div>
@@ -123,7 +126,7 @@ const comptes = await comptesDesVotes();
 
   <section class="detail-foot">
     <div class="wrap detail-nav">
-      <a class="cta" href="/art">← Toutes les œuvres</a>
+      <a class="cta" href="https://enoqii.art" target="_blank" rel="noopener" data-evt="Boutique enoqii">Les œuvres sur enoqii.art</a>
     </div>
   </section>
 

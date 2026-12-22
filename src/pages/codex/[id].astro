@@ -29,7 +29,9 @@ const d = f.data;
 const { Content } = await render(f);
 const aGouter = (await propositionsDe(f)).sort((a, b) => SEUIL_IDS.indexOf(a.seuil) - SEUIL_IDS.indexOf(b.seuil) || a.ordre - b.ordre);
 const chapitres = await chapitresDe(f.id);
-// Les artefacts (œuvres) nés de ce chemin
+// Les artefacts (œuvres) nés de ce chemin. Leur carte s'ouvre sur enoqii.art
+// depuis que la page Art a quitté le site. Narita n'est pas dans la boutique :
+// le jour où le Codex s'ouvre, il faudra décider ce que cette carte montre.
 const artefacts = (await getCollection('artefacts')).filter((x) => x.data.publie && x.data.codex.includes(f.id));
 const url = abs(`/codex/${f.id}`);
 const titreSeo = d.seo_titre ?? (d.question ? `${d.question} · ${d.question.length > 44 ? 'Anys Mechkar' : 'Codex d’Anys Mechkar'}` : `${d.titre} · Codex d'Anys Mechkar`);
@@ -106,7 +108,7 @@ const extrait = (t: string) => { const p = t.split(/\n\n+/)[0]; return p.length 
         </div>
       )}
       {artefacts.map((x) => (
-        <a class="fiche-artefact" href={`/art/${x.id}`}>
+        <a class="fiche-artefact" href="https://enoqii.art" target="_blank" rel="noopener" data-evt="Boutique enoqii">
           {x.data.images[0] && <img src={x.data.images[0]} alt={x.data.titre} loading="lazy" />}
           <span>
             <span class="rune">L'artefact né de ce chemin</span>
@@ -150,7 +152,7 @@ const extrait = (t: string) => { const p = t.split(/\n\n+/)[0]; return p.length 
   </section>
   {aGouter.length === 0 && artefacts.length > 0 && (
     <BarreAction titre="L'artefact né de ce chemin" sous={artefacts[0].data.titre}>
-      <a class="btn btn--solid" href={`/art/${artefacts[0].id}`} data-evt="Codex vers artefact">Voir l'œuvre</a>
+      <a class="btn btn--solid" href="https://enoqii.art" target="_blank" rel="noopener" data-evt="Boutique enoqii">Voir l'œuvre</a>
     </BarreAction>
   )}
   {aGouter.length > 0 && (

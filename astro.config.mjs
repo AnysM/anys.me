@@ -11,7 +11,9 @@ import { agendaPasse } from './src/lib/passe.mjs';
 const exclues = ['/merci', '/admin', '/ateliers', '/reglages', '/essais', '/a-propos-2', '/a-propos-court',
   '/relecture', '/mentions-legales', '/confidentialite',
   ...agendaPasse().map((id) => `/agenda/${id}/`),
-  ...(CODEX_OUVERT ? fichesMinces().map((id) => `/codex/${id}/`) : ['/codex'])];
+  ...(CODEX_OUVERT ? fichesMinces().map((id) => `/codex/${id}/`) : ['/codex']),
+  // Les fiches d'œuvres : gardées pour plus tard, hors du plan du site.
+  '/art/'];
 
 export default defineConfig({
   site: 'https://anys.me',

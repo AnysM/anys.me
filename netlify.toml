@@ -10,18 +10,36 @@
 [functions]
   directory = "netlify/functions"
 
-# ── La page des œuvres s'appelle Art ──────────────────────────────────────────
-# Elle vivait à /artefacts, adresse déjà soumise à Google et peut-être partagée.
-# L'étoile ne peut se poser qu'en fin de chemin chez Netlify, d'où les deux
-# règles : la page elle-même, puis les fiches.
+# ── Les œuvres vivent sur enoqii.art ──────────────────────────────────────────
+# La boutique est sortie en décembre 2026 : c'est elle, le site d'art. La page
+# /art d'anys.me disait encore que la boutique était en construction, elle est
+# retirée. Son adresse, soumise à Google et partagée, mène à la boutique.
+# /artefacts est l'adresse qu'elle portait avant de s'appeler /art.
+# La fiche /art/narita, elle, est gardée pour plus tard : la règle /art/* ne
+# porte pas force, donc elle ne s'applique qu'aux adresses sans page derrière.
+[[redirects]]
+  from = "/art"
+  to = "https://enoqii.art"
+  status = 301
+
+[[redirects]]
+  from = "/art/"
+  to = "https://enoqii.art"
+  status = 301
+
+[[redirects]]
+  from = "/art/*"
+  to = "https://enoqii.art"
+  status = 301
+
 [[redirects]]
   from = "/artefacts"
-  to = "/art"
+  to = "https://enoqii.art"
   status = 301
 
 [[redirects]]
   from = "/artefacts/*"
-  to = "/art/:splat"
+  to = "https://enoqii.art"
   status = 301
 
 [[redirects]]
