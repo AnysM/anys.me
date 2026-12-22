@@ -406,10 +406,12 @@ html.js .venir__liste li.vu .venir__action, html.js .venir__liste li.vu .venir__
 .carrousel__nav { display: flex; justify-content: flex-end; gap: 0.6rem; margin-bottom: 1.2rem; }
 .carrousel__btn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(216,162,76,0.5); background: transparent; color: var(--gold); font-size: 1.05rem; cursor: pointer; transition: background 0.3s, color 0.3s; }
 .carrousel__btn:hover { background: var(--gold); color: var(--navy); }
-.carrousel__piste { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding-bottom: 1rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+/* Les cartes s'alignent par le haut et chacune prend la hauteur de son texte :
+   une parole courte garde une carte courte, au lieu d'un grand vide sous elle
+   pour rattraper la plus longue. */
+.carrousel__piste { display: flex; align-items: flex-start; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding-bottom: 1rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .carrousel__piste::-webkit-scrollbar { display: none; }
-.carrousel__piste .temoin-carte { flex: 0 0 min(400px, 82%); scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; }
-.carrousel__piste .temoin-carte blockquote { flex: 1; }
+.carrousel__piste .temoin-carte { flex: 0 0 min(400px, 82%); scroll-snap-align: start; margin: 0; }
 @media (hover: none) { .carrousel__nav { display: none; } }
 
 /* ── Cartes d'événement à l'horizontale : la photo à gauche, les infos à droite ── */
