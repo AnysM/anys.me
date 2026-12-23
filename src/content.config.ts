@@ -18,6 +18,7 @@ const agenda = defineCollection({
     date: z.preprocess(videVersUndefined, z.coerce.date().optional()),
     date_fin: z.preprocess(videVersUndefined, z.coerce.date().optional()),
     lieu: z.string().optional(),
+    lieu_fiche: z.string().optional(),
     prix: z.string().optional(),
     rythme: z.string().optional(),
     annule: z.boolean().optional(),
@@ -299,4 +300,15 @@ const artefacts = defineCollection({
   }),
 });
 
-export const collections = { agenda, offres, pages, codex, artefacts };
+// Les lieux qui accueillent : une fiche chacun, reprise par tous leurs rendez-vous.
+const lieux = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/lieux' }),
+  schema: z.object({
+    nom: z.string(),
+    adresse: z.string(),
+    site: z.string().optional(),
+    photos: z.array(z.string()).optional(),
+  }),
+});
+
+export const collections = { lieux, agenda, offres, pages, codex, artefacts };

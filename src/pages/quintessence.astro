@@ -4,9 +4,11 @@ import Separateur from '../components/Separateur.astro';
 import { airSousBord } from '../lib/bords';
 import { getEntry } from 'astro:content';
 import Lettre from '../components/Lettre.astro';
+import Lieu from '../components/Lieu.astro';
 const qc = (await getEntry('pages', 'quintessence')).data;
 const fmt = (t) => (t || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<span class="script">$1</span>');
 const pratiques = qc.pratiques ?? [];
+const evenement = (await getEntry('agenda', 'quintessence')).data;
 ---
 <Base title="Quintessence · retraite de silence et de créativité | Anys Mechkar" description="Quintessence : 3 jours de silence, 2 jours de créativité. Méditation, danse Butô, chant, cercles de parole et rituels, en France. Inscris-toi pour la prochaine édition.">
   <!-- HERO -->
@@ -60,14 +62,16 @@ const pratiques = qc.pratiques ?? [];
         <div class="encart__title">Infos pratiques</div>
         <div class="infos">
           <div><div class="k">Format</div><div class="v">5 jours</div></div>
-          <div><div class="k">Lieu</div><div class="v">France</div></div>
-          <div><div class="k">Dates</div><div class="v">Février 2027, à préciser</div></div>
+          <div><div class="k">Lieu</div><div class="v">Refuge Insolite en Bugey, Cormaranche-en-Bugey</div></div>
+          <div><div class="k">Dates</div><div class="v">Du 18 au 21 février 2027</div></div>
           <div><div class="k">Tarif</div><div class="v">À venir</div></div>
         </div>
       </div>
     </div>
   </section>
 
+  <Lieu fiche={evenement.lieu_fiche} />
+
   <!-- LISTE D'ATTENTE -->
-  <Lettre eyebrow="Prochaine édition" titre="Être *prévenu*" texte={qc.cta_texte ? `${qc.cta_texte} Laisse ton email : tu seras informé des dates avant l'ouverture publique.` : "Laisse ton email : tu seras informé des dates avant l'ouverture publique."} bouton="Préviens-moi" source="attente-quintessence" />
+  <Lettre eyebrow="Prochaine édition" titre="Être *prévenu*" texte={qc.cta_texte ? `${qc.cta_texte} Laisse ton email : tu seras informé de l'ouverture des inscriptions.` : "Laisse ton email : tu seras informé de l'ouverture des inscriptions."} bouton="Préviens-moi" source="attente-quintessence" />
 </Base>

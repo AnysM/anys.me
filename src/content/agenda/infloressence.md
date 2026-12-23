@@ -1,9 +1,15 @@
 ---
 titre: "Infloressence"
 categorie: atelier
-lieu: "Lieu à définir"
+lieu: "Yeahga, 13 rue du Mail, Lyon"
+lieu_fiche: src/content/lieux/yeahga.md
 prix: "20€ la séance"
-rythme: "Chaque semaine"
+rythme: "Un vendredi sur deux, 18h30 - 20h"
+seances:
+  - date: 2027-01-15
+    heure: "18h30 - 20h"
+  - date: 2027-01-29
+    heure: "18h30 - 20h"
 image: /img/infloressence-danse.webp
 image_hero: /img/fleurs-bleues.jpg
 accroche: "Méditation de pleine conscience, danse Butoh|et voyage sonore."
@@ -36,7 +42,7 @@ faq:
   - q: "Faut-il de l'expérience ?"
     r: "Aucune expérience requise. L'atelier est pensé pour que chacun puisse entrer, à son rythme."
   - q: "Où et quand ?"
-    r: "Une séance par semaine. Le lieu est à définir : écris-moi et je te préviens dès qu'il est fixé."
+    r: "Un vendredi sur deux, de 18h30 à 20h, chez Yeahga, 13 rue du Mail, Lyon (Croix-Rousse). Les deux premières dates : 15 et 29 janvier 2027."
   - q: "Comment s'inscrire ?"
     r: "Envoie-moi un message avec la formule qui te tente : je te réponds avec le créneau et les modalités."
 temoignages:
@@ -44,7 +50,7 @@ temoignages:
     'n': "Sonia D."
     c: "Ateliers Infloressence"
 ---
-Un rendez-vous chaque semaine, où **le corps reprend la parole**.
+Un rendez-vous un vendredi sur deux, où **le corps reprend la parole**.
 
 Ce qui demande à circuler en nous reste souvent bloqué par le mental, les injonctions, les conditionnements du quotidien. Cet atelier ouvre un passage.
 

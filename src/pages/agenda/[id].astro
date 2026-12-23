@@ -7,6 +7,7 @@ import Sigils from '../../components/Sigils.astro';
 import Icone from '../../components/Icone.astro';
 import { codexDe, seancesAVenir } from '../../lib/monde';
 import Temoignages from '../../components/Temoignages.astro';
+import Lieu from '../../components/Lieu.astro';
 import Souffle from '../../components/Souffle.astro';
 import Faq from '../../components/Faq.astro';
 import Lettre from '../../components/Lettre.astro';
@@ -219,6 +220,8 @@ const jsonld = [
       </div>
     </section>
   )}
+
+  <Lieu fiche={d.lieu_fiche} />
 
   {souffles[1] && <Souffle image={souffles[1].image ?? d.image} texte={souffles[1].texte} source={souffles[1].source} />}
 

@@ -2,6 +2,7 @@
 titre: "La Salve"
 categorie: atelier
 lieu: "Iona Yoga, 4 rue Edgar Varèse, Le Villars (Tournus)"
+lieu_fiche: src/content/lieux/iona-yoga.md
 date: 2027-01-23
 heure: "17h - 20h"
 cta: "Je m'inscris"

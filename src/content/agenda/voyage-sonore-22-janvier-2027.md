@@ -3,6 +3,7 @@ titre: "Dans le Triangle"
 categorie: voyage-sonore
 date: 2027-01-22
 lieu: "Blast Art, Lyon"
+lieu_fiche: src/content/lieux/blast-art.md
 heure: "19h30"
 cta: "Réserver"
 prix: "10€"

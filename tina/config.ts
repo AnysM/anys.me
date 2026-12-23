@@ -40,6 +40,7 @@ export default defineConfig({
           { type: "string", name: "rythme", label: "Rythme (si pas de date)" },
           { type: "string", name: "heure", label: "Heure" },
           { type: "string", name: "lieu", label: "Lieu" },
+          { type: "reference", name: "lieu_fiche", label: "Fiche du lieu (photos et présentation)", collections: ["lieux"] },
           { type: "string", name: "prix", label: "Prix" },
           { type: "datetime", name: "earlybird", label: "Early bird — date limite" },
           { type: "object", name: "seances", label: "Séances (rendez-vous réguliers)", list: true,
@@ -92,6 +93,19 @@ export default defineConfig({
           { type: "boolean", name: "accueil", label: "À la une sur l'accueil", description: "Coche 1 ou 2 propositions par seuil au maximum : l'accueil doit rester simple. Tout reste visible dans l'agenda et les pages dédiées." },
           { type: "string", name: "seuil", label: "Seuil", description: "Laisser vide pour le choix automatique selon la catégorie.", options: [{ value: "decouvrir", label: "I · Découvrir" }, { value: "approfondir", label: "II · Approfondir" }, { value: "transformer", label: "III · Se transformer" }] },
           { type: "rich-text", name: "body", label: "Contenu de la page", isBody: true },
+        ],
+      },
+      {
+        name: "lieux",
+        label: "Lieux partenaires",
+        path: "src/content/lieux",
+        format: "md",
+        fields: [
+          { type: "string", name: "nom", label: "Nom", isTitle: true, required: true },
+          { type: "string", name: "adresse", label: "Adresse", required: true },
+          { type: "string", name: "site", label: "Site du lieu" },
+          { type: "image", name: "photos", label: "Photos (5 au maximum, la plus belle en premier)", list: true },
+          { type: "rich-text", name: "body", label: "Présentation", isBody: true },
         ],
       },
       {

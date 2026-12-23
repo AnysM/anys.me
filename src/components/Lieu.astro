@@ -1,0 +1,27 @@
+---
+// Le lieu d'un rendez-vous : qui accueille, en photos et en quelques mots.
+// Une fiche par lieu dans src/content/lieux, partagée par tous ses rendez-vous.
+import { getEntry, render } from 'astro:content';
+import Icone from './Icone.astro';
+const { fiche } = Astro.props;
+const id = fiche?.split('/').pop().replace('.md', '');
+const lieu = id ? await getEntry('lieux', id) : null;
+if (fiche && !lieu) throw new Error(`Lieu introuvable : ${fiche}`);
+const { Content } = lieu ? await render(lieu) : { Content: null };
+const photos = lieu?.data.photos ?? [];
+---
+{lieu && (
+  <section class="lieu" id="lieu">
+    <div class="wrap">
+      <div class="tete"><p class="eyebrow">Le lieu</p><h2>{lieu.data.nom}</h2></div>
+      {photos.length > 0 && (
+        <div class={`lieu__photos lieu__photos--${Math.min(photos.length, 5)}`}>
+          {photos.slice(0, 5).map((src, i) => <figure><img src={src} alt={`${lieu.data.nom}, photo ${i + 1}`} loading="lazy" /></figure>)}
+        </div>
+      )}
+      <div class="lieu__texte prose"><Content /></div>
+      <p class="lieu__acces"><Icone nom="lieu" taille={16} />{lieu.data.adresse}</p>
+      {lieu.data.site && <p class="lieu__site prose"><a href={lieu.data.site} target="_blank" rel="noopener" data-evt="Lieu">Découvrir le lieu</a></p>}
+    </div>
+  </section>
+)}

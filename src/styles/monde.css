@@ -1329,3 +1329,25 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .temoins-offre--clair .temoins-offre__grille--seul .temoin-carte blockquote p { color: var(--cream); }
 .temoins-offre--clair .temoins-offre__grille--seul .temoin-carte figcaption b { color: var(--cream); }
 .temoins-offre--clair .temoins-offre__grille--seul .temoin-carte figcaption span { color: var(--muted); }
+
+/* ── Le lieu d'un rendez-vous ── */
+.lieu__photos { display: grid; gap: 0.7rem; grid-template-columns: repeat(6, 1fr); }
+.lieu__photos figure { margin: 0; overflow: hidden; border-radius: 14px; aspect-ratio: 4/3; grid-column: span 2; background: var(--surface); }
+.lieu__photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lieu__photos--1 figure { grid-column: 1 / -1; aspect-ratio: 21/9; }
+.lieu__photos--2 figure { aspect-ratio: auto; height: clamp(15rem, 32vw, 26rem); }
+.lieu__photos--2 figure:first-child { grid-column: span 4; }
+.lieu__photos--3 figure:first-child { grid-column: 1 / -1; aspect-ratio: 21/9; }
+.lieu__photos--3 figure, .lieu__photos--4 figure { grid-column: span 3; }
+.lieu__photos--5 figure:nth-child(-n+2) { grid-column: span 3; }
+.lieu__texte { margin: clamp(1.8rem, 4vw, 2.6rem) auto 0; text-align: center; }
+.lieu__acces { display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 1.6rem; color: var(--cream); text-align: center; }
+.lieu__acces svg { color: var(--gold); flex: none; }
+.lieu__site { margin: 0.8rem auto 0; text-align: center; }
+@media (max-width: 700px) {
+  .lieu__photos { gap: 0.5rem; }
+  .lieu__photos figure { grid-column: span 3; }
+  .lieu__photos figure:first-child { grid-column: 1 / -1; aspect-ratio: 4/3; }
+  .lieu__photos--2 figure { height: auto; aspect-ratio: 4/3; }
+  .lieu__photos--2 figure:last-child { grid-column: 1 / -1; }
+}

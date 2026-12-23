@@ -1,8 +1,10 @@
 ---
 titre: "Quintessence"
 categorie: retraite
-lieu: "France"
-rythme: "Février 2027, dates à annoncer"
+lieu: "Refuge Insolite en Bugey, Cormaranche-en-Bugey"
+lieu_fiche: src/content/lieux/refuge-insolite-en-bugey.md
+date: 2027-02-18
+date_fin: 2027-02-21
 image: /img/quintessence-spirale.webp
 resume: "3 jours de silence, 2 jours de créativité. Une plongée profonde en soi pour se reconnecter à son essence."
 lien: "/quintessence"
