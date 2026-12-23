@@ -140,8 +140,8 @@ const jsonld = [
         <div class="page-hero__pratique" data-jusqu={fin}>
           {lienAction && <a class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>}
           <ul>
-            <li><Icone nom="date" taille={15} />{billet && !d.date_fin ? `${billet.detail.split(' · ')[0].replace(/^./, (c) => c.toUpperCase())} ${quand.replace(/ \d{4}$/, '')}` : quand}{d.heure && !d.date_fin ? ` · ${d.heure.replace(' - ', ' à ')}` : ''}</li>
-            {!d.date && seancesAVenir(d).slice(0, 4).map((x: any) => <li data-jusqu={jourIso(x.date)}>{jourSeance(x.date).replace(/^./, (c) => c.toUpperCase())} {new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(x.date)}</li>)}
+            <li class="date-forte"><Icone nom="date" taille={15} />{billet && !d.date_fin ? `${billet.detail.split(' · ')[0].replace(/^./, (c) => c.toUpperCase())} ${quand.replace(/ \d{4}$/, '')}` : quand}{d.heure && !d.date_fin ? ` · ${d.heure.replace(' - ', ' à ')}` : ''}</li>
+            {!d.date && seancesAVenir(d).slice(0, 4).map((x: any) => <li class="date-forte" data-jusqu={jourIso(x.date)}>{jourSeance(x.date).replace(/^./, (c) => c.toUpperCase())} {new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(x.date)}</li>)}
             {d.lieu && <li><Icone nom="lieu" taille={15} />{(() => { const p = d.lieu.split(', '); return p.length > 2 ? `${p[0]}, ${p.at(-1)}` : d.lieu; })()}</li>}
             {(d.tarifs?.length || d.prix) && <li><Icone nom="prix" taille={15} />{d.tarifs?.length && !d.earlybird ? d.tarifs.map((t) => `${t.prix} ${t.label.toLowerCase()}`).join(' · ') : d.prix}</li>}
           </ul>

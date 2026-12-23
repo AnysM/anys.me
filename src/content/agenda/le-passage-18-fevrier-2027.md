@@ -73,7 +73,7 @@ On se retrouve juste après la **nouvelle année lunaire**. Le vrai début de cy
 
 **Déposer le mental.** Lâcher les commandes, te laisser surprendre, et *te laisser guider par la vie*.
 
-Pour ça, on s'appuie sur **la roue des 7 directions indigènes**, avec le jeu des 7 interlocuteurs et la Salve, un temps de libération du corps par la danse.
+Pour ça, on s'appuie sur **la roue des 7 directions indigènes**, avec le jeu des 7 interlocuteurs et la Salve, un temps de libération du corps et de l'esprit par la danse.
 
 ## Se déposer
 

@@ -1395,3 +1395,17 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 @media (max-width: 699px) { .guide { padding: 1.5rem 1.4rem; } }
 /* Les photos sous les grandes phrases, plus sombres : la manuscrite est fine, elle doit se lire. */
 .evenement-texte--ouvert ~ .breath img { --lum: 0.5; }
+
+/* La date et l'heure d'un événement, partout pareil : en gras et en majuscules.
+   (500 est la graisse la plus forte de Jost chargée sur le site.) */
+.date-forte, .ecard__when, .ecard__when-sub, .billet__mois, .billet__detail, .seances__jour, .seances__heure, .barre-action__titre small { font-family: 'Jost', sans-serif; font-weight: 500; text-transform: uppercase; color: var(--cream); }
+.date-forte { letter-spacing: 0.06em; }
+.apercu__quand .apercu__heure { font-weight: 500; color: inherit; }
+.prochain__quand { font-weight: 500; text-transform: uppercase; color: var(--cream); }
+.billet__detail { letter-spacing: 0.08em; }
+.billet__jour { font-weight: 600; }
+.billet__rythme { font-weight: 600; text-transform: uppercase; }
+.seances__jour { font-size: 1rem; letter-spacing: 0.05em; }
+.seances__heure { letter-spacing: 0.05em; }
+.barre-action__titre small { color: var(--gold); font-size: 0.66rem; letter-spacing: 0.03em; line-height: 1.35; }
+.barre-action .btn { white-space: nowrap; flex: none; }
