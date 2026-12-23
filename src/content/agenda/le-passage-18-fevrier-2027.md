@@ -80,17 +80,25 @@ On vient accueillir et laisser vivre **ce qui demande à s'exprimer en toi**, m�
 
 Tu t'offres un espace pour **explorer de nouveaux horizons**, et *repartir boosté*.
 
-## Le chemin
+## Ce que tu peux toucher
 
-- **La parole**
-- **La pleine conscience**
-- **La voix et le chant intuitif**
-- **Le mouvement et la danse intuitive**
-- **L'espace rituel**
+- **La parole** : te sentir enfin vu et compris
+- **La pleine conscience** : retrouver de l'espace dans la tête, du souffle dans le corps et de la paix dans le cœur
+- **La voix et le chant intuitif** : ouvrir les portes de l'invisible pour lui donner une vibration
+- **Le mouvement et la danse intuitive** : ne laisser que le mouvement qui te traverse et la poésie de l'instant
+- **L'espace rituel** : oser te regarder comme tu es vraiment, *vulnérable et puissant, imparfait et divin*
 
 ## Qui te guide
 
-Je fais partie des **7 gardiens actuels de la roue**, transmise par **John Peiremans, Tamakeapa**. J'y représente la **direction de l'Ouest, le Guerrier**.
+À 28 ans, j'étais ingénieur informatique. La méditation, les cérémonies avec les Ashaninka d'Amazonie, le désert marocain, les moines tibétains et la danse butoh m'ont ramené **de la tête au corps**.
+
+Depuis, j'organise des retraites, dans le désert puis en France. J'aime accompagner des groupes et amener **de l'harmonie, de la présence et de la magie**.
+
+Je suis aussi artiste : la danse, le chant, la musique, la peinture. *Mes accompagnements sont un prolongement de mon art.*
+
+Et je fais partie des **7 gardiens actuels de la roue**, transmise par **John Peiremans, Tamakeapa**. J'y représente la **direction de l'Ouest, le Guerrier**.
+
+[Lire mon histoire](/a-propos)
 
 ## Ce qui est compris
 
