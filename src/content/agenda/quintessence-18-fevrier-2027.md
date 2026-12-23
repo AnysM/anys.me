@@ -16,16 +16,17 @@ citations:
     image: /img/lieux/bugey-melogne.jpg
   - texte: "C'est l'endroit pour laisser s'exprimer *tout ce que tu es*, et t'autoriser à ce que ça prenne sa place dans ta vie."
     image: /img/lieux/bugey-charabotte.jpg
-prix: "520€ à 660€"
+prix: "390€ à 550€"
 earlybird: 2026-12-31
 tarifs:
   - label: "Jusqu'au 31 décembre"
-    prix: "520€"
+    prix: "390€"
+    detail: "4 places à ce prix."
     avant: true
   - label: "Jusqu'au 18 janvier"
-    prix: "590€"
+    prix: "470€"
   - label: "À partir du 19 janvier"
-    prix: "660€"
+    prix: "550€"
 cta: "Je m'inscris"
 lien: "/contact?pour=Quintessence%2C%2018%20au%2021%20f%C3%A9vrier&interet=decouvrir"
 reservable: true
