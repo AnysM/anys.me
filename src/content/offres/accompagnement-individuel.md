@@ -60,13 +60,13 @@ faq:
   - q: "Je n'ai jamais fait de démarche de ce genre, c'est grave ?"
     r: "Pas du tout. Que tu aies déjà beaucoup exploré ou que ce soit ta première fois, on part de là où tu en es."
 temoignages:
-  - t: "Ayant moi-même parcouru un long chemin de conscience et exerçant dans l'accompagnement, je suis particulièrement exigeante. Anys réunit une grande rigueur, une réflexion fine, un remarquable discernement, et une présence profondément humaine. Il sait créer un espace à la fois contenant et structurant."
+  - t: "Voilà plusieurs années que je bénéficie de l'accompagnement d'Anys. Ayant moi-même parcouru un long chemin de conscience et exerçant également dans l'accompagnement, je suis particulièrement exigeante. […] Anys réunit à mes yeux des qualités précieuses : une grande rigueur, une réflexion fine, une remarquable capacité de discernement, mais aussi une présence profondément humaine."
     'n': "Stéphanie M."
     c: "Accompagnement, depuis plusieurs années"
-  - t: "Ces rencontres successives ont jalonné des moments cruciaux de ma vie et facilité des choix capitaux, pas aisés à prendre. Anys a su m'accompagner sans complaisance. Son regard, son écoute m'ont connectée à la foi, à la confiance en moi et en l'autre."
+  - t: "Ces rencontres successives ont jalonné des moments cruciaux de ma vie, qui, par étapes et pas à pas, ont facilité des prises de décision, des choix capitaux pas aisés à prendre. Dans toute sa sollicitude, sa présence et sa douceur, Anys a su m'accompagner sans complaisance. Son regard, son écoute ont en vérité contribué à me connecter à la foi, la confiance en moi et en l'autre."
     'n': "Polette C."
     c: "Accompagnement individuel"
-  - t: "Anys m'a accompagné six mois, au moment où je démarrais un projet avec une reconversion. Il m'a permis de ne pas me sentir seul, de trouver en moi les ressources dont j'avais besoin. Mon projet a pu prendre forme."
+  - t: "Anys m'a accompagné pendant une période de 6 mois, au moment où je démarrais un projet qui me demandait de sortir de mes zones de confort, avec une reconversion et une création. Il m'a permis de ne pas me sentir seul, de remettre en perspective mes interrogations et de trouver en moi les ressources dont je pouvais avoir besoin. Soutenu par nos différents entretiens, mon projet a pu prendre forme."
     'n': "S. K."
     c: "Accompagnement de 6 mois, reconversion"
 image: /img/photos/dscf1872.jpg

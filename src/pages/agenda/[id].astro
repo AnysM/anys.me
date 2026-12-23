@@ -39,6 +39,8 @@ const { Content } = await render(e);
 const d = e.data;
 const passe = estPasse(d);
 const avantOuvert = earlyBirdOuvert(d);
+// « 4 places à ce prix », à côté des tarifs par date.
+const placesEarly = d.tarifs?.find((t) => t.avant)?.detail?.replace(/\.$/, '');
 // Le dernier jour : passé, la page retire ses boutons et le dit, sans être republiée.
 const fin = dernierJour(d);
 // Plusieurs jours : « Du 18 au 21 février 2027 ».
@@ -138,7 +140,7 @@ const jsonld = [
             <li><Icone nom="date" taille={15} />{billet && !d.date_fin ? `${billet.detail.split(' · ')[0].replace(/^./, (c) => c.toUpperCase())} ${quand.replace(/ \d{4}$/, '')}` : quand}{d.heure && !d.date_fin ? ` · ${d.heure.replace(' - ', ' à ')}` : ''}</li>
             {!d.date && seancesAVenir(d).slice(0, 4).map((x: any) => <li data-jusqu={jourIso(x.date)}>{jourSeance(x.date).replace(/^./, (c) => c.toUpperCase())} {new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(x.date)}</li>)}
             {d.lieu && <li><Icone nom="lieu" taille={15} />{(() => { const p = d.lieu.split(', '); return p.length > 2 ? `${p[0]}, ${p.at(-1)}` : d.lieu; })()}</li>}
-            {(d.tarifs?.length || d.prix) && <li><Icone nom="prix" taille={15} />{d.tarifs?.length ? d.tarifs.map((t) => `${t.prix} ${t.label.toLowerCase()}`).join(' · ') : d.prix}</li>}
+            {(d.tarifs?.length || d.prix) && <li><Icone nom="prix" taille={15} />{d.tarifs?.length && !d.earlybird ? d.tarifs.map((t) => `${t.prix} ${t.label.toLowerCase()}`).join(' · ') : d.prix}</li>}
           </ul>
         </div>
       )}
@@ -204,13 +206,13 @@ const jsonld = [
               <ul class="billet__formules">
                 {d.tarifs.map((t) => (
                   <li class={t.avant && avantOuvert ? 'est-mise' : undefined}>
-                    <span class="billet__formule-nom">{t.label}</span>
+                    <span class="billet__formule-nom">{t.label}{t.avant && avantOuvert && placesEarly && <small>{placesEarly}</small>}</span>
                     <span class="billet__formule-prix">{t.prix}</span>
                   </li>
                 ))}
               </ul>
             ) : d.prix && <span class="billet__prix">{d.prix}</span>}
-            {avantOuvert && <span class="ecard__early" data-jusqu={jourIso(d.earlybird)}>Early bird jusqu’au {dateEarlyBird(d)}</span>}
+            {avantOuvert && !placesEarly && <span class="ecard__early" data-jusqu={jourIso(d.earlybird)}>Early bird jusqu’au {dateEarlyBird(d)}</span>}
           </div>
           {lienAction && <a data-jusqu={fin} class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>}
           {!passe && !lienAction && d.lien && <a data-jusqu={fin} class="cta" href={d.lien} target={d.lien.startsWith('http') ? '_blank' : undefined} rel="noopener">Plus d'infos <span class="line"></span></a>}
@@ -241,7 +243,8 @@ const jsonld = [
 
   {souffles[1] && <Souffle image={souffles[1].image ?? d.image} texte={souffles[1].texte} source={souffles[1].source} />}
 
-  {d.tarifs?.length > 0 && (
+  {/* Des tarifs par date se lisent dans les infos pratiques : pas de grille façon abonnement. */}
+  {d.tarifs?.length > 0 && !d.earlybird && (
     <section class="bloc" id="formules">
       <div class="narrow">
         <div class="tete"><p class="eyebrow">Les formules</p><h2>Comment <span class="script">participer</span></h2></div>
@@ -265,7 +268,7 @@ const jsonld = [
     </section>
   )}
 
-  <Temoignages clair temoignages={d.temoignages} />
+  <Temoignages clair temoignages={d.temoignages} {...(e.id.startsWith('le-passage') ? { eyebrow: 'Paroles', titre: 'Témoignages d’*immersions*' } : {})} />
   <Faq faq={d.faq} titre="Avant de venir" />
   {!d.date && !d.reservable && <Lettre eyebrow="Prochaine édition" titre="Être *prévenu*" texte={`Les dates de ${d.titre} ne sont pas encore annoncées. Laisse ton email : tu seras informé avant l'ouverture publique.`} bouton="Préviens-moi" source={`attente-${e.id}`} />}
 

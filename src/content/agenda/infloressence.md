@@ -35,7 +35,7 @@ faq:
   - q: "Comment s'inscrire ?"
     r: "Envoie-moi un message avec la date qui te tente : je te réponds avec les modalités. Le tarif est de 20€ la séance."
 temoignages:
-  - t: "Un voyage à la fois sonore et poétique, là où le temps s'arrête, le corps se libère et l'esprit se volatilise. Ces pratiques sont devenues de véritables outils qui me servent au quotidien. J'en ressors à la fois légère, ancrée et ressourcée."
+  - t: "Infloressence est un voyage à la fois sonore et poétique, là où le temps s'arrête, le corps se libère et l'esprit se volatilise. […] Ces pratiques sont devenues de véritables outils qui me servent au quotidien et qui me permettent de me reconnecter avec moi-même."
     'n': "Sonia D."
     c: "Ateliers Infloressence"
 ---

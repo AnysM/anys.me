@@ -922,6 +922,7 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .billet__formules li:last-child { border-bottom: 0; padding-bottom: 0; }
 .billet__formule-nom { font-family: 'Jost', sans-serif; font-weight: 300; text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.78rem; color: rgba(236,231,222,0.7); }
 .billet__formule-prix { font-family: 'EB Garamond', serif; font-size: 1.5rem; line-height: 1; color: var(--gold); white-space: nowrap; }
+.billet__formule-nom small { display: block; margin-top: 0.3rem; font-size: 1em; letter-spacing: 0.02em; text-transform: none; color: var(--gold); }
 .billet__formules .est-mise .billet__formule-nom { color: var(--cream); }
 .billet__formules .est-mise .billet__formule-prix { font-size: 1.85rem; }
 

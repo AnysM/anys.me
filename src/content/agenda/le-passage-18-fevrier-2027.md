@@ -31,8 +31,21 @@ lien: "/contact?pour=Le%20Passage%2C%2018%20au%2021%20f%C3%A9vrier&interet=decou
 reservable: true
 ordre: 6
 publie: true
+temoignages:
+  - t: "Deuxième participation au stage Magie naturelle, et encore une magnifique expérience humaine enrichissante, ludique, créative et intense. Apu, Jaouad et Anys sont d'une bienveillance totale et nous ont proposé pendant ces 3 jours un cadre propice au partage, à la rencontre de soi et au dépassement en douceur."
+    'n': "Eam"
+    c: "Stage Magie naturelle, 3 jours, août 2024"
+  - t: "Se lancer dans le vide n'est jamais une chose aisée. Nous étions 6 personnes à vouloir franchir le pas… Avant le départ, Anys a été de précieux conseils et également une oreille attentive pour apaiser nos inquiétudes. Une fois arrivés, chacun de nos besoins, de nos états sensibles a pu être accueilli et trouver sa place. Véritable couteau suisse, nous avons découvert qu'il pouvait nous apporter exactement l'accompagnement qui nous convenait à chacun."
+    'n': "Céline M."
+    c: "Retraite dans le désert"
+  - t: "Nous étions un groupe de 7. Anys a su prendre le temps avec chacun et chacune d'entre nous. Le temps de prendre soin, d'être à l'écoute lorsque nous en avions besoin, le temps de nous laisser la liberté d'être, de rire, de pleurer, de silence. Des espaces et temps de partages sacrés, une harmonie des rythmes. […] Entre douceur et profondeur, tout y est !"
+    'n': "Joséphina B."
+    c: "5 jours dans le désert marocain"
+  - t: "Moi qui avais très peur de voyager, […] j'ai senti un filet de sécurité suffisant grâce à Anys pour franchir le pas, oser ce grand challenge. Oser tellement de choses pour moi, oser y aller, m'envoler et faire confiance à la vie. […] Un voyage au cœur du simple et du vrai."
+    'n': "Sandrine B."
+    c: "Voyage initiatique dans le désert, novembre 2023"
 ---
-C'est la nouvelle année, la fin de l'hiver, le début du printemps. **Tout va se remettre à pousser.**
+On se retrouve juste après la **nouvelle année lunaire**. Le vrai début de cycle est là, entre la fin de l'hiver et le début du printemps. **Tout va se remettre à pousser.**
 
 > Qu'est-ce que tu as envie de nourrir ?
 >
@@ -40,15 +53,34 @@ C'est la nouvelle année, la fin de l'hiver, le début du printemps. **Tout va s
 >
 > Sera-t-il suffisamment sage ?
 
-## Une traversée
+## Pour toi si tu veux
 
-C'est une invitation à venir te rencontrer **dans les endroits où tu peux être surpris**.
+- **Vivre quelque chose de vrai**, et te retrouver
+- **Laisser derrière toi** une vieille identité
+- **Débloquer de nouveaux degrés de liberté** dans ton expression créative
+- **Faire naître un nouveau projet**, ou redonner de l'impulsion à un projet en pause
 
-On va venir accueillir et laisser vivre **ce qui demande à s'exprimer en toi**. *Même ce qui est caché par peur d'être jugé, incompris, rejeté.*
+## Le pas le plus fou
+
+**Déposer le mental.** Lâcher les commandes, te laisser surprendre, et *te laisser guider par la vie*.
+
+Pour ça, on s'appuie sur **la roue des 7 directions indigènes**, avec le jeu des 7 interlocuteurs et la Salve, un temps de libération du corps par la danse.
+
+## Se déposer
+
+La première étape, c'est le dépôt. **Ralentir.** Des temps de silence, de contemplation, dans un lieu magnifique, non loin de cascades.
+
+## Rencontrer ta tribu du dedans
+
+Retrouver de l'harmonie à l'intérieur, en réunissant tous les membres de **ta tribu du dedans**. *Même ceux qui te font peur, ou dont tu as honte.*
+
+On vient accueillir et laisser vivre **ce qui demande à s'exprimer en toi**, même ce qui est caché par peur d'être jugé, incompris, rejeté.
+
+## Faire le premier pas
+
+Tu t'offres un espace pour **explorer de nouveaux horizons**, et *repartir boosté*.
 
 ## Le chemin
-
-Un chemin d'écoute profonde, d'expression authentique et de reliance, avec :
 
 - **La parole**
 - **La pleine conscience**
@@ -56,24 +88,14 @@ Un chemin d'écoute profonde, d'expression authentique et de reliance, avec :
 - **Le mouvement et la danse intuitive**
 - **L'espace rituel**
 
-## Se déposer
+## Qui te guide
 
-La première étape, c'est le dépôt. **Ralentir.** Des temps de silence, de contemplation, dans un lieu magnifique, non loin de cascades. Sur place, un spa avec **sauna et bain nordique**.
-
-## Sa tribu du dedans
-
-Et surtout, une exploration de **la roue des 7 directions indigènes**, avec le jeu des 7 interlocuteurs et la Salve.
-
-Comment retrouver de l'harmonie à l'intérieur, en réunissant tous les membres de sa tribu du dedans. *Même ceux qui nous font peur, ou dont on a honte.*
-
-## Arriver, repartir
-
-Arrivée le **jeudi 18 février** à partir de 17h, fin le **dimanche 21 février**.
+Je fais partie des **7 gardiens actuels de la roue**, transmise par **John Peiremans, Tamakeapa**. J'y représente la **direction de l'Ouest, le Guerrier**.
 
 ## Ce qui est compris
 
 - Les trois nuits, en lit individuel dans un logement partagé
 - Les repas
-- Le spa, avec sauna et bain nordique
+- Le sauna et le bain nordique
 
-La place est réservée avec un **acompte de 150 €**.
+Arrivée le **jeudi 18 février** à partir de 17h, fin le **dimanche 21 février**. La place est réservée avec un **acompte de 150 €**.

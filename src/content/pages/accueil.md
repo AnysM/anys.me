@@ -35,22 +35,22 @@ art_eyebrow: Indigo Enoqii
 art_titre: '*Mon univers* artistique'
 temoins_eyebrow: Traversées
 temoins:
-  - t: "Ayant moi-même parcouru un long chemin de conscience et exerçant dans l'accompagnement, je suis particulièrement exigeante. Anys réunit une grande rigueur, une réflexion fine, un remarquable discernement, et une présence profondément humaine. Il sait créer un espace à la fois contenant et structurant."
+  - t: "Voilà plusieurs années que je bénéficie de l'accompagnement d'Anys. Ayant moi-même parcouru un long chemin de conscience et exerçant également dans l'accompagnement, je suis particulièrement exigeante. […] Anys réunit à mes yeux des qualités précieuses : une grande rigueur, une réflexion fine, une remarquable capacité de discernement, mais aussi une présence profondément humaine."
     'n': "Stéphanie M."
     c: "Accompagnement, depuis plusieurs années"
-  - t: "Moi qui avais très peur de voyager, j'ai senti un filet de sécurité suffisant pour oser. Anys a su m'accompagner dans la traversée du « désert intérieur », tout en gardant mon autonomie : le cœur, la présence, la douceur, le non-jugement."
+  - t: "Moi qui avais très peur de voyager, […] j'ai senti un filet de sécurité suffisant grâce à Anys pour franchir le pas, oser ce grand challenge. Oser tellement de choses pour moi, oser y aller, m'envoler et faire confiance à la vie. […] Un voyage au cœur du simple et du vrai."
     'n': "Sandrine B."
     c: "Voyage initiatique, désert marocain"
-  - t: "Un voyage à la fois sonore et poétique, là où le temps s'arrête, le corps se libère et l'esprit se volatilise. Ces pratiques sont devenues de véritables outils qui me servent au quotidien. J'en ressors à la fois légère, ancrée et ressourcée."
+  - t: "Infloressence est un voyage à la fois sonore et poétique, là où le temps s'arrête, le corps se libère et l'esprit se volatilise. […] Ces pratiques sont devenues de véritables outils qui me servent au quotidien et qui me permettent de me reconnecter avec moi-même."
     'n': "Sonia D."
     c: "Ateliers Infloressence"
-  - t: "Anys m'a accompagné six mois, au moment où je démarrais un projet avec une reconversion. Il m'a permis de ne pas me sentir seul, de trouver en moi les ressources dont j'avais besoin. Mon projet a pu prendre forme."
+  - t: "Anys m'a accompagné pendant une période de 6 mois, au moment où je démarrais un projet qui me demandait de sortir de mes zones de confort, avec une reconversion et une création. Il m'a permis de ne pas me sentir seul, de remettre en perspective mes interrogations et de trouver en moi les ressources dont je pouvais avoir besoin. Soutenu par nos différents entretiens, mon projet a pu prendre forme."
     'n': "S. K."
     c: "Accompagnement de 6 mois, reconversion"
-  - t: "Nous étions sept, et Anys a su prendre le temps avec chacun : le temps de prendre soin, d'écouter, de nous laisser la liberté d'être, de rire, de pleurer, de silence. Entre douceur et profondeur, tout y est."
+  - t: "Nous étions un groupe de 7. Anys a su prendre le temps avec chacun et chacune d'entre nous. Le temps de prendre soin, d'être à l'écoute lorsque nous en avions besoin, le temps de nous laisser la liberté d'être, de rire, de pleurer, de silence. Des espaces et temps de partages sacrés, une harmonie des rythmes. […] Entre douceur et profondeur, tout y est !"
     'n': "Joséphina B."
     c: "5 jours dans le désert marocain"
-  - t: "Anys m'a accompagnée pour une lecture de mon Human Design, avec beaucoup de présence, de douceur et de clarté. Je recommande fortement de partager un moment d'ouverture à soi avec lui."
+  - t: "Anys m'a accompagnée pour une lecture de mon Human Design. Avec beaucoup de présence, de douceur et de clarté. Je lui en suis très reconnaissante et recommande fortement de partager un moment d'ouverture à soi avec lui."
     'n': "Camille"
     c: "Lecture Human Design"
 form_eyebrow: Contact
@@ -119,7 +119,7 @@ venir_items:
 posture: "Ni maître, ni éveillé, je suis juste un homme qui a fini par trouver comment marcher un chemin qui me nourrit profondément. Aujourd'hui, j'ai à cœur de t'inspirer et de t'accompagner à marcher le tien avec justesse."
 temoins_image: /img/photos/dscf1406.jpg
 avis_note: "4,9"
-avis_nombre: 10
+avis_nombre: 11
 avis_lien: "https://maps.app.goo.gl/CnLaNqN29Z1cmfq96"
 avis_ecrire: "https://g.page/r/CTBEg-uNAE3QEBM/review"
 difference_eyebrow: Mon approche

@@ -131,7 +131,7 @@ temoignages:
   - t: "Le rendu est impressionnant. Certes certaines caractéristiques sont suffisamment englobantes pour qu'on s'y identifie facilement, mais j'ai tout de même été stupéfié du résultat. Notamment de la manière dont tous ces éléments se complètent entre eux. Il y a très peu de redites, et très peu voire aucun élément qui ne résonne pas avec la manière dont je me perçois.\n\nJ'ai laissé pas mal de commentaires sous forme de questions pour toi dans la marge. Hâte de continuer."
     'n': "Arthur"
     c: "Prisme Origine"
-  - t: "Anys m'a accompagnée pour une lecture de mon Human Design, avec beaucoup de présence, de douceur et de clarté. Je recommande fortement de partager un moment d'ouverture à soi avec lui."
+  - t: "Anys m'a accompagnée pour une lecture de mon Human Design. Avec beaucoup de présence, de douceur et de clarté. Je lui en suis très reconnaissante et recommande fortement de partager un moment d'ouverture à soi avec lui."
     'n': "Camille"
     c: "Lecture Human Design"
 ---
