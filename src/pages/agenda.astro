@@ -20,20 +20,24 @@ const aVenir = all
   .filter((x) => x.quand && !x.e.data.annule && (x.e.data.date_fin ?? x.quand) >= aujourdhui)
   .sort((a, b) => a.quand.getTime() - b.quand.getTime())
   .map((x) => x.e);
+// Un rendez-vous régulier a une carte par séance : chaque date se voit, à sa place.
+const cartes = aVenir
+  .flatMap((e) => e.data.date ? [{ e, quand: e.data.date, seance: undefined }] : seancesAVenir(e.data).map((s) => ({ e, quand: s.date, seance: s })))
+  .sort((a, b) => a.quand.getTime() - b.quand.getTime());
 const attendent = all.filter((e) => !quandDe(e.data));
 const retraites = attendent.filter((e) => ['retraite', 'immersion', 'residence'].includes(e.data.categorie)).sort((a, b) => a.data.ordre - b.data.ordre);
 const reguliers = attendent.filter((e) => !['retraite', 'immersion', 'residence'].includes(e.data.categorie)).sort((a, b) => a.data.ordre - b.data.ordre);
 
 // Trois temps : ce qui a une date, ce qui revient sans date annoncée, ce qui s'annonce.
 const groupes = [
-  { titre: 'Les prochaines dates', items: aVenir },
-  { titre: 'Rendez-vous réguliers', items: reguliers },
-  { titre: 'À venir', items: retraites },
+  { titre: 'Les prochaines dates', items: cartes },
+  { titre: 'Rendez-vous réguliers', items: reguliers.map((e) => ({ e, seance: undefined })) },
+  { titre: 'À venir', items: retraites.map((e) => ({ e, seance: undefined })) },
 ].filter((g) => g.items.length > 0);
 
 // Vue d'ensemble : c'est le calendrier. Chaque séance à venir d'un rendez-vous
 // régulier y prend sa place parmi les dates, au lieu de rester cachée derrière
-// un « prochaine : … ». Les cartes, elles, gardent une fiche par rendez-vous.
+// un « prochaine : … ». Les cartes font de même : une carte par séance.
 const datees = [
   ...all.filter((e) => e.data.date && !e.data.annule && (e.data.date_fin ?? e.data.date) >= aujourdhui)
     .map((e) => ({ e, quand: e.data.date, jusqu: dernierJour(e.data), texte: ligneDate(e.data) })),
@@ -109,7 +113,7 @@ const CATEGORIES = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retra
       {groupes.map((g) => (
         <div class="group" data-groupe>
           <h2 class="group__title">{g.titre}</h2>
-          <div class="egrid">{g.items.map((e) => <CarteEvenement e={e} />)}</div>
+          <div class="egrid">{g.items.map(({ e, seance }) => <CarteEvenement e={e} seance={seance} />)}</div>
         </div>
       ))}
       </div>

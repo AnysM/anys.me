@@ -1353,3 +1353,9 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 /* ── La vidéo d'un rendez-vous : elle attend qu'on la lance, avec le son ── */
 .evenement-video { padding: clamp(0.5rem, 2vw, 1.5rem) 0 clamp(2.4rem, 5vw, 4rem); }
 .evenement-video video { display: block; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16/9; border-radius: 14px; background: #000; }
+
+/* Quintessence garde son propre caractère pour son titre. */
+.page-hero--grand h1.titre-quintessence { font-family: 'Libre Baskerville', serif; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(2.5rem, 8vw, 5.6rem); line-height: 1.1; }
+/* Les photos libres de droits demandent qu'on nomme leur auteur. */
+.credits-photos { padding: 0 0 2rem; text-align: center; font-size: 0.78rem; color: var(--muted, #9aa0b4); }
+.credits-photos a { text-decoration: underline; text-underline-offset: 3px; }

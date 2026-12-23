@@ -5,7 +5,7 @@ site: "https://refugeinsoliteenbugey.fr"
 photos:
   - /img/lieux/refuge-cercle.jpg
   - /img/lieux/refuge-yourtes-neige.jpg
-  - /img/lieux/refuge-prairie.jpg
+  - /img/lieux/refuge-bain-nordique.jpg
   - /img/lieux/refuge-chalet-neige.jpg
   - /img/lieux/refuge-interieur.jpg
 ---

@@ -87,6 +87,7 @@ var config_default = defineConfig({
           { type: "image", name: "image", label: "Image" },
           { type: "string", name: "video", label: "Vid\xE9o (chemin, ex. : /video/nom.mp4)" },
           { type: "image", name: "video_affiche", label: "Image de la vid\xE9o avant lecture" },
+          { type: "string", name: "credits", label: "Cr\xE9dits photo (en bas de page)", ui: { component: "textarea" } },
           { type: "image", name: "image_hero", label: "Image du grand bandeau (par d\xE9faut, l'image)" },
           { type: "string", name: "accroche", label: "Accroche du bandeau, en capitales (\xAB | \xBB pour aller \xE0 la ligne)" },
           { type: "boolean", name: "reservable", label: "R\xE9servable" },
@@ -657,38 +658,6 @@ var config_default = defineConfig({
           { type: "string", name: "passage", label: "Phrase mise en avant", ui: { component: "textarea" } },
           { type: "string", name: "formules_eyebrow", label: "Formules \u2014 sur-titre" },
           { type: "string", name: "formules_titre", label: "Formules \u2014 titre" }
-        ]
-      },
-      {
-        name: "page_quintessence",
-        label: "Page Quintessence",
-        path: "src/content/pages",
-        format: "md",
-        match: { include: "quintessence" },
-        ui: { allowedActions: { create: false, delete: false } },
-        fields: [
-          { type: "string", name: "hero_eyebrow", label: "Sur-titre" },
-          { type: "string", name: "hero_titre", label: "Titre" },
-          { type: "string", name: "hero_lead", label: "Accroche" },
-          { type: "image", name: "hero_image", label: "Fond du hero" },
-          { type: "image", name: "silence_image", label: "Photo \u2014 Le silence" },
-          { type: "image", name: "crea_image", label: "Photo \u2014 La creativite" },
-          { type: "image", name: "resp_image", label: "Respiration (fond)" },
-          { type: "image", name: "fin_image", label: "Fond de fin" },
-          { type: "string", name: "passage", label: "Passage", ui: { component: "textarea" } },
-          { type: "string", name: "citation", label: "Citation", description: "*mot* = manuscrite" },
-          { type: "string", name: "silence_titre", label: "Silence \u2014 titre" },
-          { type: "string", name: "silence_texte", label: "Silence \u2014 texte", ui: { component: "textarea" } },
-          { type: "string", name: "crea_titre", label: "Creativite \u2014 titre" },
-          { type: "string", name: "crea_texte", label: "Creativite \u2014 texte", ui: { component: "textarea" } },
-          { type: "image", name: "roue_image", label: "Photo, la tribu du dedans" },
-          { type: "string", name: "roue_titre", label: "La tribu, titre" },
-          { type: "string", name: "roue_texte", label: "La tribu, texte", ui: { component: "textarea" } },
-          { type: "string", name: "invitation", label: "Phrase d'invitation, apr\xE8s la tribu", ui: { component: "textarea" } },
-          { type: "string", name: "pratiques_eyebrow", label: "Pratiques \u2014 sur-titre" },
-          { type: "string", name: "pratiques_titre", label: "Pratiques \u2014 titre" },
-          { type: "string", name: "pratiques", label: "Pratiques (liste)", list: true },
-          { type: "string", name: "cta_texte", label: "Phrase de fin" }
         ]
       },
       {

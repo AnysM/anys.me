@@ -8,7 +8,7 @@ resume: "La connexion retrouvée à la force invisible qui donne forme à notre 
 offres:
   - offre: src/content/offres/soin-energetique.md
 agenda:
-  - evenement: src/content/agenda/quintessence.md
+  - evenement: src/content/agenda/quintessence-18-fevrier-2027.md
 liens:
   - fiche: src/content/codex/benki-piyako.md
   - fiche: src/content/codex/roue-des-7-directions.md

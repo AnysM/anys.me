@@ -6,7 +6,7 @@ alias: [roue des 7 directions indigènes, roue des 7 directions]
 question: "Qu'est-ce que la roue des 7 directions ?"
 resume: "Une carte indigène pour s'orienter : les quatre directions, le ciel, la terre, et le centre."
 agenda:
-  - evenement: src/content/agenda/quintessence.md
+  - evenement: src/content/agenda/quintessence-18-fevrier-2027.md
 liens:
   - fiche: src/content/codex/chamanisme.md
   - fiche: src/content/codex/cercle-de-parole.md

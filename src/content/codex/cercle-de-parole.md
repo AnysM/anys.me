@@ -8,7 +8,7 @@ resume: "Déposer les masques, écouter, partager. Se rappeler qu'on ne marche p
 agenda:
   - evenement: src/content/agenda/le-chaudron.md
   - evenement: src/content/agenda/brotherhood.md
-  - evenement: src/content/agenda/quintessence.md
+  - evenement: src/content/agenda/quintessence-18-fevrier-2027.md
 liens:
   - fiche: src/content/codex/cellule-du-vivant.md
 ordre: 7

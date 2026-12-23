@@ -1,18 +1,19 @@
 ---
 import Icone from './Icone.astro';
-import { hrefAgenda, estExterne, ligneDate, seancesAVenir } from '../lib/monde';
+import { hrefAgenda, estExterne, ligneDate, seancesAVenir, texteSeance } from '../lib/monde';
 import { earlyBirdOuvert, dateEarlyBird, dernierJour, jourIso } from '../lib/passe.mjs';
-const { e } = Astro.props;
+// `seance` : la carte d'une seule date d'un rendez-vous régulier (la page Agenda).
+const { e, seance } = Astro.props;
 const d = e.data;
 const href = hrefAgenda(e);
 // La date : pas d'icône, et ce qui suit le point médian (l'heure, le nombre de jours) en plus léger.
 // Un rendez-vous régulier écrit toutes ses prochaines séances : seule la première se
 // voit, et quand elle passe, la suivante prend le relais sans republier le site.
 const seances = d.date ? [] : seancesAVenir(d);
-const lignes = [
+const lignes = (seance ? [{ jusqu: undefined, ligne: texteSeance(seance) }] : [
   ...seances.map((s) => ({ jusqu: jourIso(s.date), ligne: ligneDate({ seances: [s] }) })),
   ...(seances.length ? [{ ligne: d.rythme ?? 'Sur inscription' }] : [{ ligne: ligneDate(d) }]),
-].map(({ jusqu, ligne }) => {
+]).map(({ jusqu, ligne }) => {
 // « 26 oct 2026 · 19h30 », mais aussi « Tous les dimanches, 19h - 20h30 » : l'heure passe en plus léger.
 const coupe = ligne.includes(' · ') ? ligne.split(' · ') : ligne.split(/,\s*(?=\d{1,2}\s*h)/);
 const [quand, ...suite] = coupe;
@@ -20,7 +21,7 @@ return { jusqu, quand, suite, sep: ligne.includes(' · ') ? ' · ' : ', ' };
 });
 const categories = { atelier: 'Atelier', 'voyage-sonore': 'Voyage sonore', retraite: 'Retraite', immersion: 'Immersion', residence: 'Résidence', cercle: 'Cercle', accompagnement: 'Accompagnement', soin: 'Soin' };
 ---
-<a class="ecard" data-jusqu={dernierJour(d)} href={href} target={estExterne(href) ? '_blank' : undefined} rel={estExterne(href) ? 'noopener' : undefined}>
+<a class="ecard" data-jusqu={seance ? jourIso(seance.date) : dernierJour(d)} href={href} target={estExterne(href) ? '_blank' : undefined} rel={estExterne(href) ? 'noopener' : undefined}>
   {/* Mesuré dans la vraie grille : la carte occupe 343 px sur un téléphone de
       375, puis plafonne à 379 px dès que l'écran s'élargit. Sans cette ligne,
       le navigateur suppose toute la largeur de la fenêtre et télécharge une

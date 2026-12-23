@@ -41,7 +41,9 @@ const passe = estPasse(d);
 const avantOuvert = earlyBirdOuvert(d);
 // Le dernier jour : passé, la page retire ses boutons et le dit, sans être republiée.
 const fin = dernierJour(d);
-const quand = d.date ? new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(d.date) : (d.rythme ?? 'Sur inscription');
+// Plusieurs jours : « Du 18 au 21 février 2027 ».
+const duAu = (a: Date, b: Date) => `Du ${new Intl.DateTimeFormat('fr-FR', a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear() ? { day: 'numeric' } : { day: 'numeric', month: 'long' }).format(a)} au ${new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(b)}`;
+const quand = d.date && d.date_fin ? duAu(d.date, d.date_fin) : d.date ? new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(d.date) : (d.rythme ?? 'Sur inscription');
 const infos = [{ k: 'Quand', v: quand + (d.heure ? ` · ${d.heure}` : '') }];
 if (d.lieu) infos.push({ k: 'Lieu', v: d.lieu });
 if (d.prix) infos.push({ k: 'Tarif', v: d.prix });
@@ -51,7 +53,7 @@ const f = (o: Intl.DateTimeFormatOptions, x: Date) => new Intl.DateTimeFormat('f
 const billet = d.date
   ? {
       jour: f({ day: 'numeric' }, d.date),
-      mois: d.date_fin && f({ month: 'short' }, d.date) !== f({ month: 'short' }, d.date_fin) ? `${f({ month: 'short' }, d.date)} – ${f({ month: 'short', year: 'numeric' }, d.date_fin)}` : f({ month: 'long', year: 'numeric' }, d.date),
+      mois: d.date_fin && f({ month: 'short' }, d.date) !== f({ month: 'short' }, d.date_fin) ? `${f({ month: 'short' }, d.date)} / ${f({ month: 'short', year: 'numeric' }, d.date_fin)}` : f({ month: 'long', year: 'numeric' }, d.date),
       fin: d.date_fin ? f({ day: 'numeric' }, d.date_fin) : null,
       detail: d.date_fin
         ? `${d.jours ?? Math.round((d.date_fin.getTime() - d.date.getTime()) / 86400000) + 1} jours`
@@ -113,7 +115,9 @@ const jsonld = [
     {(d.image_hero ?? d.image) && <Separateur id="page-bas" cote="bas" couleur="var(--navy)" />}
     <div class="wrap">
       {(passe || fin) && <p class="eyebrow" data-apres={fin} hidden={!passe}>{d.annule ? 'Annulé' : 'C’est passé'}</p>}
-      {e.id.startsWith('la-salve')
+      {e.id.startsWith('quintessence')
+        ? <h1 class="titre-quintessence">{d.titre}</h1>
+        : e.id.startsWith('la-salve')
         ? <h1 class="titre-salve" aria-label={d.titre}><span>la</span>SALVE</h1>
         : <h1>{d.titre}</h1>}
       {lignes.length > 0 && (
@@ -128,6 +132,7 @@ const jsonld = [
           {lienAction && <a class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>}
           <ul>
             <li><Icone nom="date" taille={15} />{billet && !d.date_fin ? `${billet.detail.split(' · ')[0].replace(/^./, (c) => c.toUpperCase())} ${quand.replace(/ \d{4}$/, '')}` : quand}{d.heure && !d.date_fin ? ` · ${d.heure.replace(' - ', ' à ')}` : ''}</li>
+            {!d.date && seancesAVenir(d).slice(0, 4).map((x: any) => <li data-jusqu={jourIso(x.date)}>{jourSeance(x.date).replace(/^./, (c) => c.toUpperCase())} {new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(x.date)}</li>)}
             {d.lieu && <li><Icone nom="lieu" taille={15} />{(() => { const p = d.lieu.split(', '); return p.length > 2 ? `${p[0]}, ${p.at(-1)}` : d.lieu; })()}</li>}
             {(d.tarifs?.length || d.prix) && <li><Icone nom="prix" taille={15} />{d.tarifs?.length ? d.tarifs.map((t) => `${t.prix} ${t.label.toLowerCase()}`).join(' · ') : d.prix}</li>}
           </ul>
@@ -176,7 +181,7 @@ const jsonld = [
         <div class="billet__quand">
           {billet ? (
             <Fragment>
-              <span class="billet__jour">{billet.jour}{billet.fin && <span class="billet__fin">–{billet.fin}</span>}</span>
+              <span class="billet__jour">{billet.jour}{billet.fin && <span class="billet__fin"> au {billet.fin}</span>}</span>
               <span class="billet__mois">{billet.mois}</span>
               <span class="billet__detail">{billet.detail}</span>
             </Fragment>
@@ -284,7 +289,8 @@ const jsonld = [
       )}
     </div>
   </section>
-  <BarreAction titre={d.titre} sous={[billet ? `${billet.jour} ${billet.mois}` : d.rythme, d.prix].filter(Boolean).join(' · ')}>
+  {d.credits && <p class="credits-photos wrap" set:html={d.credits.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')} />}
+  <BarreAction titre={d.titre} sous={[d.date_fin ? quand : billet ? `${billet.jour} ${billet.mois}` : d.rythme, d.prix].filter(Boolean).join(' · ')}>
     {lienAction
       ? <a data-jusqu={fin} class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>
       : <a class="btn btn--solid" href={contact} data-evt="Contact">{d.date || d.reservable ? 'Écris-moi' : 'Me prévenir'}</a>}
