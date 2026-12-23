@@ -5,9 +5,9 @@ site: "https://refugeinsoliteenbugey.fr"
 photos:
   - /img/lieux/refuge-yourte-lumiere.jpg
   - /img/lieux/refuge-bain-couchant.jpg
-  - /img/lieux/refuge-instruments.jpg
-  - /img/lieux/refuge-yourtes-neige.jpg
-  - /img/lieux/refuge-chalet-neige.jpg
+  - /img/lieux/refuge-prairie.jpg
+  - /img/lieux/refuge-interieur.jpg
+  - /img/lieux/refuge-mezzanine.jpg
 ---
 Un domaine de plus de deux hectares en moyenne montagne, à **900 mètres d'altitude**, entre Lyon et Genève.
 

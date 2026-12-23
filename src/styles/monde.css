@@ -1339,7 +1339,7 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .lieu__photos--3 figure, .lieu__photos--4 figure { grid-column: span 3; }
 .lieu__photos--5 figure:nth-child(-n+2) { grid-column: span 3; }
 .lieu__texte { margin: clamp(1.8rem, 4vw, 2.6rem) auto 0; text-align: center; }
-.lieu__acces { display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 1.6rem; color: var(--cream); text-align: center; }
+.lieu__acces { display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin: 1.6rem auto 0; color: var(--cream); text-align: center; }
 .lieu__acces svg { color: var(--gold); flex: none; }
 .lieu__site { margin: 0.8rem auto 0; text-align: center; }
 @media (max-width: 700px) {
