@@ -9,7 +9,7 @@ offres:
   - offre: src/content/offres/accompagnement-individuel.md
 agenda:
   - evenement: src/content/agenda/infloressence.md
-  - evenement: src/content/agenda/quintessence-18-fevrier-2027.md
+  - evenement: src/content/agenda/le-passage-18-fevrier-2027.md
 liens:
   - fiche: src/content/codex/la-peur.md
   - fiche: src/content/codex/dharamsala.md

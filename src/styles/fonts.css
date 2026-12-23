@@ -137,11 +137,16 @@
   src: url(/fonts/Zeyada.ttf) format('truetype');
 }
 
-/* Libre Baskerville (Google Fonts, licence OFL) : le titre de Quintessence. */
+/* Le titre du Passage. Charlotte (FontPanda) : gratuite. Felixtowe (Vampstudio) : version de démonstration,
+   licence à acheter avant toute mise en ligne. */
 @font-face {
-  font-family: 'Libre Baskerville';
-  font-style: normal;
-  font-weight: 400;
+  font-family: 'Charlotte';
   font-display: swap;
-  src: url(/fonts/LibreBaskerville-400-latin.woff2) format('woff2');
+  src: url(/fonts/Charlotte.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Felixtowe';
+  font-style: italic;
+  font-display: swap;
+  src: url(/fonts/Felixtowe-Italic.ttf) format('truetype');
 }

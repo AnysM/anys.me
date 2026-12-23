@@ -99,12 +99,27 @@
 
 [[redirects]]
   from = "/quintessence"
-  to = "/agenda/quintessence-18-fevrier-2027"
+  to = "/agenda/le-passage-18-fevrier-2027"
   status = 301
 
 [[redirects]]
   from = "/quintessence/"
-  to = "/agenda/quintessence-18-fevrier-2027"
+  to = "/agenda/le-passage-18-fevrier-2027"
+  status = 301
+
+[[redirects]]
+  from = "/agenda/quintessence"
+  to = "/agenda/le-passage-18-fevrier-2027"
+  status = 301
+
+[[redirects]]
+  from = "/agenda/quintessence/"
+  to = "/agenda/le-passage-18-fevrier-2027"
+  status = 301
+
+[[redirects]]
+  from = "/agenda/quintessence.ics"
+  to = "/agenda/le-passage-18-fevrier-2027.ics"
   status = 301
 
 # ── L'ancien WordPress ────────────────────────────────────────────────────────

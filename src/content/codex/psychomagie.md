@@ -6,7 +6,7 @@ alias: [rituels psychomagiques, psychomagiques, psychomagique, psychomagie]
 question: "Qu'est-ce que la psychomagie ?"
 resume: "Un acte symbolique, posé en conscience, pour parler à l'inconscient dans sa langue."
 agenda:
-  - evenement: src/content/agenda/quintessence-18-fevrier-2027.md
+  - evenement: src/content/agenda/le-passage-18-fevrier-2027.md
 liens:
   - fiche: src/content/codex/buto.md
   - fiche: src/content/codex/archetypes.md

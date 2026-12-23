@@ -1354,13 +1354,15 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .evenement-video { padding: clamp(0.5rem, 2vw, 1.5rem) 0 clamp(2.4rem, 5vw, 4rem); }
 .evenement-video video { display: block; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16/9; border-radius: 14px; background: #000; }
 
-/* Quintessence garde son propre caractère pour son titre. */
-.page-hero--grand h1.titre-quintessence { font-family: 'Libre Baskerville', serif; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(2.5rem, 8vw, 5.6rem); line-height: 1.1; }
+/* Le Passage : un « pas » griffonné, un « sage » tout en volutes. */
+.page-hero--grand h1.titre-passage { font-family: 'Felixtowe', serif; font-style: italic; font-weight: 400; font-feature-settings: 'ss01'; text-transform: none; letter-spacing: 0; font-size: clamp(4rem, 12vw, 8rem); line-height: 1; white-space: nowrap; }
+.titre-passage__le { display: block; font-size: 0.5em; line-height: 1; margin-bottom: -0.3em; }
+.titre-passage__pas { font-family: 'Charlotte', cursive; font-style: normal; font-size: 1.25em; letter-spacing: -0.05em; line-height: 1; position: relative; top: 0.06em; }
 /* Les photos libres de droits demandent qu'on nomme leur auteur. */
 .credits-photos { margin-top: 2.4rem; font-size: 0.78rem; color: var(--muted, #9aa0b4); }
 .credits-photos a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Quintessence : la goutte à droite, le texte à gauche. Sur téléphone, la goutte au-dessus du titre. */
+/* Le Passage : la goutte à droite, le texte à gauche. Sur téléphone, la goutte au-dessus du titre. */
 @media (min-width: 900px) {
   .page-hero--goutte { text-align: left; }
   .page-hero--goutte > .wrap > * { max-width: 34rem; margin-left: 0; margin-right: auto; }

@@ -1,5 +1,5 @@
 ---
-titre: "Quintessence"
+titre: "Le Passage"
 categorie: retraite
 lieu: "Refuge Insolite en Bugey, Cormaranche-en-Bugey"
 lieu_fiche: src/content/lieux/refuge-insolite-en-bugey.md
@@ -9,10 +9,10 @@ jours: 3
 image: /img/quintessence-goutte.jpg
 image_hero: /img/quintessence-goutte-large.jpg
 glyphe: /img/quintessence-glyphe.webp
-accroche: "Silence, cercles de parole,|créativité et une Salve"
-resume: "Silence, cercles de parole, créativité et une Salve, accompagnés par la roue des 7 directions indigènes. Trois jours pour te déposer, et t'autoriser à être vraiment toi-même."
+accroche: "La parole, la pleine conscience,|la voix, le mouvement|et l'espace rituel"
+resume: "La parole, la pleine conscience, la voix, le mouvement et l'espace rituel. Trois jours pour te déposer, et t'autoriser à être vraiment toi-même."
 citations:
-  - texte: "Qu'est-ce qui sort quand je m'autorise à être *vraiment moi-même* ?"
+  - texte: "Et si le pas le plus sage que tu puisses faire était en réalité *celui qui semble le plus fou* ?"
     image: /img/lieux/bugey-melogne.jpg
   - texte: "C'est l'endroit pour laisser s'exprimer *tout ce que tu es*, et t'autoriser à ce que ça prenne sa place dans ta vie."
     image: /img/lieux/bugey-charabotte.jpg
@@ -28,19 +28,29 @@ tarifs:
   - label: "À partir du 19 janvier"
     prix: "550€"
 cta: "Je m'inscris"
-lien: "/contact?pour=Quintessence%2C%2018%20au%2021%20f%C3%A9vrier&interet=decouvrir"
+lien: "/contact?pour=Le%20Passage%2C%2018%20au%2021%20f%C3%A9vrier&interet=decouvrir"
 reservable: true
 ordre: 6
 publie: true
 credits: "Photos des alentours : cascade de la Charabotte par [PRA](https://commons.wikimedia.org/w/index.php?curid=2594432) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), cascade de Mélogne par Romainbehar (CC0)."
 ---
+## Le premier pas
+
+C'est la nouvelle année, la fin de l'hiver, le début du printemps. **Tout va se remettre à pousser.**
+
+Qu'est-ce que tu as envie de nourrir ? Quel premier pas vas-tu faire ? *Sera-t-il suffisamment sage ?*
+
+## Une traversée
+
+C'est une invitation à venir te rencontrer **dans les endroits où tu peux être surpris**.
+
+On va venir accueillir et laisser vivre ce qui demande à s'exprimer en toi. *Même ce qui est caché par peur d'être jugé, incompris, rejeté.*
+
+C'est un chemin **d'écoute profonde, d'expression authentique et de reliance**.
+
 ## Se déposer
 
 La première étape, c'est le dépôt. **Ralentir.** Des temps de silence, de contemplation, dans un lieu magnifique, non loin de cascades. Sur place, un spa avec **sauna et bain nordique**.
-
-## Explorer, exprimer
-
-Ensuite, laisser la place à **l'exploration et à l'expression créative** : le chant, le mouvement authentique, la danse.
 
 ## Sa tribu du dedans
 

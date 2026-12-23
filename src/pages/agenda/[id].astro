@@ -113,12 +113,12 @@ const jsonld = [
 ];
 ---
 <Base title={`${d.titre} · Agenda | Anys Mechkar`} description={desc} image={d.image} jsonld={jsonld} noindex={estPasse(d)}>
-  <section class={`page-hero page-hero--grand page-hero--evenement${e.id.startsWith('quintessence') ? ' page-hero--goutte' : ''}`} style={`padding-bottom:${airSousBord('page-bas')}`}>{(d.image_hero ?? d.image) ? <img src={d.image_hero ?? d.image} alt="" /> : <div class="ph-band"></div>}
+  <section class={`page-hero page-hero--grand page-hero--evenement${e.id.startsWith('le-passage') ? ' page-hero--goutte' : ''}`} style={`padding-bottom:${airSousBord('page-bas')}`}>{(d.image_hero ?? d.image) ? <img src={d.image_hero ?? d.image} alt="" /> : <div class="ph-band"></div>}
     {(d.image_hero ?? d.image) && <Separateur id="page-bas" cote="bas" couleur="var(--navy)" />}
     <div class="wrap">
       {(passe || fin) && <p class="eyebrow" data-apres={fin} hidden={!passe}>{d.annule ? 'Annulé' : 'C’est passé'}</p>}
-      {e.id.startsWith('quintessence')
-        ? <h1 class="titre-quintessence">{d.titre}</h1>
+      {e.id.startsWith('le-passage')
+        ? <h1 class="titre-passage" aria-label={d.titre}><span class="titre-passage__le">Le</span><span class="titre-passage__pas">pas</span>sage</h1>
         : e.id.startsWith('la-salve')
         ? <h1 class="titre-salve" aria-label={d.titre}><span>la</span>SALVE</h1>
         : <h1>{d.titre}</h1>}

@@ -7,7 +7,7 @@ question: "Qu'est-ce que la danse Butô ?"
 resume: "Une danse japonaise qui accueille l'inesthétique pour récupérer toutes les parts de soi."
 agenda:
   - evenement: src/content/agenda/infloressence.md
-  - evenement: src/content/agenda/quintessence-18-fevrier-2027.md
+  - evenement: src/content/agenda/le-passage-18-fevrier-2027.md
 liens:
   - fiche: src/content/codex/cellule-du-vivant.md
   - fiche: src/content/codex/psychomagie.md
