@@ -71,6 +71,6 @@ Pour celles et ceux qui ont envie de **se lâcher complètement**, d'**explorer 
 
 La Salve est un processus dansé transmis par **John Peiremans, Tamakeapa** : initiateur de la Roue des 7 Directions indigènes, fondateur de l'école de chamanisme concret et créateur du jeu des 7 interlocuteurs.
 
-J'y ai été initié. Je fais partie des **7 gardiens actuels de la roue** et je représente la **direction de l'Ouest, le Guerrier**. *Ma Salve est empreinte de cette direction.*
+J'y ai été initié. Je fais partie des **7 gardiens actuels de la roue** et j'incarne la **direction de l'Ouest, celle du Guerrier**. *Ma Salve est empreinte de cette direction.*
 
 [Le site de Tamakeapa](https://tamakeapa.com) · [Tamakeapa sur Facebook](https://www.facebook.com/tamakeapa/)

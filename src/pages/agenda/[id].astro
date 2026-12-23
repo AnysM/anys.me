@@ -41,6 +41,9 @@ const passe = estPasse(d);
 const avantOuvert = earlyBirdOuvert(d);
 // « 4 places à ce prix », à côté des tarifs par date.
 const placesEarly = d.tarifs?.find((t) => t.avant)?.detail?.replace(/\.$/, '');
+// L'encart « Qui te guide » : un paragraphe par bloc de texte.
+const guide = (d.guide_texte ?? '').split(/\n\s*\n/).filter(Boolean).map((par) =>
+  par.trim().replace(/ ([:;!?])/g, '\u00a0$1').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>'));
 // Le dernier jour : passé, la page retire ses boutons et le dit, sans être republiée.
 const fin = dernierJour(d);
 // Plusieurs jours : « Du 18 au 21 février 2027 ».
@@ -166,6 +169,16 @@ const jsonld = [
 
   <section class={`evenement-texte${d.question ? ' evenement-texte--ouvert' : ''}`}>
     <div class="narrow"><div class="prose"><Content /></div>
+      {guide.length > 0 && (
+        <aside class="guide">
+          <div class="guide__tete">
+            {d.guide_image && <img src={d.guide_image} alt="Anys Mechkar" loading="lazy" />}
+            <h2>Qui te guide</h2>
+          </div>
+          {guide.map((par) => <p set:html={par}></p>)}
+          <a class="lore" href="/a-propos">Lire mon histoire</a>
+        </aside>
+      )}
       {d.credits && <p class="credits-photos" set:html={d.credits.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')} />}
       {CODEX_OUVERT && touche.length > 0 && (
         <div class="touche">

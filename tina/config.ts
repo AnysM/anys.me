@@ -75,6 +75,8 @@ export default defineConfig({
           { type: "string", name: "video", label: "Vidéo (chemin, ex. : /video/nom.mp4)" },
           { type: "image", name: "video_affiche", label: "Image de la vidéo avant lecture" },
           { type: "string", name: "question", label: "Grande phrase du bandeau (entre *étoiles* : en manuscrit)", ui: { component: "textarea" } },
+          { type: "image", name: "guide_image", label: "Encart « Qui te guide » : photo" },
+          { type: "string", name: "guide_texte", label: "Encart « Qui te guide » : texte (**gras**, *italique*)", ui: { component: "textarea" } },
           { type: "string", name: "credits", label: "Crédits photo (en bas de page)", ui: { component: "textarea" } },
           { type: "image", name: "image_hero", label: "Image du grand bandeau (par défaut, l'image)" },
           { type: "string", name: "accroche", label: "Accroche du bandeau, en capitales (« | » pour aller à la ligne)" },

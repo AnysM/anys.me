@@ -88,6 +88,8 @@ var config_default = defineConfig({
           { type: "string", name: "video", label: "Vid\xE9o (chemin, ex. : /video/nom.mp4)" },
           { type: "image", name: "video_affiche", label: "Image de la vid\xE9o avant lecture" },
           { type: "string", name: "question", label: "Grande phrase du bandeau (entre *\xE9toiles* : en manuscrit)", ui: { component: "textarea" } },
+          { type: "image", name: "guide_image", label: "Encart \xAB Qui te guide \xBB : photo" },
+          { type: "string", name: "guide_texte", label: "Encart \xAB Qui te guide \xBB : texte (**gras**, *italique*)", ui: { component: "textarea" } },
           { type: "string", name: "credits", label: "Cr\xE9dits photo (en bas de page)", ui: { component: "textarea" } },
           { type: "image", name: "image_hero", label: "Image du grand bandeau (par d\xE9faut, l'image)" },
           { type: "string", name: "accroche", label: "Accroche du bandeau, en capitales (\xAB | \xBB pour aller \xE0 la ligne)" },
