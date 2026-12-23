@@ -87,6 +87,7 @@ var config_default = defineConfig({
           { type: "image", name: "image", label: "Image" },
           { type: "string", name: "video", label: "Vid\xE9o (chemin, ex. : /video/nom.mp4)" },
           { type: "image", name: "video_affiche", label: "Image de la vid\xE9o avant lecture" },
+          { type: "image", name: "glyphe", label: "Glyphe, \xE0 c\xF4t\xE9 du texte" },
           { type: "string", name: "credits", label: "Cr\xE9dits photo (en bas de page)", ui: { component: "textarea" } },
           { type: "image", name: "image_hero", label: "Image du grand bandeau (par d\xE9faut, l'image)" },
           { type: "string", name: "accroche", label: "Accroche du bandeau, en capitales (\xAB | \xBB pour aller \xE0 la ligne)" },

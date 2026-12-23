@@ -1357,5 +1357,23 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 /* Quintessence garde son propre caractère pour son titre. */
 .page-hero--grand h1.titre-quintessence { font-family: 'Libre Baskerville', serif; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(2.5rem, 8vw, 5.6rem); line-height: 1.1; }
 /* Les photos libres de droits demandent qu'on nomme leur auteur. */
-.credits-photos { padding: 0 0 2rem; text-align: center; font-size: 0.78rem; color: var(--muted, #9aa0b4); }
+.credits-photos { margin-top: 2.4rem; font-size: 0.78rem; color: var(--muted, #9aa0b4); }
 .credits-photos a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Quintessence : la goutte à droite, le texte à gauche. Sur téléphone, la goutte au-dessus du titre. */
+@media (min-width: 900px) {
+  .page-hero--goutte { text-align: left; }
+  .page-hero--goutte > .wrap > * { max-width: 34rem; margin-left: 0; margin-right: auto; }
+  .page-hero--goutte .page-hero__pratique, .page-hero--goutte .page-hero__pratique ul { align-items: flex-start; }
+}
+@media (max-width: 899px) {
+  .page-hero--goutte { padding-top: 18.5rem; }
+  .page-hero--goutte > img { height: 27rem; bottom: auto; object-position: 100% 50%; -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent); mask-image: linear-gradient(to bottom, #000 50%, transparent); }
+  .page-hero--goutte::before { background: linear-gradient(to bottom, rgba(5,7,16,0.35), transparent 8rem); }
+}
+/* Le glyphe pend le long du texte, comme la goutte au bout de sa tige. */
+.evenement-texte--glyphe { position: relative; }
+.evenement-glyphe { display: block; height: 15rem; width: auto; margin: 0 auto 2rem; }
+@media (min-width: 1080px) {
+  .evenement-glyphe { position: absolute; top: 0; right: max(2rem, calc(50% - 38rem)); height: 38rem; margin: 0; }
+}

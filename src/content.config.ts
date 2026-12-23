@@ -22,6 +22,7 @@ const agenda = defineCollection({
     video: z.string().optional(),
     video_affiche: z.string().optional(),
     credits: z.string().optional(),
+    glyphe: z.string().optional(),
     lieu: z.string().optional(),
     lieu_fiche: z.string().optional(),
     prix: z.string().optional(),

@@ -44,6 +44,8 @@ const fin = dernierJour(d);
 // Plusieurs jours : « Du 18 au 21 février 2027 ».
 const duAu = (a: Date, b: Date) => `Du ${new Intl.DateTimeFormat('fr-FR', a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear() ? { day: 'numeric' } : { day: 'numeric', month: 'long' }).format(a)} au ${new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(b)}`;
 const quand = d.date && d.date_fin ? duAu(d.date, d.date_fin) : d.date ? new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(d.date) : (d.rythme ?? 'Sur inscription');
+// Dans la barre du bas, sur téléphone : « 18 au 21 février ».
+const quandCourt = quand.replace(/^Du /, '').replace(/ \d{4}$/, '');
 const infos = [{ k: 'Quand', v: quand + (d.heure ? ` · ${d.heure}` : '') }];
 if (d.lieu) infos.push({ k: 'Lieu', v: d.lieu });
 if (d.prix) infos.push({ k: 'Tarif', v: d.prix });
@@ -111,7 +113,7 @@ const jsonld = [
 ];
 ---
 <Base title={`${d.titre} · Agenda | Anys Mechkar`} description={desc} image={d.image} jsonld={jsonld} noindex={estPasse(d)}>
-  <section class="page-hero page-hero--grand page-hero--evenement" style={`padding-bottom:${airSousBord('page-bas')}`}>{(d.image_hero ?? d.image) ? <img src={d.image_hero ?? d.image} alt="" /> : <div class="ph-band"></div>}
+  <section class={`page-hero page-hero--grand page-hero--evenement${e.id.startsWith('quintessence') ? ' page-hero--goutte' : ''}`} style={`padding-bottom:${airSousBord('page-bas')}`}>{(d.image_hero ?? d.image) ? <img src={d.image_hero ?? d.image} alt="" /> : <div class="ph-band"></div>}
     {(d.image_hero ?? d.image) && <Separateur id="page-bas" cote="bas" couleur="var(--navy)" />}
     <div class="wrap">
       {(passe || fin) && <p class="eyebrow" data-apres={fin} hidden={!passe}>{d.annule ? 'Annulé' : 'C’est passé'}</p>}
@@ -158,8 +160,10 @@ const jsonld = [
     </section>
   )}
 
-  <section class="evenement-texte">
+  <section class={`evenement-texte${d.glyphe ? ' evenement-texte--glyphe' : ''}`}>
+    {d.glyphe && <img class="evenement-glyphe" src={d.glyphe} alt="" aria-hidden="true" />}
     <div class="narrow"><div class="prose"><Content /></div>
+      {d.credits && <p class="credits-photos" set:html={d.credits.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')} />}
       {CODEX_OUVERT && touche.length > 0 && (
         <div class="touche">
           <p class="rune">Ce que ça touche</p>
@@ -246,7 +250,7 @@ const jsonld = [
               const enAvant = d.tarifs.some((x) => x.avant) ? t.avant && avantOuvert : d.tarifs.length === 3 && i === 1;
               return (
                 <div class={`formule${enAvant ? ' formule--avant' : ''}`}>
-                  {enAvant && <span class="formule__badge">Recommandé</span>}
+                  {enAvant && <span class="formule__badge">{d.earlybird ? 'Early bird' : 'Recommandé'}</span>}
                   <span class="formule__duree">{t.label}</span>
                   <span class="formule__prix">{t.prix}</span>
                   {t.detail && <span class="formule__detail">{t.detail}</span>}
@@ -289,8 +293,7 @@ const jsonld = [
       )}
     </div>
   </section>
-  {d.credits && <p class="credits-photos wrap" set:html={d.credits.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')} />}
-  <BarreAction titre={d.titre} sous={[d.date_fin ? quand : billet ? `${billet.jour} ${billet.mois}` : d.rythme, d.prix].filter(Boolean).join(' · ')}>
+  <BarreAction titre={d.titre} sous={d.date_fin ? quandCourt : [billet ? `${billet.jour} ${billet.mois}` : d.rythme, d.prix].filter(Boolean).join(' · ')}>
     {lienAction
       ? <a data-jusqu={fin} class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>
       : <a class="btn btn--solid" href={contact} data-evt="Contact">{d.date || d.reservable ? 'Écris-moi' : 'Me prévenir'}</a>}

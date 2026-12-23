@@ -74,6 +74,7 @@ export default defineConfig({
           { type: "image", name: "image", label: "Image" },
           { type: "string", name: "video", label: "Vidéo (chemin, ex. : /video/nom.mp4)" },
           { type: "image", name: "video_affiche", label: "Image de la vidéo avant lecture" },
+          { type: "image", name: "glyphe", label: "Glyphe, à côté du texte" },
           { type: "string", name: "credits", label: "Crédits photo (en bas de page)", ui: { component: "textarea" } },
           { type: "image", name: "image_hero", label: "Image du grand bandeau (par défaut, l'image)" },
           { type: "string", name: "accroche", label: "Accroche du bandeau, en capitales (« | » pour aller à la ligne)" },
