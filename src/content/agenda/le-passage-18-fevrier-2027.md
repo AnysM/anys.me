@@ -52,8 +52,8 @@ Un chemin d'écoute profonde, d'expression authentique et de reliance, avec :
 
 - **La parole**
 - **La pleine conscience**
-- **La voix**
-- **Le mouvement**
+- **La voix et le chant intuitif**
+- **Le mouvement et la danse intuitive**
 - **L'espace rituel**
 
 ## Se déposer
