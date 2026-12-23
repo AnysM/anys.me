@@ -10,7 +10,7 @@ const fmt = (t) => (t || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').re
 const pratiques = qc.pratiques ?? [];
 const evenement = (await getEntry('agenda', 'quintessence')).data;
 ---
-<Base title="Quintessence · retraite de silence et de créativité | Anys Mechkar" description="Quintessence : 3 jours de silence, 2 jours de créativité. Méditation, danse Butô, chant, cercles de parole et rituels, en France. Inscris-toi pour la prochaine édition.">
+<Base title="Quintessence · retraite de silence et de créativité | Anys Mechkar" description="Quintessence : trois jours pour se déposer et s'autoriser à être soi-même. Silence, cercles de parole, chant, danse et Salve, du 18 au 21 février 2027 dans le Bugey.">
   <!-- HERO -->
   <section class="page-hero" style={`min-height:64vh; padding-bottom:${airSousBord('page-bas')}`}>{qc.hero_image ? <img src={qc.hero_image} alt="" /> : <div class="ph-band"></div>}
     {qc.hero_image && <Separateur id="page-bas" cote="bas" couleur="var(--navy)" />}
@@ -33,17 +33,26 @@ const evenement = (await getEntry('agenda', 'quintessence')).data;
       <div class="univers__img">{qc.silence_image ? <img class="slot-img" src={qc.silence_image} alt="" /> : <div class="imgph"></div>}</div>
       <div class="univers__body">
         <h2>{qc.silence_titre}</h2>
-        <p>{qc.silence_texte}</p>
+        <p set:html={fmt(qc.silence_texte)}></p>
       </div>
     </div>
     <div class="univers rev">
       <div class="univers__img">{qc.crea_image ? <img class="slot-img" src={qc.crea_image} alt="" /> : <div class="imgph"></div>}</div>
       <div class="univers__body">
         <h2>{qc.crea_titre}</h2>
-        <p>{qc.crea_texte}</p>
+        <p set:html={fmt(qc.crea_texte)}></p>
+      </div>
+    </div>
+    <div class="univers">
+      <div class="univers__img">{qc.roue_image ? <img class="slot-img" src={qc.roue_image} alt="" /> : <div class="imgph"></div>}</div>
+      <div class="univers__body">
+        <h2>{qc.roue_titre}</h2>
+        <p set:html={fmt(qc.roue_texte)}></p>
       </div>
     </div>
   </section>
+
+  {qc.invitation && <section class="passage"><div class="narrow"><p>{qc.invitation}</p></div></section>}
 
   <!-- PRATIQUES (bloc de couleur) -->
   <section class="bloc-or">
@@ -61,7 +70,7 @@ const evenement = (await getEntry('agenda', 'quintessence')).data;
       <div class="encart">
         <div class="encart__title">Infos pratiques</div>
         <div class="infos">
-          <div><div class="k">Format</div><div class="v">5 jours</div></div>
+          <div><div class="k">Format</div><div class="v">3 jours</div></div>
           <div><div class="k">Lieu</div><div class="v">Refuge Insolite en Bugey, Cormaranche-en-Bugey</div></div>
           <div><div class="k">Dates</div><div class="v">Du 18 au 21 février 2027</div></div>
           <div><div class="k">Tarif</div><div class="v">À venir</div></div>

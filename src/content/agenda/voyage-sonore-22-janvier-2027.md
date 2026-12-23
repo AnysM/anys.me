@@ -9,6 +9,8 @@ cta: "Réserver"
 prix: "10€"
 resume: "Une expérience sonore et corporelle immersive, un soir de pleine lune. Une traversée que l'on vit ensemble, à la première personne."
 image: /img/dans-le-triangle.webp
+video: /video/dans-le-triangle.mp4
+video_affiche: /img/dans-le-triangle-affiche.jpg
 lien: "https://shotgun.live/fr/events/dans-le-triangle-2"
 reservable: true
 ordre: 2

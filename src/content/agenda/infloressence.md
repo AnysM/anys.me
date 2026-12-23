@@ -24,17 +24,6 @@ citations:
 cta: "Je m'inscris"
 lien: "/contact?pour=Inscription%20aux%20ateliers%20Infloressence&interet=decouvrir"
 reservable: true
-tarifs:
-  - label: "À la séance"
-    prix: "20€"
-    detail: "Pour venir ponctuellement, sans engagement."
-  - label: "Au mois"
-    prix: "60€ / mois"
-    detail: "Soit 15€ la séance. Sans engagement, tu t'arrêtes quand tu veux."
-  - label: "À l'année"
-    prix: "350€"
-    detail: "Soit environ 11€ la séance au lieu de 20€, payable en 2 ou 3 fois. Sur la saison, 290€ d'économie par rapport à la séance."
-    avant: true
 accueil: true
 ordre: 1
 publie: true
@@ -44,7 +33,7 @@ faq:
   - q: "Où et quand ?"
     r: "Un vendredi sur deux, de 18h30 à 20h, chez Yeahga, 13 rue du Mail, Lyon (Croix-Rousse). Les deux premières dates : 15 et 29 janvier 2027."
   - q: "Comment s'inscrire ?"
-    r: "Envoie-moi un message avec la formule qui te tente : je te réponds avec le créneau et les modalités."
+    r: "Envoie-moi un message avec la date qui te tente : je te réponds avec les modalités. Le tarif est de 20€ la séance."
 temoignages:
   - t: "Un voyage à la fois sonore et poétique, là où le temps s'arrête, le corps se libère et l'esprit se volatilise. Ces pratiques sont devenues de véritables outils qui me servent au quotidien. J'en ressors à la fois légère, ancrée et ressourcée."
     'n': "Sonia D."

@@ -54,7 +54,7 @@ const billet = d.date
       mois: d.date_fin && f({ month: 'short' }, d.date) !== f({ month: 'short' }, d.date_fin) ? `${f({ month: 'short' }, d.date)} – ${f({ month: 'short', year: 'numeric' }, d.date_fin)}` : f({ month: 'long', year: 'numeric' }, d.date),
       fin: d.date_fin ? f({ day: 'numeric' }, d.date_fin) : null,
       detail: d.date_fin
-        ? `${Math.round((d.date_fin.getTime() - d.date.getTime()) / 86400000) + 1} jours`
+        ? `${d.jours ?? Math.round((d.date_fin.getTime() - d.date.getTime()) / 86400000) + 1} jours`
         : [f({ weekday: 'long' }, d.date), d.heure].filter(Boolean).join(' · '),
     }
   : null;
@@ -144,6 +144,12 @@ const jsonld = [
           annonce les dates avant tout le monde.
         </p>
       </div>
+    </section>
+  )}
+
+  {d.video && (
+    <section class="evenement-video">
+      <div class="wrap"><video src={d.video} poster={d.video_affiche ?? d.image} controls playsinline preload="none"></video></div>
     </section>
   )}
 

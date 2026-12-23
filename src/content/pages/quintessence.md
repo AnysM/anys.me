@@ -1,27 +1,32 @@
 ---
-hero_eyebrow: Retraite · France
+hero_eyebrow: Retraite · 18 au 21 février 2027
 hero_titre: Quintessence
-hero_lead: 3 jours de silence, 2 jours de créativité.
-hero_image: ''
-passage: Une plongée profonde en soi, pour se redécouvrir, se reconnecter à son essence, et faire renaître son univers intérieur.
-citation: Faire le silence, pour entendre ce qui parle en dessous.
-silence_titre: Le silence
-silence_texte: Trois jours pour se déposer loin du quotidien, dans le silence, le corps et la nature. Un temps pour laisser retomber le bruit, et retrouver son fil intérieur.
-crea_titre: La créativité
-crea_texte: Deux jours d'exploration autour du mouvement, du chant, de la musique, de la peinture et de toute forme de créativité. Laisser l'univers intérieur reprendre forme et s'exprimer.
-pratiques_eyebrow: Au programme
-pratiques_titre: Les pratiques
+hero_lead: Trois jours pour te déposer, et t'autoriser à être vraiment toi-même.
+hero_image: /img/lieux/refuge-yourtes-neige.jpg
+passage: Silence, cercles de parole, créativité et une Salve, accompagnés par la roue des 7 directions indigènes.
+citation: Qu'est-ce qui sort quand je m'autorise à être *vraiment moi-même* ?
+silence_titre: Se déposer
+silence_texte: La première étape, c'est le dépôt. **Ralentir.** Des temps de silence, de contemplation, dans un lieu magnifique, non loin de cascades. Sur place, un spa avec sauna et bain nordique.
+crea_titre: Explorer, exprimer
+crea_texte: Ensuite, laisser la place à **l'exploration et à l'expression créative**. Le chant, le mouvement authentique, la danse.
+roue_titre: Sa tribu du dedans
+roue_texte: Et surtout, une exploration de **la roue des 7 directions indigènes**, avec le jeu des 7 interlocuteurs et la Salve. Comment retrouver de l'harmonie à l'intérieur, en réunissant tous les membres de sa tribu du dedans. **Même ceux qui nous font peur, ou dont on a honte.**
+invitation: C'est l'endroit pour laisser s'exprimer tout ce que tu es, et t'autoriser à ce que ça prenne sa place dans ta vie.
+pratiques_eyebrow: Pas de programme
+pratiques_titre: Ce qui nous accompagne
 pratiques:
-- Cercle de chant
-- Méditation
-- Mouvement conscient
-- Roue des 7 directions indigènes
-- Danse Butoh
+- Silence
 - Cercles de parole
-- Cérémonies & rituels psychomagiques
-cta_texte: Être tenu au courant de la prochaine édition ?
-silence_image: ''
-crea_image: ''
-resp_image: ''
+- Chant
+- Mouvement authentique
+- Danse
+- Jeu des 7 interlocuteurs
+- Roue des 7 directions indigènes
+- La Salve
+cta_texte: Envie de venir ?
+silence_image: /img/lieux/refuge-bain-nordique.jpg
+crea_image: /img/lieux/refuge-instruments.jpg
+roue_image: /img/lieux/refuge-yourte.jpg
+resp_image: /img/lieux/refuge-chalet-neige.jpg
 fin_image: ''
 ---

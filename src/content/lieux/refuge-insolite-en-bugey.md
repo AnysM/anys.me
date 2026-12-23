@@ -5,10 +5,10 @@ site: "https://refugeinsoliteenbugey.fr"
 photos:
   - /img/lieux/refuge-cercle.jpg
   - /img/lieux/refuge-yourtes-neige.jpg
-  - /img/lieux/refuge-yourte.jpg
+  - /img/lieux/refuge-prairie.jpg
   - /img/lieux/refuge-chalet-neige.jpg
   - /img/lieux/refuge-interieur.jpg
 ---
 Un domaine de plus de deux hectares en moyenne montagne, à **900 mètres d'altitude**, entre Lyon et Genève.
 
-On pratique dans la **grande yourte** : 80 m², un plancher en bois, un poêle, et une ouverture sur le ciel. On dort dans des hébergements en bois, en logement partagé et en lit individuel.
+On pratique dans la **grande yourte** : 80 m², un plancher en bois, un poêle, et une ouverture sur le ciel. Pour se relâcher, un **sauna** et un **bain nordique**. On dort dans des hébergements en bois, en logement partagé et en lit individuel.

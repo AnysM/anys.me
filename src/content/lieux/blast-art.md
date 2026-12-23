@@ -3,7 +3,9 @@ nom: "Blast Art"
 adresse: "14 rue Gorge de Loup, 69009 Lyon"
 site: "https://blastartlyon.sumupstore.com"
 photos:
-  - /img/blast.jpg
+  - /img/lieux/blast-requin.jpg
+  - /img/lieux/blast-salle.jpg
+  - /img/lieux/blast-cordages.jpg
 ---
 Une association d'artistes plasticiens lyonnais, née en 2014. Ils investissent des lieux pour en faire des **expositions immersives** ouvertes à tous, et travaillent le très grand format : fresques monumentales, sculptures.
 

@@ -1284,8 +1284,6 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .offre-logo { display: block; width: clamp(104px, 11vw, 140px); height: auto;
   margin: 0 0 1.2rem; opacity: 0.95; }
 
-}
-
 /* La phrase qui ouvre la liste de l'espace perso. */
 .livrable__intro { color: #C2C5D2; line-height: 1.8; margin-top: clamp(1.4rem, 2.6vw, 2rem); }
 .livrable__intro + .livrable__liste { margin-top: 0.9rem; }
@@ -1351,3 +1349,7 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
   .lieu__photos--2 figure { height: auto; aspect-ratio: 4/3; }
   .lieu__photos--2 figure:last-child { grid-column: 1 / -1; }
 }
+
+/* ── La vidéo d'un rendez-vous : elle attend qu'on la lance, avec le son ── */
+.evenement-video { padding: clamp(0.5rem, 2vw, 1.5rem) 0 clamp(2.4rem, 5vw, 4rem); }
+.evenement-video video { display: block; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16/9; border-radius: 14px; background: #000; }

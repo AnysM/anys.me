@@ -51,7 +51,7 @@ export function ligneDate(d: any): string {
   if (prochaine) return `Prochaine : ${fmtSeance(prochaine.date)}` + (prochaine.heure ? ` · ${prochaine.heure}` : '');
   if (!d.date) return d.rythme ?? 'Sur inscription';
   if (d.date_fin) {
-    const j = Math.round((d.date_fin.getTime() - d.date.getTime()) / 86400000) + 1;
+    const j = d.jours ?? Math.round((d.date_fin.getTime() - d.date.getTime()) / 86400000) + 1;
     const meme = d.date.getMonth() === d.date_fin.getMonth() && d.date.getFullYear() === d.date_fin.getFullYear();
     const mo = (x: Date) => new Intl.DateTimeFormat('fr-FR', { month: 'short' }).format(x).replace('.', '');
     const moy = (x: Date) => new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric' }).format(x).replace('.', '');
