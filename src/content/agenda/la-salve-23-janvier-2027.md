@@ -9,10 +9,6 @@ cta: "Je m'inscris"
 lien: "/contact?pour=La%20Salve%2C%20samedi%2023%20janvier&interet=decouvrir"
 image: /img/la-salve-danse.jpg
 image_hero: /img/la-salve-feuille.jpg
-citations:
-  - texte: "Par l'expérience corporelle, je me souviens de *qui je suis !*"
-    source: "Cathy A."
-    image: /img/la-salve-temoignage.jpg
 resume: "Danser tout ce qui nous habite. Un temps de libération du corps et de l'esprit par la danse. Musique et guidage à la voix."
 prix: "15€ à 40€"
 tarifs:

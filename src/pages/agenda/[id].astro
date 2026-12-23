@@ -192,7 +192,8 @@ const jsonld = [
     </div>
   </section>
 
-  <Souffle image={souffles[0]?.image ?? d.image} texte={souffles[0]?.texte ?? d.resume} source={souffles[0]?.source} />
+  {/* Seulement une citation écrite pour ça : sans elle, l'encart répétait l'image et le résumé du haut. */}
+  {souffles[0] && <Souffle image={souffles[0].image ?? d.image} texte={souffles[0].texte} source={souffles[0].source} />}
 
   <section class="bloc-or">
     <div class="wrap">
