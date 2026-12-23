@@ -41,9 +41,6 @@ reservable: true
 ordre: 6
 publie: true
 temoignages:
-  - t: "Deuxième participation au stage Magie naturelle, et encore une magnifique expérience humaine enrichissante, ludique, créative et intense. Apu, Jaouad et Anys sont d'une bienveillance totale et nous ont proposé pendant ces 3 jours un cadre propice au partage, à la rencontre de soi et au dépassement en douceur."
-    'n': "Eam"
-    c: "Stage Magie naturelle, 3 jours, août 2024"
   - t: "Se lancer dans le vide n'est jamais une chose aisée. Nous étions 6 personnes à vouloir franchir le pas… Avant le départ, Anys a été de précieux conseils et également une oreille attentive pour apaiser nos inquiétudes. Une fois arrivés, chacun de nos besoins, de nos états sensibles a pu être accueilli et trouver sa place. Véritable couteau suisse, nous avons découvert qu'il pouvait nous apporter exactement l'accompagnement qui nous convenait à chacun."
     'n': "Céline M."
     c: "Retraite dans le désert"
