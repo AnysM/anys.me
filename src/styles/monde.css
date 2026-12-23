@@ -936,7 +936,7 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .page-hero--grand .seuil-tag { justify-content: center; }
 .page-hero__phrase { text-shadow: 0 2px 26px rgba(5,7,16,0.8); margin: 2.2rem auto 0; max-width: 36ch; font-size: clamp(1.22rem, 2.2vw, 1.62rem); line-height: 1.5; color: var(--cream); }
 .page-hero__quoi { display: block; font-family: 'Jost', sans-serif; font-weight: 300; text-transform: uppercase; font-size: 0.72em; line-height: 1.6; letter-spacing: 0.12em; }
-.page-hero__invite { display: block; margin-top: 1.1rem; font-family: 'EB Garamond', serif; line-height: 1.45; }
+.page-hero__invite { display: block; text-wrap: balance; margin-top: 1.1rem; font-family: 'EB Garamond', serif; line-height: 1.45; }
 .page-hero__note { display: block; margin-top: 0.9rem; font-family: 'EB Garamond', serif; font-style: italic; font-size: 0.74em; color: var(--gold); }
 .ph-scroll { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: 'Jost', sans-serif; text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.6rem; color: var(--muted); }
 .ph-scroll span { width: 1px; height: 34px; background: linear-gradient(to bottom, var(--gold), transparent); }
@@ -1300,6 +1300,17 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 /* La Salve garde sur sa page l'écriture de ses visuels. */
 .page-hero--grand h1.titre-salve { font-family: 'Zeyada', cursive; font-weight: 400; text-transform: none; letter-spacing: 0.02em; font-size: clamp(4.4rem, 14vw, 8rem); line-height: 0.9; }
 .titre-salve span { font-size: 0.62em; margin-right: 0.12em; }
+/* Zeyada laisse un grand vide sous ses lettres et monte haut : on remonte le texte, on descend le titre. */
+.page-hero--grand h1.titre-salve { margin-top: 3rem; margin-bottom: -0.3em; }
+/* Le tarif du moment, en haut de page. */
+.prix-avant strong { font-weight: 500; color: var(--gold); }
+.prix-avant small { font-size: 1em; }
+.prix-avant small::before { content: ' · '; }
+.page-hero__pratique li[hidden] { display: none; }
+.billet__dates li { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; }
+.billet__dates span + span { color: var(--gold); }
+@media (max-width: 760px) { .prix-avant small { display: block; } .prix-avant small::before { content: none; } .page-hero__pratique li { text-wrap: balance; } .page-hero--passage .page-hero__pratique li { max-width: 15.5rem; margin: 0 auto; } }
+.billet__dates { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; font-family: 'Jost', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.05rem; color: var(--cream); }
 /* Le texte d'un rendez-vous suit son haut de page : le bord peint fait déjà la respiration. */
 .evenement-texte { padding-top: clamp(0.5rem, 2vw, 1.5rem); }
 

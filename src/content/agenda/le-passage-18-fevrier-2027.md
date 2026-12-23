@@ -17,8 +17,8 @@ guide_texte: |-
   Depuis, j'organise des retraites, dans le désert puis en France. J'aime accompagner des groupes et amener de l'harmonie, de la présence et de la magie. *Mes accompagnements sont un prolongement de mon art.*
 
   Je fais partie des **7 gardiens actuels de la roue**, transmise par John Peiremans, Tamakeapa. J'incarne **la direction de l'Ouest, celle du Guerrier**.
-question: "Et si le pas le plus sage que tu puisses faire était en réalité celui qui semble *le plus fou ?*"
-resume: "Une traversée de trois jours. Et si le pas le plus sage que tu puisses faire était en réalité celui qui semble le plus fou ?"
+question: "Et si le pas le plus sage que tu puisses faire était en réalité celui qui te semble *le plus fou ?*"
+resume: "Une traversée de trois jours. Et si le pas le plus sage que tu puisses faire était en réalité celui qui te semble le plus fou ?"
 citations:
   - texte: "Qu'est-ce qui sort quand je m'autorise à être *vraiment moi-même* ?"
     image: /img/le-passage-gorge.jpg
@@ -54,7 +54,7 @@ temoignages:
     'n': "Sandrine B."
     c: "Voyage initiatique dans le désert, novembre 2023"
 ---
-On se retrouve juste après la **nouvelle année lunaire**. Le vrai début de cycle est là, entre la fin de l'hiver et le début du printemps. **Tout va se remettre à pousser.**
+On se retrouve juste après la **nouvelle année lunaire**. Le vrai début de cycle est là, entre la fin de l'hiver et le début du printemps. **Tout va bientôt se remettre à pousser.**
 
 > Qu'est-ce que tu as envie de nourrir ?
 >
@@ -69,9 +69,9 @@ On se retrouve juste après la **nouvelle année lunaire**. Le vrai début de cy
 - **Débloquer de nouveaux degrés de liberté** dans ton expression créative
 - **Faire naître un nouveau projet**, ou redonner de l'impulsion à un projet en pause
 
-## Le pas le plus fou
+## Te laisser surprendre
 
-**Déposer le mental.** Lâcher les commandes, te laisser surprendre, et *te laisser guider par la vie*.
+**Déposer le mental.** Lâcher les commandes, et *te laisser guider par la vie*.
 
 Pour ça, on s'appuie sur **la roue des 7 directions indigènes**, avec le jeu des 7 interlocuteurs et la Salve, un temps de libération du corps et de l'esprit par la danse.
 

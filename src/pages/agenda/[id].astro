@@ -44,6 +44,11 @@ const placesEarly = d.tarifs?.find((t) => t.avant)?.detail?.replace(/\.$/, '');
 // L'encart « Qui te guide » : un paragraphe par bloc de texte.
 const guide = (d.guide_texte ?? '').split(/\n\s*\n/).filter(Boolean).map((par) =>
   par.trim().replace(/ ([:;!?])/g, '\u00a0$1').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>'));
+const tarifAvant = d.tarifs?.find((t) => t.avant);
+const tarifsApres = tarifAvant ? d.tarifs!.filter((t) => !t.avant) : [];
+// Un rendez-vous régulier se lit par ses dates : « Vendredi 15 janvier · 18h30 à 20h ».
+const prochaines = d.date ? [] : seancesAVenir(d).slice(0, 4);
+const dateSeance = (x: any) => `${jourSeance(x.date).replace(/^./, (c) => c.toUpperCase())} ${new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(x.date)}${x.heure ? ` · ${x.heure.replace(' - ', ' à ')}` : ''}`;
 // Le dernier jour : passé, la page retire ses boutons et le dit, sans être republiée.
 const fin = dernierJour(d);
 // Plusieurs jours : « Du 18 au 21 février 2027 ».
@@ -140,10 +145,12 @@ const jsonld = [
         <div class="page-hero__pratique" data-jusqu={fin}>
           {lienAction && <a class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>}
           <ul>
-            <li class="date-forte"><Icone nom="date" taille={15} />{billet && !d.date_fin ? `${billet.detail.split(' · ')[0].replace(/^./, (c) => c.toUpperCase())} ${quand.replace(/ \d{4}$/, '')}` : quand}{d.heure && !d.date_fin ? ` · ${d.heure.replace(' - ', ' à ')}` : ''}</li>
-            {!d.date && seancesAVenir(d).slice(0, 4).map((x: any) => <li class="date-forte" data-jusqu={jourIso(x.date)}>{jourSeance(x.date).replace(/^./, (c) => c.toUpperCase())} {new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(x.date)}</li>)}
+            {!prochaines.length && <li class="date-forte"><Icone nom="date" taille={15} />{billet && !d.date_fin ? `${billet.detail.split(' · ')[0].replace(/^./, (c) => c.toUpperCase())} ${quand.replace(/ \d{4}$/, '')}` : quand}{d.heure && !d.date_fin ? ` · ${d.heure.replace(' - ', ' à ')}` : ''}</li>}
+            {prochaines.map((x: any) => <li class="date-forte" data-jusqu={jourIso(x.date)}><Icone nom="date" taille={15} />{dateSeance(x)}</li>)}
             {d.lieu && <li><Icone nom="lieu" taille={15} />{(() => { const p = d.lieu.split(', '); return p.length > 2 ? `${p[0]}, ${p.at(-1)}` : d.lieu; })()}</li>}
-            {(d.tarifs?.length || d.prix) && <li><Icone nom="prix" taille={15} />{d.tarifs?.length && !d.earlybird ? d.tarifs.map((t) => `${t.prix} ${t.label.toLowerCase()}`).join(' · ') : d.prix}</li>}
+            {avantOuvert && tarifAvant && <li class="prix-avant" data-jusqu={jourIso(d.earlybird)}><Icone nom="prix" taille={15} /><span><strong>{tarifAvant.prix}</strong> jusqu’au {dateEarlyBird(d)}{placesEarly && <small>{placesEarly}</small>}</span></li>}
+            {avantOuvert && tarifsApres.length > 0 && <li data-apres={jourIso(d.earlybird)} hidden><Icone nom="prix" taille={15} />{[...new Set([tarifsApres[0].prix, tarifsApres.at(-1)!.prix])].join(' à ')}</li>}
+            {(d.tarifs?.length || d.prix) && !(avantOuvert && tarifAvant) && <li><Icone nom="prix" taille={15} />{d.tarifs?.length && !d.earlybird ? d.tarifs.map((t) => `${t.prix} ${t.label.toLowerCase()}`).join(' · ') : d.prix}</li>}
           </ul>
         </div>
       )}
@@ -206,6 +213,8 @@ const jsonld = [
               <span class="billet__mois">{billet.mois}</span>
               <span class="billet__detail">{billet.detail}</span>
             </Fragment>
+          ) : prochaines.length > 0 ? (
+            <ul class="billet__dates">{prochaines.map((x: any) => <li data-jusqu={jourIso(x.date)}>{dateSeance(x).split(' · ').map((m) => <span>{m}</span>)}</li>)}</ul>
           ) : (
             <Fragment>
               <span class="billet__rythme">{d.rythme ?? 'Sur inscription'}</span>
@@ -311,7 +320,7 @@ const jsonld = [
       )}
     </div>
   </section>
-  <BarreAction titre={d.titre} sous={d.date_fin ? quandCourt : [billet ? `${billet.jour} ${billet.mois}` : d.rythme, d.prix].filter(Boolean).join(' · ')}>
+  <BarreAction titre={d.titre} sous={d.date_fin ? quandCourt : [billet ? `${billet.jour} ${billet.mois}` : prochaines.length ? null : d.rythme, d.prix].filter(Boolean).join(' · ')}>
     {lienAction
       ? <a data-jusqu={fin} class="btn btn--solid" href={lienAction} target={lienAction.startsWith('http') ? '_blank' : undefined} rel="noopener" data-evt="Réserver">{d.cta ?? 'Réserver'}</a>
       : <a class="btn btn--solid" href={contact} data-evt="Contact">{d.date || d.reservable ? 'Écris-moi' : 'Me prévenir'}</a>}

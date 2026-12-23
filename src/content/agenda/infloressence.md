@@ -4,7 +4,7 @@ categorie: atelier
 lieu: "Yeahga, 13 rue du Mail, Lyon"
 lieu_fiche: src/content/lieux/yeahga.md
 prix: "20€ la séance"
-rythme: "Un vendredi sur deux, 18h30 - 20h"
+rythme: "Dates à venir"
 seances:
   - date: 2027-01-15
     heure: "18h30 - 20h"
@@ -13,7 +13,7 @@ seances:
 image: /img/infloressence-danse.webp
 image_hero: /img/fleurs-bleues.jpg
 accroche: "Méditation de pleine conscience, danse Butoh|et voyage sonore."
-resume: "Méditation de pleine conscience, danse Butoh et voyage sonore. Un parcours pour revenir au corps et à la présence. Aucune expérience requise."
+resume: "Méditation de pleine conscience, danse Butoh et voyage sonore. Un parcours pour revenir au corps et à la présence."
 citations:
   - texte: "Il suffit d'une graine pour commencer à *fleurir.*"
     image: /img/fleur-eclosion.jpg
@@ -31,7 +31,7 @@ faq:
   - q: "Faut-il de l'expérience ?"
     r: "Aucune expérience requise. L'atelier est pensé pour que chacun puisse entrer, à son rythme."
   - q: "Où et quand ?"
-    r: "Un vendredi sur deux, de 18h30 à 20h, chez Yeahga, 13 rue du Mail, Lyon (Croix-Rousse). Les deux premières dates : 15 et 29 janvier 2027."
+    r: "Les vendredis 15 et 29 janvier 2027, de 18h30 à 20h, chez Yeahga, 13 rue du Mail, Lyon (Croix-Rousse)."
   - q: "Comment s'inscrire ?"
     r: "Envoie-moi un message avec la date qui te tente : je te réponds avec les modalités. Le tarif est de 20€ la séance."
 temoignages:
@@ -39,7 +39,7 @@ temoignages:
     'n': "Sonia D."
     c: "Ateliers Infloressence"
 ---
-Un rendez-vous un vendredi sur deux, où **le corps reprend la parole**.
+Un rendez-vous où **le corps reprend la parole**.
 
 Ce qui demande à circuler en nous reste souvent bloqué par le mental, les injonctions, les conditionnements du quotidien. Cet atelier ouvre un passage.
 
@@ -60,5 +60,3 @@ Ce n'est pas une expérience ponctuelle, c'est une pratique. Un parcours sur l'a
 - Celles et ceux qui veulent explorer leur créativité et leur univers intérieur.
 - Les curieux du Butoh, son esthétique, sa philosophie, ce qu'il raconte du corps et du vivant.
 - Les artistes et danseurs qui veulent sortir du cadre technique et explorer un mouvement plus libre.
-
-Aucune expérience requise.

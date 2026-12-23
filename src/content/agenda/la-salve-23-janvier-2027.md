@@ -9,7 +9,7 @@ cta: "Je m'inscris"
 lien: "/contact?pour=La%20Salve%2C%20samedi%2023%20janvier&interet=decouvrir"
 image: /img/la-salve-danse.jpg
 image_hero: /img/la-salve-feuille.jpg
-resume: "Danser tout ce qui nous habite. Un temps de libération du corps et de l'esprit par la danse. Musique et guidage à la voix."
+resume: "Danser tout ce qui nous habite. Un temps de libération du corps et de l'esprit par la danse."
 prix: "15€ à 40€"
 tarifs:
   - label: "Solidaire"
