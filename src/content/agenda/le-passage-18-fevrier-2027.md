@@ -6,16 +6,15 @@ lieu_fiche: src/content/lieux/refuge-insolite-en-bugey.md
 date: 2027-02-18
 date_fin: 2027-02-21
 jours: 3
-image: /img/quintessence-goutte.jpg
-image_hero: /img/quintessence-goutte-large.jpg
-glyphe: /img/quintessence-glyphe.webp
-accroche: "La parole, la pleine conscience,|la voix, le mouvement|et l'espace rituel"
-resume: "La parole, la pleine conscience, la voix, le mouvement et l'espace rituel. Trois jours pour te déposer, et t'autoriser à être vraiment toi-même."
+image: /img/le-passage-canyon.jpg
+image_hero: /img/le-passage-canyon.jpg
+question: "Et si le pas le plus sage que tu puisses faire était en réalité celui qui semble *le plus fou ?*"
+resume: "Une traversée de trois jours. Et si le pas le plus sage que tu puisses faire était en réalité celui qui semble le plus fou ?"
 citations:
-  - texte: "Et si le pas le plus sage que tu puisses faire était en réalité *celui qui semble le plus fou* ?"
-    image: /img/lieux/bugey-melogne.jpg
+  - texte: "Qu'est-ce qui sort quand je m'autorise à être *vraiment moi-même* ?"
+    image: /img/le-passage-gorge.jpg
   - texte: "C'est l'endroit pour laisser s'exprimer *tout ce que tu es*, et t'autoriser à ce que ça prenne sa place dans ta vie."
-    image: /img/lieux/bugey-charabotte.jpg
+    image: /img/le-passage-sable.jpg
 prix: "390€ à 550€"
 earlybird: 2026-12-31
 tarifs:
@@ -32,21 +31,30 @@ lien: "/contact?pour=Le%20Passage%2C%2018%20au%2021%20f%C3%A9vrier&interet=decou
 reservable: true
 ordre: 6
 publie: true
-credits: "Photos des alentours : cascade de la Charabotte par [PRA](https://commons.wikimedia.org/w/index.php?curid=2594432) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), cascade de Mélogne par Romainbehar (CC0)."
 ---
-## Le premier pas
-
 C'est la nouvelle année, la fin de l'hiver, le début du printemps. **Tout va se remettre à pousser.**
 
-Qu'est-ce que tu as envie de nourrir ? Quel premier pas vas-tu faire ? *Sera-t-il suffisamment sage ?*
+> Qu'est-ce que tu as envie de nourrir ?
+>
+> Quel premier pas vas-tu faire ?
+>
+> Sera-t-il suffisamment sage ?
 
 ## Une traversée
 
 C'est une invitation à venir te rencontrer **dans les endroits où tu peux être surpris**.
 
-On va venir accueillir et laisser vivre ce qui demande à s'exprimer en toi. *Même ce qui est caché par peur d'être jugé, incompris, rejeté.*
+On va venir accueillir et laisser vivre **ce qui demande à s'exprimer en toi**. *Même ce qui est caché par peur d'être jugé, incompris, rejeté.*
 
-C'est un chemin **d'écoute profonde, d'expression authentique et de reliance**.
+## Le chemin
+
+Un chemin d'écoute profonde, d'expression authentique et de reliance, avec :
+
+- **La parole**
+- **La pleine conscience**
+- **La voix**
+- **Le mouvement**
+- **L'espace rituel**
 
 ## Se déposer
 

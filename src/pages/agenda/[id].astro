@@ -113,19 +113,21 @@ const jsonld = [
 ];
 ---
 <Base title={`${d.titre} · Agenda | Anys Mechkar`} description={desc} image={d.image} jsonld={jsonld} noindex={estPasse(d)}>
-  <section class={`page-hero page-hero--grand page-hero--evenement${e.id.startsWith('le-passage') ? ' page-hero--goutte' : ''}`} style={`padding-bottom:${airSousBord('page-bas')}`}>{(d.image_hero ?? d.image) ? <img src={d.image_hero ?? d.image} alt="" /> : <div class="ph-band"></div>}
+  <section class={`page-hero page-hero--grand page-hero--evenement${e.id.startsWith('le-passage') ? ' page-hero--passage' : ''}`} style={`padding-bottom:${airSousBord('page-bas')}`}>{(d.image_hero ?? d.image) ? <img src={d.image_hero ?? d.image} alt="" /> : <div class="ph-band"></div>}
     {(d.image_hero ?? d.image) && <Separateur id="page-bas" cote="bas" couleur="var(--navy)" />}
     <div class="wrap">
       {(passe || fin) && <p class="eyebrow" data-apres={fin} hidden={!passe}>{d.annule ? 'Annulé' : 'C’est passé'}</p>}
       {e.id.startsWith('le-passage')
-        ? <h1 class="titre-passage" aria-label={d.titre}><span class="titre-passage__le">Le</span><span class="titre-passage__pas">pas</span>sage</h1>
+        ? <h1 class="titre-passage">{d.titre}</h1>
         : e.id.startsWith('la-salve')
         ? <h1 class="titre-salve" aria-label={d.titre}><span>la</span>SALVE</h1>
         : <h1>{d.titre}</h1>}
       {lignes.length > 0 && (
         <p class="page-hero__phrase">
           <span class="page-hero__quoi">{lignes.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}</span>
-          {invite && <span class="page-hero__invite">{invite}</span>}
+          {d.question
+            ? <span class="page-hero__question" set:html={d.question.replace(/\*(.+?)\*/g, '<span class="script">$1</span>')} />
+            : invite && <span class="page-hero__invite">{invite}</span>}
           {note && <span class="page-hero__note">{note}</span>}
         </p>
       )}
@@ -160,8 +162,7 @@ const jsonld = [
     </section>
   )}
 
-  <section class={`evenement-texte${d.glyphe ? ' evenement-texte--glyphe' : ''}`}>
-    {d.glyphe && <img class="evenement-glyphe" src={d.glyphe} alt="" aria-hidden="true" />}
+  <section class={`evenement-texte${d.question ? ' evenement-texte--ouvert' : ''}`}>
     <div class="narrow"><div class="prose"><Content /></div>
       {d.credits && <p class="credits-photos" set:html={d.credits.replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')} />}
       {CODEX_OUVERT && touche.length > 0 && (

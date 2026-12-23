@@ -137,13 +137,8 @@
   src: url(/fonts/Zeyada.ttf) format('truetype');
 }
 
-/* Le titre du Passage. Charlotte (FontPanda) : gratuite. Felixtowe (Vampstudio) : version de démonstration,
+/* Le titre du Passage. Felixtowe (Vampstudio) : version de démonstration,
    licence à acheter avant toute mise en ligne. */
-@font-face {
-  font-family: 'Charlotte';
-  font-display: swap;
-  src: url(/fonts/Charlotte.ttf) format('truetype');
-}
 @font-face {
   font-family: 'Felixtowe';
   font-style: italic;
