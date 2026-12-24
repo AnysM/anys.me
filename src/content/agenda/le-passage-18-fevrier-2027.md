@@ -59,7 +59,7 @@ On se retrouve juste après la **nouvelle année lunaire**. Le vrai début de cy
 >
 > Sera-t-il suffisamment sage ?
 
-Je te propose **trois jours pour ralentir et te retrouver**. Faire de la place à tout ce que tu es, laisser derrière toi une vieille identité, et **repartir avec un premier pas** vers ce que tu as envie de nourrir. Ça se passe dans une yourte de 80 m² ouverte sur le ciel, à 900 mètres d'altitude dans le Bugey, entre Lyon et Genève.
+Je te propose **trois jours pour ralentir et te retrouver**. Faire de la place à tout ce que tu es, laisser derrière toi une vieille identité, et **repartir avec un premier pas** vers ce que tu as envie de nourrir. Ça se passe dans un lieu magnifique en pleine nature, un domaine de deux hectares à 900 mètres d'altitude dans le Bugey, entre Lyon et Genève : des logements insolites en bois, et une grande yourte de 80 m² ouverte sur le ciel pour les pratiques.
 
 ## Te laisser surprendre
 
