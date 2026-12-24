@@ -83,11 +83,13 @@ Tu t'offres un espace pour **explorer de nouveaux horizons**, et *repartir boost
 
 ## Ce qui va nourrir la traversée
 
-- **La parole** : te sentir enfin vu et compris
-- **La pleine conscience** : retrouver de l'espace dans la tête, du souffle dans le corps et de la paix dans le cœur
-- **La voix et le chant intuitif** : ouvrir les portes de l'invisible pour lui donner une vibration
-- **Le mouvement et la danse intuitive** : ne laisser que le mouvement qui te traverse et la poésie de l'instant
-- **L'espace rituel** : oser te regarder comme tu es vraiment, *vulnérable et puissant, imparfait et divin*
+- Méditation pleine conscience
+- Mouvement conscient et danse Butô
+- Voix et chant intuitif
+- Cercles de paroles
+- Espace rituel et co-création
+- Exploration de la roue des 7 directions indigènes
+- Temps de rien et récréation
 
 ## Pour toi si tu veux
 
