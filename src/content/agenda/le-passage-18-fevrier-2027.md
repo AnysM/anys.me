@@ -61,15 +61,15 @@ On se retrouve juste après la **nouvelle année lunaire**. Le vrai début de cy
 
 Je te propose **trois jours pour ralentir et te retrouver**. Faire de la place à tout ce que tu es, laisser derrière toi une vieille identité, et **repartir avec un premier pas** vers ce que tu as envie de nourrir. Ça se passe dans un lieu magnifique en pleine nature, un domaine de deux hectares à 900 mètres d'altitude dans le Bugey, entre Lyon et Genève : des logements insolites en bois, et une grande yourte de 80 m² ouverte sur le ciel pour les pratiques.
 
+## Se déposer
+
+La première étape, c'est le dépôt. **Ralentir.** Des temps de silence, de contemplation, dans un lieu magnifique, non loin de cascades.
+
 ## Te laisser surprendre
 
 **Déposer le mental.** Lâcher les commandes, et *te laisser guider par la vie*.
 
 Pour ça, on s'appuie sur **la roue des 7 directions indigènes**, avec le jeu des 7 interlocuteurs et la Salve, un temps de libération du corps et de l'esprit par la danse.
-
-## Se déposer
-
-La première étape, c'est le dépôt. **Ralentir.** Des temps de silence, de contemplation, dans un lieu magnifique, non loin de cascades.
 
 ## Rencontrer ta tribu du dedans
 
