@@ -91,7 +91,7 @@ Tu t'offres un espace pour **explorer de nouveaux horizons**, et *repartir boost
 - Exploration de la roue des 7 directions indigènes
 - Temps de rien et récréation
 
-## Pour toi si tu veux
+## C'est pour toi si tu veux :
 
 - **Vivre quelque chose de vrai**, et te retrouver
 - **Laisser derrière toi** une vieille identité
