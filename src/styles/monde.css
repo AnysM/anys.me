@@ -1367,7 +1367,7 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
 .evenement-video video { display: block; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 16/9; border-radius: 14px; background: #000; }
 
 /* Le Passage : le titre en Felixtowe, avec ses volutes. */
-.page-hero--grand h1.titre-passage { font-family: 'Felixtowe', serif; font-style: italic; font-weight: 400; font-feature-settings: 'ss01'; text-transform: none; letter-spacing: 0; word-spacing: -0.22em; font-size: clamp(3.8rem, 10vw, 7rem); line-height: 1.1; white-space: nowrap; }
+.page-hero--grand h1.titre-passage { font-family: 'Felixtowe', serif; font-style: italic; font-weight: 400; font-feature-settings: 'ss01'; text-transform: none; letter-spacing: 0; word-spacing: -0.22em; font-size: clamp(2.7rem, 6.4vw, 4.6rem); line-height: 1.1; white-space: nowrap; }
 /* Les photos libres de droits demandent qu'on nomme leur auteur. */
 .credits-photos { margin-top: 2.4rem; font-size: 0.78rem; color: var(--muted, #9aa0b4); }
 .credits-photos a { text-decoration: underline; text-underline-offset: 3px; }
@@ -1381,7 +1381,7 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
   /* Plus large que la page : la faille passe à droite du titre. */
   .page-hero--passage > img { width: 128%; max-width: none; right: auto; object-position: 0 13%; }
   .page-hero--passage > .wrap > * { max-width: 34rem; margin-left: 0; margin-right: auto; }
-  .page-hero--passage .page-hero__phrase { max-width: 34rem; }
+  .page-hero--passage .page-hero__phrase { max-width: 32rem; }
   .page-hero--passage .page-hero__pratique, .page-hero--passage .page-hero__pratique ul { align-items: flex-start; }
 }
 @media (max-width: 899px) {
@@ -1390,8 +1390,12 @@ section.artefact-recit { padding-top: clamp(2rem, 4vw, 3rem); }
   .page-hero--passage::before { background: linear-gradient(to bottom, rgba(5,7,16,0.45), transparent 8rem), linear-gradient(to bottom, transparent 24%, rgba(5,7,16,0.62) 46%, rgba(10,15,32,0.75) 80%, var(--navy)); }
 }
 /* La grande phrase du haut de page, écrite comme sur les photos : Jost, puis la manuscrite. */
-.page-hero__question { display: block; margin-top: 1.4rem; font-family: 'Jost', sans-serif; font-weight: 300; font-style: italic; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.4; }
-.page-hero__question .script { display: block; margin-top: 0.35em; font-family: 'Biloxi Script', cursive; font-style: normal; font-size: 2.6em; line-height: 1; color: var(--cream); }
+.page-hero__question { display: block; margin-top: 1.2rem; font-family: 'Jost', sans-serif; font-weight: 300; font-style: italic; font-size: clamp(1.02rem, 1.5vw, 1.26rem); line-height: 1.5; }
+/* Le Passage : des caractères plus fins que sur les autres rendez-vous. Le titre
+   portait la page à lui seul et écrasait tout ce qui venait après. */
+.page-hero--passage .page-hero__phrase { margin-top: 1.6rem; font-size: clamp(1rem, 1.35vw, 1.16rem); }
+.page-hero--passage .page-hero__quoi { font-size: 0.8em; letter-spacing: 0.2em; }
+.page-hero__question .script { display: block; margin-top: 0.35em; font-family: 'Biloxi Script', cursive; font-style: normal; font-size: 2.3em; line-height: 1; color: var(--cream); }
 /* Le début du texte : le printemps en grand, puis les questions, une par ligne. */
 .evenement-texte--ouvert .prose > p:first-child { font-family: 'EB Garamond', serif; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.4; color: var(--cream); }
 .evenement-texte--ouvert .prose blockquote { border: 0; padding: 0; margin: 2.4rem 0 3.4rem; font-size: clamp(1.3rem, 2.3vw, 1.7rem); }
