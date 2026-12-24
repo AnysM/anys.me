@@ -59,12 +59,7 @@ On se retrouve juste après la **nouvelle année lunaire**. Le vrai début de cy
 >
 > Sera-t-il suffisamment sage ?
 
-## Pour toi si tu veux
-
-- **Vivre quelque chose de vrai**, et te retrouver
-- **Laisser derrière toi** une vieille identité
-- **Débloquer de nouveaux degrés de liberté** dans ton expression créative
-- **Faire naître un nouveau projet**, ou redonner de l'impulsion à un projet en pause
+Je te propose **trois jours pour ralentir et te retrouver**. Faire de la place à tout ce que tu es, laisser derrière toi une vieille identité, et **repartir avec un premier pas** vers ce que tu as envie de nourrir. Ça se passe dans une yourte de 80 m² ouverte sur le ciel, à 900 mètres d'altitude dans le Bugey, entre Lyon et Genève.
 
 ## Te laisser surprendre
 
@@ -86,13 +81,20 @@ On vient accueillir et laisser vivre **ce qui demande à s'exprimer en toi**, m�
 
 Tu t'offres un espace pour **explorer de nouveaux horizons**, et *repartir boosté*.
 
-## Ce que tu peux toucher
+## Ce qui va nourrir la traversée
 
 - **La parole** : te sentir enfin vu et compris
 - **La pleine conscience** : retrouver de l'espace dans la tête, du souffle dans le corps et de la paix dans le cœur
 - **La voix et le chant intuitif** : ouvrir les portes de l'invisible pour lui donner une vibration
 - **Le mouvement et la danse intuitive** : ne laisser que le mouvement qui te traverse et la poésie de l'instant
 - **L'espace rituel** : oser te regarder comme tu es vraiment, *vulnérable et puissant, imparfait et divin*
+
+## Pour toi si tu veux
+
+- **Vivre quelque chose de vrai**, et te retrouver
+- **Laisser derrière toi** une vieille identité
+- **Débloquer de nouveaux degrés de liberté** dans ton expression créative
+- **Faire naître un nouveau projet**, ou redonner de l'impulsion à un projet en pause
 
 ## Ce qui est compris
 
