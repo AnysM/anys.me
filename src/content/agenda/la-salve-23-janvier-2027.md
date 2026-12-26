@@ -24,16 +24,16 @@ publie: true
 temoignages:
   - t: "C'est une expérience grandiose qui nous reconnecte à une partie de nous qui a été trop souvent mise de côté et qui, pourtant, représente l'essentiel de notre vibrance."
     'n': "Carine Saïana"
-    c: "La Salve"
+    c: "La Salve avec Tamakeapa"
   - t: "Une très belle expérience où l'on plonge en nous-mêmes et laissons émerger toutes les facettes de qui nous sommes par le mouvement, pour une meilleure harmonie, un meilleur équilibre. C'est intense et surprenant d'aller voir ce qui sommeille en nous, et ça fait beaucoup de bien."
     'n': "Betty G."
-    c: "La Salve"
+    c: "La Salve avec Tamakeapa"
   - t: "Par l'expérience corporelle, je me souviens de qui je suis ! Je vous invite à participer à la Salve afin d'aller explorer ce qui sommeille en vous."
     'n': "Cathy A."
-    c: "La Salve"
+    c: "La Salve avec Tamakeapa"
   - t: "Super expérience. N'hésitez pas à tester."
     'n': "Catherine D."
-    c: "La Salve"
+    c: "La Salve avec Tamakeapa"
 ---
 Un moment pour **te déposer**, **donner la parole au corps**, apaiser le mental et *goûter l'instant présent*, sans aucune projection, sans liste de « *il faut* », « *je dois* ».
 

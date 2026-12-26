@@ -291,7 +291,7 @@ const jsonld = [
     </section>
   )}
 
-  <Temoignages clair temoignages={d.temoignages} {...(e.id.startsWith('le-passage') ? { eyebrow: 'Paroles', titre: 'Témoignages d’*immersions*' } : {})} />
+  <Temoignages clair temoignages={d.temoignages} {...(e.id.startsWith('le-passage') ? { eyebrow: 'Paroles', titre: 'Témoignages d’*immersions*' } : e.id.startsWith('la-salve') ? { eyebrow: 'Paroles', titre: 'Témoignages de La Salve avec *Tamakeapa*' } : {})} />
   <Faq faq={d.faq} titre="Avant de venir" />
   {!d.date && !d.reservable && <Lettre eyebrow="Prochaine édition" titre="Être *prévenu*" texte={`Les dates de ${d.titre} ne sont pas encore annoncées. Laisse ton email : tu seras informé avant l'ouverture publique.`} bouton="Préviens-moi" source={`attente-${e.id}`} />}
 

@@ -73,6 +73,7 @@ function corps(p) {
     <ul>${p.lignes.map((l) => `<li><b>${esc(l[0])}</b>${esc(l.slice(1))}</li>`).join('')}</ul>`;
   if (p.type === 'citation' && p.citations) return `
     <h2>${esc(p.surtitre)}</h2>
+    ${p.mention ? `<p class="mention">${esc(p.mention)}</p>` : ''}
     ${p.citations.map((c) => `<p class="phrase">«&nbsp;${esc(c.texte)}&nbsp;»</p><p class="auteur">${esc(c.auteur)}</p>`).join('')}`;
   if (p.type === 'citation') return `
     <p class="guillemet">“</p>
@@ -114,6 +115,7 @@ function html(p, W, H, { large = false } = {}) {
   .lieu{font:500 22px ${S.sans};letter-spacing:.28em;color:${S.pale};margin-top:44px}
   h2{font:${S.intertitre};letter-spacing:${S.espaceIntertitre};line-height:1.2;color:${S.creme};margin-bottom:44px}
   .phrase{font:${S.phrase};line-height:1.35;margin-top:26px;text-wrap:balance}
+  .mention{font:500 26px ${S.sans};letter-spacing:.16em;text-transform:uppercase;color:${S.accent};margin:-22px 0 48px}
   .phrase.fin{color:${S.accent};margin-top:40px}
   ul{list-style:none;padding:0}
   li{font:${S.phrase};line-height:1.6}
