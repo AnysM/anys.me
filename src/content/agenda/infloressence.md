@@ -6,7 +6,7 @@ lieu_fiche: src/content/lieux/yeahga.md
 prix: "20€ la séance"
 rythme: "Dates à venir"
 seances:
-  - date: 2027-01-15
+  - date: 2027-01-08
     heure: "18h30 - 20h"
   - date: 2027-01-29
     heure: "18h30 - 20h"
@@ -31,7 +31,7 @@ faq:
   - q: "Faut-il de l'expérience ?"
     r: "Aucune expérience requise. L'atelier est pensé pour que chacun puisse entrer, à son rythme."
   - q: "Où et quand ?"
-    r: "Les vendredis 15 et 29 janvier 2027, de 18h30 à 20h, chez Yeahga, 13 rue du Mail, Lyon (Croix-Rousse)."
+    r: "Les vendredis 8 et 29 janvier 2027, de 18h30 à 20h, chez Yeahga, 13 rue du Mail, Lyon (Croix-Rousse)."
   - q: "Comment s'inscrire ?"
     r: "Envoie-moi un message avec la date qui te tente : je te réponds avec les modalités. Le tarif est de 20€ la séance."
 temoignages:

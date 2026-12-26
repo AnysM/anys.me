@@ -46,7 +46,7 @@ const guide = (d.guide_texte ?? '').split(/\n\s*\n/).filter(Boolean).map((par) =
   par.trim().replace(/ ([:;!?])/g, '\u00a0$1').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>'));
 const tarifAvant = d.tarifs?.find((t) => t.avant);
 const tarifsApres = tarifAvant ? d.tarifs!.filter((t) => !t.avant) : [];
-// Un rendez-vous régulier se lit par ses dates : « Vendredi 15 janvier · 18h30 à 20h ».
+// Un rendez-vous régulier se lit par ses dates : « Vendredi 8 janvier · 18h30 à 20h ».
 const prochaines = d.date ? [] : seancesAVenir(d).slice(0, 4);
 const dateSeance = (x: any) => `${jourSeance(x.date).replace(/^./, (c) => c.toUpperCase())} ${new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(x.date)}${x.heure ? ` · ${x.heure.replace(' - ', ' à ')}` : ''}`;
 // Le dernier jour : passé, la page retire ses boutons et le dit, sans être republiée.
