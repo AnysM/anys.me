@@ -25,9 +25,9 @@ citations:
   - texte: "C'est l'endroit pour laisser s'exprimer *tout ce que tu es*, et t'autoriser à ce que ça prenne sa place dans ta vie."
     image: /img/le-passage-sable.jpg
 prix: "390€ à 550€"
-earlybird: 2026-12-31
+earlybird: 2027-01-03
 tarifs:
-  - label: "Jusqu'au 31 décembre"
+  - label: "Jusqu'au 3 janvier"
     prix: "390€"
     detail: "4 places à ce prix."
     avant: true
